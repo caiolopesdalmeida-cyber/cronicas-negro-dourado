@@ -1,0 +1,13 @@
+{
+  "id": "mirialis_selevim",
+  "name": "Mirialis Selevim",
+  "political_entity": "luminar",
+  "council_member": true,
+  "political_influence": "high",
+  "canon_status": "confirmed",
+  "visibility": "partial",
+  "discovery_status": "fragmentary",
+  "narrative_release": "partial",
+  "spoiler_level": "minor",
+  "public_summary": "Integra o Conselho de Luminar e exerce grande influência política."
+}
