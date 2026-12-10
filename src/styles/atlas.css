@@ -694,3 +694,61 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
     transform-origin: 67% 22% !important;
   }
 }
+
+
+/* Eryndor segue o mesmo estado de zoom do mapa vetorial de Vardhena/Mortis Aurea.
+   A transformação incide apenas na arte cartográfica, nunca no painel de texto da carta. */
+#eryndor-map-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+#eryndor-map-wrap .eryndor-map-art {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+#eryndor-map-wrap .eryndor-map-image {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: scale(1);
+  transform-origin: 68% 20%;
+  transition: transform .55s ease, filter .35s ease;
+  will-change: transform;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+  transform: scale(1.45);
+  transform-origin: 68% 20%;
+  filter: brightness(1.04) contrast(1.04);
+}
+#eryndor-map-wrap .eryndor-luminar-hotspot {
+  left: 67% !important;
+  top: 15% !important;
+  width: 24% !important;
+  height: 9% !important;
+  border: 2px solid transparent !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 5;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-luminar-hotspot[aria-pressed="true"] {
+  border-color: rgba(247,215,151,.98) !important;
+  background: rgba(242,211,145,.12) !important;
+  box-shadow: 0 0 0 3px rgba(20,15,10,.38), 0 0 22px rgba(242,211,145,.72), inset 0 0 12px rgba(242,211,145,.18) !important;
+}
+@media(max-width:640px) {
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+    transform: scale(1.28);
+    transform-origin: 68% 20%;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #eryndor-map-wrap .eryndor-map-image { transition:none !important; }
+}
