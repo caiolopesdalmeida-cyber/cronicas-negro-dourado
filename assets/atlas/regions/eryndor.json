@@ -1,0 +1,11 @@
+{
+  "continent": "eryndor",
+  "record_defaults": {
+    "canon_status": "incorporated",
+    "visibility": "locked",
+    "discovery_status": "blocked",
+    "narrative_release": "withheld",
+    "spoiler_level": "major"
+  },
+  "records": []
+}

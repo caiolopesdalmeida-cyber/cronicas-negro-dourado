@@ -1,0 +1,10 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/inner-pages.css';
+const base = import.meta.env.BASE_URL;
+---
+<SiteLayout title="Página não encontrada | O Universo de Arkhavel" description="Este caminho não foi encontrado." page="home">
+  <main id="conteudo" class="error-page">
+    <div><p class="section-label">Registro não localizado</p><h1>404</h1><p>Este caminho ainda não consta nos arquivos de Arkhavel.</p><a class="button button-gold" href={base}>Voltar ao início <span aria-hidden="true">→</span></a></div>
+  </main>
+</SiteLayout>

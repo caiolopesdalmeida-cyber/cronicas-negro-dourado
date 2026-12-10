@@ -1,0 +1,70 @@
+{
+  "id": "maritime-routes",
+  "schema_version": "1.0.0",
+  "supported_route_types": [
+    "coastal_corridor",
+    "archipelago_crossing",
+    "oceanic_corridor"
+  ],
+  "route_statuses": [
+    "official",
+    "unofficial"
+  ],
+  "supported_entity_types": [
+    "port",
+    "trading_post",
+    "strategic_passage",
+    "character_network"
+  ],
+  "route_record_fields": [
+    "id",
+    "name",
+    "continent",
+    "route_type",
+    "route_status",
+    "canon_status",
+    "visibility",
+    "discovery_status",
+    "narrative_release",
+    "spoiler_level",
+    "geometry"
+  ],
+  "routes": [],
+  "features": [],
+  "route_record_schema": {
+    "required": [
+      "id",
+      "name",
+      "continent",
+      "route_type",
+      "route_status",
+      "canon_status",
+      "visibility",
+      "discovery_status",
+      "narrative_release",
+      "spoiler_level"
+    ],
+    "route_type": [
+      "coastal_corridor",
+      "archipelago_crossing",
+      "oceanic_corridor"
+    ],
+    "route_status": [
+      "official",
+      "unofficial"
+    ],
+    "supported_geometry": "GeoJSON LineString or MultiLineString; no geometry is currently published"
+  },
+  "character_network_fields": [
+    "id",
+    "character_id",
+    "independent_network",
+    "official_route_ids",
+    "unofficial_route_ids",
+    "canon_status",
+    "visibility",
+    "discovery_status",
+    "narrative_release",
+    "spoiler_level"
+  ]
+}
