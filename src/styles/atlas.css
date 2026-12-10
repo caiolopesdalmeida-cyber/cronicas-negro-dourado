@@ -494,3 +494,26 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
 .atlas-option-mark::before { font-size:13px; }
 .eryndor-luminar-hotspot { left:49%; top:72%; width:17%; height:17%; transform:translate(-50%,-50%); border-radius:50%; }
 @media (max-width:640px) { .eryndor-luminar-hotspot { left:49%; top:72%; width:20%; height:20%; } }
+
+
+/* World map: larger legible continent names and a responsive city target for Luminar. */
+.aethrion-world-map .world-map-label text:first-child { font-size:29px; font-weight:600; stroke-width:5px; }
+.aethrion-world-map .world-map-label .label-info { font-size:15px; }
+.aethrion-world-map .world-map-label.luminar-label text:first-child { font-size:23px; }
+.aethrion-world-map .world-hotspots { pointer-events:none; }
+.aethrion-world-map .world-hotspots path,
+.aethrion-world-map .world-hotspots ellipse { pointer-events:all; cursor:pointer; fill:transparent; fill-opacity:0; stroke:transparent; }
+.aethrion-world-map .world-hotspots path:hover,
+.aethrion-world-map .world-hotspots path:focus-visible,
+.aethrion-world-map .world-hotspots ellipse:hover,
+.aethrion-world-map .world-hotspots ellipse:focus-visible { fill:rgba(242,211,151,.16); fill-opacity:1; stroke:rgba(242,211,151,.8); stroke-width:3; outline:none; }
+.aethrion-world-map .world-luminar-hotspot { pointer-events:all; cursor:pointer; }
+.aethrion-world-map.luminar-zoom { transform:scale(1.075); transform-origin:84% 34%; transition:transform .42s cubic-bezier(.2,.75,.25,1); }
+.aethrion-world-map { transition:transform .42s ease; }
+.aethrion-world-map .sealed-cloud path { fill:#e9e4d9; fill-opacity:.82; stroke:#fff4dc; stroke-width:2.5; filter:drop-shadow(0 4px 6px rgba(0,0,0,.65)); }
+.aethrion-world-map .sealed-cloud { opacity:.92; }
+@media(max-width:640px) {
+ .aethrion-world-map .world-map-label text:first-child { font-size:31px; }
+ .aethrion-world-map .world-map-label.luminar-label text:first-child { font-size:25px; }
+ .aethrion-world-map.luminar-zoom { transform:scale(1.045); transform-origin:84% 34%; }
+}
