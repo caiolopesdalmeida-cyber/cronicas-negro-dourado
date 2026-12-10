@@ -1,0 +1,77 @@
+name: Integrate recovered Astro project
+
+on:
+  push:
+    branches:
+      - integracao/astro-universo-arkhavel
+    paths:
+      - integration-trigger.txt
+      - .github/workflows/integrate-archive.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: integrate-arkhavel
+  cancel-in-progress: false
+
+jobs:
+  extract-validate-commit:
+    if: github.ref == 'refs/heads/integracao/astro-universo-arkhavel'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v4
+        with:
+          ref: integracao/astro-universo-arkhavel
+          fetch-depth: 0
+
+      - name: Extract recovered project
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="cronicas-negro-dourado-integracao.zip"
+          test -f "$archive"
+          mkdir -p /tmp/arkhavel-package
+          unzip -q "$archive" -d /tmp/arkhavel-package
+          source_dir="/tmp/arkhavel-package/cronicas-negro-dourado"
+          test -f "$source_dir/package.json"
+          test -f "$source_dir/astro.config.mjs"
+          rsync -a --delete \
+            --exclude='/.git/' \
+            --exclude='/.github/workflows/integrate-archive.yml' \
+            "$source_dir/" ./
+          rm -f "$archive" integration-trigger.txt
+
+      - name: Set up pnpm and Node
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate project and build
+        run: pnpm validate && pnpm test && pnpm build
+
+      - name: Commit extracted project to integration branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted project changes to commit."
+            exit 0
+          fi
+          git commit -m "Integrate recovered Astro portal and optimized audio"
+          git push origin HEAD:integracao/astro-universo-arkhavel
