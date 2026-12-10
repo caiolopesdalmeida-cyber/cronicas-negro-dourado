@@ -293,3 +293,8 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
 .eryndor-hotspot-pulse { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; transform: translate(-50%,-50%); border: 2px solid #f1d59a; border-radius: 50%; background: #8b5c32; box-shadow: 0 0 0 5px rgba(241,213,154,.22),0 0 16px rgba(241,213,154,.65); opacity: .85; }
 .eryndor-luminar-hotspot:hover .eryndor-hotspot-pulse,.eryndor-luminar-hotspot:focus-visible .eryndor-hotspot-pulse { opacity: 1; transform: translate(-50%,-50%) scale(1.25); }
 @media (max-width: 640px) { .eryndor-luminar-hotspot { width: 25%; height: 40%; } }
+
+/* Eryndor: respeita a proporção horizontal da arte e elimina a faixa vazia do fólio. */
+.atlas-map-stage:has(.eryndor-map-art) { aspect-ratio: 16 / 9; }
+.eryndor-map-art { min-height: 0; }
+.eryndor-map-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
