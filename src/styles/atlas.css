@@ -399,17 +399,22 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
   .aethrion-world-map .world-luminar-entry text { font-size: 21px; }
 }
 
-/* Áreas transparentes: a própria arte mantém os nomes; a interação não duplica rótulos. */
-.aethrion-world-map .world-hotspots path, .aethrion-world-map .world-hotspots ellipse {
+/* Hotspots geográficos transparentes do mapa-múndi. */
+.aethrion-world-map .world-hotspots path,
+.aethrion-world-map .world-hotspots ellipse {
   fill: rgba(0,0,0,0);
+  fill-opacity: 0;
   stroke: transparent;
   stroke-width: 2;
   cursor: pointer;
   pointer-events: all;
 }
-.aethrion-world-map .world-hotspots path, .aethrion-world-map .world-hotspots ellipse:hover,
-.aethrion-world-map .world-hotspots path, .aethrion-world-map .world-hotspots ellipse:focus-visible {
+.aethrion-world-map .world-hotspots path:hover,
+.aethrion-world-map .world-hotspots path:focus-visible,
+.aethrion-world-map .world-hotspots ellipse:hover,
+.aethrion-world-map .world-hotspots ellipse:focus-visible {
   fill: rgba(237,207,145,.14);
+  fill-opacity: 1;
   stroke: rgba(244,218,164,.85);
   outline: none;
 }
