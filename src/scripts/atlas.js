@@ -266,6 +266,15 @@ if (list) {
       }
     });
   });
+  const openEntity = (id) => {
+    const entity = publicEntities.find((item) => item.id === id);
+    if (!entity) return;
+    showRecord(entity, entity.kind, 'Eryndor · maior ilha · baía portuária');
+    detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  document.querySelectorAll('[data-open-entity]').forEach((button) => {
+    button.addEventListener('click', () => openEntity(button.dataset.openEntity));
+  });
   entityList?.querySelectorAll('[data-entity]').forEach((button) => button.addEventListener('click', () => {
     const entity = publicEntities.find((item) => item.id === button.dataset.entity);
     showRecord(entity, entity.kind, 'Eryndor · apresentação parcial');
