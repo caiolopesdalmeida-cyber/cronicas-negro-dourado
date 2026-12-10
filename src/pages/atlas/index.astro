@@ -1,0 +1,145 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import VardhenaMap from '../../components/VardhenaMap.astro';
+import EryndorMap from '../../components/EryndorMap.astro';
+import SealedScroll from '../../components/SealedScroll.astro';
+import AethrionWorldMap from '../../components/AethrionWorldMap.astro';
+import '../../styles/inner-pages.css';
+import '../../styles/atlas.css';
+import { continents, vardhenaRegions, publicPlaces, publicEntities, publicHistory } from '../../data/atlas-public.js';
+const base = import.meta.env.BASE_URL;
+const layers = [
+  { id: 'physical', label: 'Física', note: 'relevo e hidrografia' },
+  { id: 'political', label: 'Política', note: 'territórios e influência' },
+  { id: 'economic', label: 'Econômica', note: 'agricultura e comércio' },
+  { id: 'arcane', label: 'Arcana', note: 'registros do Colapso' },
+  { id: 'historical', label: 'Histórica', note: 'transformações no tempo' },
+];
+---
+<SiteLayout
+  title="Atlas Interativo de Aethrion | O Universo de Arkhavel"
+  description="Explore os registros cartográficos liberados de Aethrion. A visibilidade acompanha o conhecimento revelado em Crônicas do Negro e do Dourado."
+  page="atlas"
+>
+  <main id="conteudo">
+    <section class="page-hero atlas-page-hero">
+      <img src={base + 'assets/site/corrupted-forest.webp'} alt="" fetchpriority="high" />
+      <div class="page-width page-hero-content" data-reveal>
+        <p class="eyebrow">Atlas interativo · Dossiê cartográfico 01</p>
+        <h1 class="display-title">Aethrion<br /><em>em camadas.</em></h1>
+        <p>Um atlas narrativo em construção. O que está confirmado, o que foi revelado e o que ainda permanece fora de alcance são tratados de formas diferentes.</p>
+        <div class="atlas-hero-stats"><span><b>05</b><small>continentes</small></span><i></i><span><b>01</b><small>exploração aberta</small></span><i></i><span><b>01</b><small>exploração parcial</small></span></div>
+      </div>
+    </section>
+    <section class="atlas-workbench-section section-block">
+      <div class="page-width">
+        <div class="atlas-page-heading" data-reveal>
+          <div><p class="section-label">Índice cartográfico</p><h2 class="section-title">Conhecimento<br /><em>do mundo.</em></h2></div>
+          <p>Selecione um continente ou registro. Vardhena já aparece em uma carta vetorial ilustrada, com as posições relativas aprovadas e os traços físicos identificados como esquemáticos.</p>
+        </div>
+        <div id="world-map-view">
+          <div class="world-map-intro"><p class="section-label">O mundo conhecido</p><h2>Aethrion</h2><p>Escolha uma terra no mapa para abrir sua carta. Os pergaminhos selados indicam continentes ainda desconhecidos.</p></div>
+          <div class="world-map-table"><AethrionWorldMap /></div>
+        </div>
+        <div class="atlas-workbench">
+          <aside class="atlas-index-panel" aria-labelledby="atlas-index-title">
+            <div class="atlas-index-top"><span class="section-label">Aethrion · 05</span><h3 id="atlas-index-title">Continentes</h3>
+                <label class="atlas-search"><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Buscar regiões ou entidades" autocomplete="off" aria-label="Buscar regiões ou entidades do continente selecionado" /></label>
+            </div>
+            <div id="atlas-continent-list" class="atlas-continent-list" role="listbox" aria-label="Selecionar continente">
+              {continents.map((continent, index) => (
+                <button type="button" class="atlas-continent-option" data-continent={continent.id} role="option" aria-selected={index === 0 ? 'true' : 'false'} data-search={(continent.name + ' ' + continent.statusLabel).toLocaleLowerCase('pt-BR')}>
+                  {continent.visibility === 'locked'
+                    ? <span class="atlas-option-seal" aria-hidden="true"><SealedScroll /></span>
+                    : <span class="atlas-option-index">{String(index + 1).padStart(2, '0')}</span>}
+                  <span class="atlas-option-copy"><b>{continent.name}</b><small>{continent.statusLabel}</small></span>
+                  <span class="atlas-option-mark" aria-hidden="true">{continent.visibility === 'locked' ? ' ' : '↗'}</span>
+                </button>
+              ))}
+            </div>
+            <p class="atlas-editorial-note">“Desconhecido” registra o limite de conhecimento público; não significa que o continente inexista.</p>
+          </aside>
+          <section id="continent-map-view" class="atlas-detail-panel" aria-live="polite" aria-labelledby="atlas-selected-title" hidden>
+            <button id="atlas-back-world" class="atlas-map-reset atlas-back-world" type="button">← Voltar ao mapa-múndi</button>
+            <div class="atlas-selected-head">
+              <div><p class="section-label" id="atlas-selected-kicker">Continente · Vardhena</p><h3 id="atlas-selected-title">Vardhena</h3></div>
+              <span id="atlas-selected-status" class="pill">Aberto</span>
+            </div>
+            <p id="atlas-selected-summary" class="atlas-selected-summary">{continents[0].summary}</p>
+            <div id="atlas-map-stage" class="atlas-map-stage" data-state="illustrated">
+              <div class="atlas-map-grid" aria-hidden="true"></div>
+              <div id="atlas-map-canvas" class="atlas-map-canvas"><div id="vardhena-map-wrap"><VardhenaMap /></div><div id="eryndor-map-wrap" hidden><EryndorMap /></div></div>
+              <div id="atlas-map-placeholder" class="atlas-map-placeholder" hidden>
+                <span class="map-compass map-compass-fragment" aria-hidden="true">✳</span>
+                <span class="map-sealed-scroll" aria-hidden="true"><SealedScroll /></span>
+                <p class="map-stage-label">Conhecimento geográfico</p>
+                <h4>O mapa permanece<br /><em>fora de alcance.</em></h4>
+                <p>O mapa detalhado acompanha o conhecimento liberado pela narrativa. Esta cartografia não está disponível para exploração pública.</p>
+                <span class="map-stage-status"><i></i> GEOMETRIA AGUARDA APROVAÇÃO</span>
+              </div>
+              <button id="atlas-map-reset" class="atlas-map-reset" type="button" hidden>Limpar seleção</button>
+            </div>
+            <div id="atlas-map-legend" class="atlas-map-legend">
+              <span><i class="legend-mountain">⌃</i>Relevo</span>
+              <span><i class="legend-river"></i>Hidrografia esquemática</span>
+              <span><i class="legend-line"></i>Localidade ou rota</span>
+              <span><i class="legend-region"></i>Região selecionável</span>
+            </div>
+            <div class="atlas-layer-block">
+              <div class="atlas-subhead"><div><p class="section-label">Leituras do território</p><h4>Camadas</h4></div><span id="atlas-layer-caption">Posições relativas aprovadas · sem escala</span></div>
+              <div class="atlas-layer-controls" role="group" aria-label="Filtrar registros por camada">
+                {layers.map((layer) => <button type="button" data-layer={layer.id} aria-pressed="false"><b>{layer.label}</b><small>{layer.note}</small></button>)}
+              </div>
+            </div>
+            <div class="atlas-record-block">
+              <div class="atlas-subhead"><div><p class="section-label">Seleção pública</p><h4 id="atlas-record-title">Regiões e localidades</h4></div><span id="atlas-record-count">9 registros</span></div>
+              <div id="atlas-record-list" class="atlas-record-list">
+                {vardhenaRegions.map((region, index) => (
+                  <button type="button" class="atlas-region-row" data-region={region.id} data-layer-values={region.layers.join(' ')} data-search={(region.name + ' ' + region.kind + ' ' + region.summary).toLocaleLowerCase('pt-BR')} aria-pressed={index === 0 ? 'true' : 'false'}>
+                    <span>{String(index + 1).padStart(2, '0')}</span><span><b>{region.name}</b><small>{region.kind}</small></span><i aria-hidden="true">↗</i>
+                  </button>
+                ))}
+                <p class="atlas-list-divider">Localidades identificadas</p>
+                {publicPlaces.map((place, index) => (
+                  <button type="button" class="atlas-region-row atlas-place-row" data-place={place.id} data-layer-values={place.layers.join(' ')} data-search={(place.name + ' ' + place.kind + ' ' + place.summary).toLocaleLowerCase('pt-BR')} aria-pressed="false">
+                    <span>{String(vardhenaRegions.length + index + 1).padStart(2, '0')}</span><span><b>{place.name}</b><small>{place.kind}</small></span><i aria-hidden="true">↗</i>
+                  </button>
+                ))}
+              </div>
+              <div id="atlas-entity-list" class="atlas-entity-list" hidden>
+                {publicEntities.map((entity) => (
+                  <button type="button" class="atlas-entity-row" data-entity={entity.id} data-search={(entity.name + ' ' + entity.kind + ' ' + entity.summary).toLocaleLowerCase('pt-BR')}>
+                    <span class="entity-mark" aria-hidden="true">✳</span><span><b>{entity.name}</b><small>{entity.kind}</small></span><i aria-hidden="true">↗</i>
+                  </button>
+                ))}
+              </div>
+              <div id="atlas-detail-card" class="atlas-detail-card" hidden>
+                <button id="atlas-detail-close" class="detail-close" type="button" aria-label="Fechar detalhe">×</button>
+                <p id="atlas-detail-type" class="section-label"></p><h4 id="atlas-detail-title"></h4><p id="atlas-detail-summary"></p>
+                <div class="atlas-detail-meta"><span id="atlas-detail-location"></span><span id="atlas-detail-status"></span></div>
+                <div id="atlas-related" class="atlas-related"></div>
+              </div>
+            </div>
+            <div class="atlas-timeline-block">
+              <div class="atlas-subhead"><div><p class="section-label">História territorial</p><h4>Períodos publicados</h4></div><span>Sem datas inferidas</span></div>
+              <div class="atlas-period-list" role="group" aria-label="Selecionar período histórico">
+                {publicHistory.map((period, index) => <button type="button" data-period={period.id} aria-pressed={index === 0 ? 'true' : 'false'}><small>{period.period}</small><b>{period.label}</b></button>)}
+              </div>
+              <p id="atlas-period-detail" class="atlas-period-detail">{publicHistory[0].summary} <small>{publicHistory[0].reference}</small></p>
+            </div>
+            <p class="atlas-source-note">A distribuição relativa foi aprovada pelo autor. A silhueta, os limites, o relevo, os rios, as rotas e as posições pontuais são desenho cartográfico sem escala; não representam coordenadas nem fronteiras exatas. Os dados internos dos demais continentes não são enviados à interface pública.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="atlas-policy">
+      <div class="page-width atlas-policy-grid">
+        <div><p class="section-label">Política editorial</p><h2 class="section-title">O leitor encontra<br /><em>o que a história libera.</em></h2></div>
+        <div><p>Aethrion possui cinco continentes. Vardhena é o continente principal do Livro I; Eryndor é apresentado parcialmente. Kharveth, Namaroth e Vaeloria aparecem apenas como territórios desconhecidos.</p><p>O Atlas separa estado do cânone, visibilidade, descoberta, revelação narrativa e nível de spoiler. Dados internos não são usados como barreira de segurança em um site estático: só conteúdo aprovado entra no pacote público.</p></div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+<script>
+  import '../../scripts/atlas.js';
+</script>

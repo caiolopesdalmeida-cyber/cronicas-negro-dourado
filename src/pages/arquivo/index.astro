@@ -1,0 +1,79 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/inner-pages.css';
+import { archiveRecords, archiveFilters } from '../../data/editorial.js';
+const base = import.meta.env.BASE_URL;
+---
+<SiteLayout
+  title="Arquivo de Arkhavel | O Universo de Arkhavel"
+  description="Registros do Livro I com referências narrativas e estados editoriais claros."
+  page="archive"
+>
+  <main id="conteudo">
+    <section class="page-hero archive-hero">
+      <img src={base + 'assets/site/arkhavel-collapse.webp'} alt="" fetchpriority="high" />
+      <div class="page-width page-hero-content" data-reveal>
+        <p class="eyebrow">Registros do Livro I · Dossiê 02</p>
+        <h1 class="display-title">Arquivo<br /><em>de Arkhavel</em></h1>
+        <p>Fragmentos com origem: acontecimentos e lugares que a narrativa já registrou, acompanhados por referência e estado editorial.</p>
+      </div>
+    </section>
+    <section class="section-block archive-index-section">
+      <div class="page-width">
+        <div class="section-header" data-reveal>
+          <div><p class="section-label">Índice documental</p><h2 class="section-title">A memória em<br /><em>camadas.</em></h2></div>
+          <p>Esta seleção não é uma cronologia completa. Cada ficha identifica a origem e evita transformar dúvidas em fatos.</p>
+        </div>
+        <div class="archive-toolbar">
+          <label class="catalog-search"><span aria-hidden="true">⌕</span><input id="archive-search" type="search" placeholder="Buscar registros" aria-label="Buscar registros" autocomplete="off" /></label>
+          <div class="archive-filters" role="group" aria-label="Filtrar registros">
+            {archiveFilters.map((filter, index) => <button type="button" data-filter={filter} aria-pressed={index === 0 ? 'true' : 'false'}>{filter}</button>)}
+          </div>
+          <p id="archive-count" role="status" aria-live="polite">{archiveRecords.length} registros</p>
+        </div>
+        <div class="archive-record-list">
+          {archiveRecords.map((record, index) => (
+            <a class="archive-record" data-archive-card data-category={record.category.split(' · ')[0]} data-search-text={(record.title + ' ' + record.summary + ' ' + record.category).toLocaleLowerCase('pt-BR')} href={base + 'arquivo/registro/' + record.id + '/'}>
+              <span class="archive-record-number">{String(index + 1).padStart(2, '0')}</span>
+              <div><small>{record.category}</small><h3>{record.title}</h3><p>{record.summary}</p></div>
+              <span class="archive-record-period">{record.period}</span>
+              <span class="archive-record-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+        <p id="archive-empty" class="empty-state" hidden>Nenhum registro corresponde a esse filtro.</p>
+        <p class="editorial-note archive-disclaimer">Estados editoriais indicam o que está confirmado, parcial ou pendente. O arquivo não substitui a leitura do livro.</p>
+      </div>
+    </section>
+    <section class="archive-image-band" aria-label="Imagem atmosférica das ruínas de Arkhavel">
+      <img src={base + 'assets/site/arkhavel-collapse.webp'} alt="Ruínas de pontes e torres entre fumaça, após o colapso de Arkhavel" loading="lazy" />
+      <span>Arkhavel · imagem atmosférica, sem escala cartográfica</span>
+    </section>
+  </main>
+</SiteLayout>
+<script>
+  const cards = [...document.querySelectorAll('[data-archive-card]')];
+  const search = document.querySelector('#archive-search');
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  const count = document.querySelector('#archive-count');
+  const empty = document.querySelector('#archive-empty');
+  let activeFilter = 'Todos os registros';
+  const update = () => {
+    const query = search.value.trim().toLocaleLowerCase('pt-BR');
+    let visible = 0;
+    cards.forEach((card) => {
+      const categoryMatch = activeFilter === 'Todos os registros' || card.dataset.category === activeFilter;
+      const searchMatch = card.dataset.searchText.includes(query);
+      card.hidden = !(categoryMatch && searchMatch);
+      if (!card.hidden) visible += 1;
+    });
+    count.textContent = visible + (visible === 1 ? ' registro' : ' registros');
+    empty.hidden = visible > 0;
+  };
+  search?.addEventListener('input', update);
+  filters.forEach((filter) => filter.addEventListener('click', () => {
+    activeFilter = filter.dataset.filter;
+    filters.forEach((item) => item.setAttribute('aria-pressed', String(item === filter)));
+    update();
+  }));
+</script>

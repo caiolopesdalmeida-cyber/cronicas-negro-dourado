@@ -1,1 +1,0 @@
-Trigger the one-time extraction of cronicas-negro-dourado-integracao.zip into this integration branch. This file is removed by the workflow.

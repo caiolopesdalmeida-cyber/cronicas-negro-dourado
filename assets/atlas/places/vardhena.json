@@ -1,0 +1,59 @@
+{
+  "continent": "vardhena",
+  "records": [
+    {
+      "id": "arkhavel",
+      "name": "Arkhavel",
+      "type": "ancient_city_and_historical_territory",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Interior central de Vardhena",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": ["historical", "arcane"],
+      "related": ["v-01", "draemor"],
+      "source": ["Bíblia Cartográfica e Registro Territorial · seções 3.1 e 4.1", "Livro I · Prólogo"],
+      "public_summary": "Antiga cidade e centro de um território histórico de Vardhena. Foi destruída no Colapso Arcano; Arkhavel nunca foi um continente."
+    },
+    {
+      "id": "draemor",
+      "name": "Draemor",
+      "type": "village",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "A oeste ou noroeste do núcleo histórico de Arkhavel",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": ["historical"],
+      "related": ["v-01"],
+      "source": ["Bíblia Cartográfica e Registro Territorial · seção 4.4", "Adendo Cartográfico · parte I, seção 3", "Livro I · Capítulo I"],
+      "public_summary": "Vila rural associada ao início da trajetória de Kai, próxima à rede de povoações do território histórico. A posição mostrada no mapa é representativa e não estabelece coordenadas."
+    },
+    {
+      "id": "valthera-port",
+      "name": "Porto de Valthera",
+      "type": "port",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Costa meridional de Valthera, em uma enseada protegida",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": ["physical", "economic", "historical"],
+      "related": ["v-06"],
+      "source": ["Bíblia Cartográfica e Registro Territorial · seção 4.6", "Adendo Cartográfico · parte I, seção 5"],
+      "public_summary": "Porto de comércio, exportação e proteção naval na costa sul de Valthera, dentro de uma enseada protegida. A ligação terrestre com o interior é uma proposta cartográfica, sem trajeto ou escala definidos. “Porto de Valthera” é uma designação descritiva; o nome oficial não está definido."
+    }
+  ]
+}

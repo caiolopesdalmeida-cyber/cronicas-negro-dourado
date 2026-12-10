@@ -1,0 +1,19 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<footer class="site-footer">
+  <div class="footer-upper page-width">
+    <a class="footer-brand" href={base}><span>O universo de</span><strong>Arkhavel</strong></a>
+    <p>Crônicas do Negro e do Dourado<br /><span>Uma saga de Caio Almeida</span></p>
+    <nav aria-label="Links do rodapé">
+      <a href={base + 'biblioteca/'}>Biblioteca</a>
+      <a href={base + 'atlas/'}>Atlas de Aethrion</a>
+      <a href={base + '?intro=1#inicio'}>Rever abertura</a>
+      <a href="https://www.instagram.com/o__duque/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </nav>
+  </div>
+  <div class="footer-lower page-width">
+    <small>© {new Date().getFullYear()} Caio Almeida. Todos os direitos reservados.</small>
+    <a href="#topo">Voltar ao início ↑</a>
+  </div>
+</footer>

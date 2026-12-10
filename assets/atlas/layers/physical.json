@@ -1,0 +1,11 @@
+{
+  "id": "physical",
+  "name": "Camada física",
+  "canon_status": "proposal",
+  "visibility": "open",
+  "discovery_status": "explored",
+  "narrative_release": "revealed",
+  "spoiler_level": "none",
+  "default_visible": true,
+  "features": []
+}

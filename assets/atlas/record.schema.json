@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro editorial do Atlas de Aethrion",
+  "type": "object",
+  "required": [
+    "id",
+    "canon_status",
+    "visibility",
+    "discovery_status",
+    "narrative_release",
+    "spoiler_level"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "canon_status": {
+      "enum": [
+        "confirmed",
+        "incorporated",
+        "proposal",
+        "reserved",
+        "unknown"
+      ]
+    },
+    "visibility": {
+      "enum": [
+        "open",
+        "partial",
+        "locked",
+        "blocked"
+      ]
+    },
+    "discovery_status": {
+      "enum": [
+        "explored",
+        "fragmentary",
+        "unknown",
+        "blocked"
+      ]
+    },
+    "narrative_release": {
+      "enum": [
+        "revealed",
+        "partial",
+        "withheld"
+      ]
+    },
+    "spoiler_level": {
+      "enum": [
+        "none",
+        "minor",
+        "major"
+      ]
+    },
+    "geometry": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "geometry_status": {
+      "enum": [
+        "approved",
+        "proposal",
+        "awaiting-approval",
+        "withheld",
+        "not-applicable"
+      ]
+    },
+    "position_status": {
+      "enum": [
+        "confirmed-relative",
+        "proposed-relative",
+        "unknown"
+      ]
+    },
+    "relative_position": {
+      "type": "string"
+    },
+    "source": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$"
+      }
+    },
+    "layers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "physical",
+          "political",
+          "economic",
+          "arcane",
+          "historical",
+          "narrative",
+          "routes"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

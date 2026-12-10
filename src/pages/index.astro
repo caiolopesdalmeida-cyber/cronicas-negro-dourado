@@ -1,0 +1,209 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import MortisCrest from '../components/MortisCrest.astro';
+import SealedScroll from '../components/SealedScroll.astro';
+import '../styles/home.css';
+import { book } from '../data/editorial.js';
+const base = import.meta.env.BASE_URL;
+const scene = (name) => base + 'assets/site/' + name;
+const introDust = [
+  [8, 24, 0, 5.2], [16, 72, 1.1, 6.4], [24, 39, .4, 5.8], [31, 83, 1.8, 6.8],
+  [39, 18, .8, 5.5], [46, 64, 1.4, 6.2], [53, 31, .2, 6.8], [61, 78, 1.6, 5.7],
+  [68, 21, .6, 6.1], [76, 57, 1.2, 5.4], [84, 33, .3, 6.7], [91, 76, 1.7, 5.9],
+  [12, 49, 2, 5.6], [28, 13, 1.5, 6.3], [72, 87, .9, 5.5], [88, 44, 1.3, 6.5],
+];
+---
+<SiteLayout
+  title="O Universo de Arkhavel | Crônicas do Negro e do Dourado"
+  description="Entre nas crônicas de Aethrion. Conheça Cinzas do Passado, explore os registros de Arkhavel e acompanhe o desenvolvimento do Atlas."
+  page="home"
+>
+  <div class="intro-veil" data-intro hidden role="dialog" aria-modal="true" aria-label="Abertura cinematográfica de O Universo de Arkhavel">
+    <img class="intro-landscape" src={scene('arkhavel-collapse.webp')} alt="" />
+    <div class="intro-vignette" aria-hidden="true"></div>
+    <div class="intro-grain" aria-hidden="true"></div>
+    <div class="intro-dust" aria-hidden="true">
+      {introDust.map(([x, y, delay, duration]) => <i style={'--x:' + x + '%;--y:' + y + '%;--delay:' + delay + 's;--duration:' + duration + 's'}></i>)}
+    </div>
+    <button class="intro-skip" type="button" data-intro-skip>Pular abertura <span aria-hidden="true">↗</span></button>
+    <div class="intro-stage">
+      <p class="intro-world-label">O UNIVERSO DE ARKHAVEL</p>
+      <div class="intro-standard"><MortisCrest class="mortis-crest--intro" label="Estandarte de Mortis Aurea: campo negro, Ouroboros dourado e árvore prateada coroada" /></div>
+      <div class="intro-wordmark">
+        <p class="intro-empire">MORTIS AUREA</p>
+        <p class="intro-motto">EX TENEBRIS, AETERNITAS.</p>
+        <span>CRÔNICAS DO NEGRO E DO DOURADO</span>
+      </div>
+      <span class="intro-entry">ENTRAR NO UNIVERSO <i aria-hidden="true">↓</i></span>
+    </div>
+    <div class="intro-edge-label" aria-hidden="true">A SEMENTE DE UM NOVO IMPÉRIO</div>
+  </div>
+  <main id="conteudo" tabindex="-1">
+    <section class="home-hero" id="inicio" aria-labelledby="home-title">
+      <img class="home-hero-art" src={scene('arkhavel-collapse.webp')} alt="" fetchpriority="high" />
+      <div class="home-hero-vignette" aria-hidden="true"></div>
+      <div class="home-hero-grain" aria-hidden="true"></div>
+      <div class="hero-copy page-width">
+        <p class="eyebrow">Um universo de Caio Almeida</p>
+        <p class="hero-overline">A história começa depois da queda</p>
+        <h1 id="home-title" class="hero-title">Crônicas do<br /><em>Negro e do Dourado</em></h1>
+        <div class="hero-divider"><span>✳</span></div>
+        <p class="hero-deck">Arkhavel caiu. Séculos depois, das terras esquecidas, nasce a semente de um novo império.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href={book.amazon} target="_blank" rel="noopener noreferrer">Encontrar o Livro I <span aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href={base + 'biblioteca/'}>Entrar na Biblioteca <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-meta"><span>Livro I</span><i></i><span>Cinzas do Passado</span><i></i><span>Fantasia épica</span></div>
+      </div>
+      <div class="hero-book" data-reveal>
+        <a class="hero-book-frame" href={base + 'biblioteca/cinzas-do-passado/'} aria-label="Conheça Cinzas do Passado">
+          <img src={base + 'capa-cinzas-do-passado.webp'} alt="Capa de Crônicas do Negro e do Dourado, Livro I: Cinzas do Passado" fetchpriority="high" />
+          <span class="hero-book-edge" aria-hidden="true"></span>
+        </a>
+        <p>VOLUME I <span>·</span> A SEMENTE DE UM NOVO IMPÉRIO</p>
+      </div>
+      <a class="hero-scroll" href="#universo"><span>Descubra o universo</span><b aria-hidden="true">↓</b></a>
+      <div class="hero-number" aria-hidden="true">01 <span>/</span> 05</div>
+    </section>
+
+    <section class="manifesto-section" id="universo" aria-labelledby="manifesto-title">
+      <div class="manifesto-topline page-width"><span>01 — O UNIVERSO</span><span>AETHRION · CINCO CONTINENTES</span></div>
+      <div class="manifesto-grid page-width">
+        <div class="manifesto-image" data-reveal>
+          <img src={scene('draemor-rebuild.webp')} alt="Uma casa sendo reconstruída entre as terras esquecidas" loading="lazy" />
+          <span class="image-caption">As terras esquecidas · imagem atmosférica</span>
+          <div class="image-index">I</div>
+        </div>
+        <div class="manifesto-copy" data-reveal>
+          <p class="section-label">Depois do fim, a escolha</p>
+          <h2 id="manifesto-title" class="section-title">Erguer algo novo<br />sobre o que <em>restou.</em></h2>
+          <p>Quando a antiga Arkhavel caiu, suas terras atravessaram séculos de silêncio. Em <i>Cinzas do Passado</i>, Kai encontra um mundo marcado pela memória e por escolhas que ainda moldam o futuro.</p>
+          <blockquote>“{book.question}”</blockquote>
+          <a class="text-link" href={base + 'arquivo/'}>Ler os registros do Livro I <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="manifesto-stat page-width">
+        <span class="stat-mark" aria-hidden="true">✳</span><p><strong>750</strong><small>anos entre o colapso de Arkhavel<br />e o início do Livro I</small></p><span class="stat-rule"></span><p class="stat-context">A história não apaga<br />o que veio antes.</p>
+      </div>
+    </section>
+
+    <section class="book-feature" id="livro" aria-labelledby="book-feature-title">
+      <div class="book-feature-bg" aria-hidden="true"></div>
+      <div class="book-feature-grid page-width">
+        <div class="book-feature-cover" data-reveal>
+          <div class="cover-aura"></div>
+          <a href={base + 'biblioteca/cinzas-do-passado/'} aria-label="Abrir a página de Cinzas do Passado">
+            <img src={base + 'capa-cinzas-do-passado.webp'} alt="Capa do Livro I: Cinzas do Passado" loading="lazy" />
+          </a>
+          <span class="cover-caption">CRÔNICAS DO NEGRO E DO DOURADO · I</span>
+        </div>
+        <article class="book-feature-copy" data-reveal>
+          <p class="section-label">Biblioteca Imperial · Volume I</p>
+          <h2 id="book-feature-title" class="section-title">Cinzas<br /><em>do Passado</em></h2>
+          <p class="book-subtitle">A semente de um novo império</p>
+          <div class="book-ornament"><span>✳</span></div>
+          <p class="book-summary">{book.description}</p>
+          <div class="book-tags"><span>Fantasia épica</span><span>Impérios</span><span>Memória</span></div>
+          <div class="book-feature-actions">
+            <a class="button button-gold" href={book.amazon} target="_blank" rel="noopener noreferrer">Ver na Amazon <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href={base + 'biblioteca/cinzas-do-passado/'}>Detalhes do livro <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="small-note">Kindle, capa comum e capa dura. A disponibilidade é informada pela Amazon.</p>
+        </article>
+      </div>
+      <span class="book-feature-index" aria-hidden="true">01</span>
+    </section>
+
+    <section class="portal-section section-block" id="explorar" aria-labelledby="portal-title">
+      <div class="page-width">
+        <div class="section-header" data-reveal>
+          <div><p class="section-label">Um mundo em expansão</p><h2 id="portal-title" class="section-title">Escolha por onde<br /><em>começar.</em></h2></div>
+          <p>Registros, leituras e geografia organizados para acompanhar o que a narrativa já revelou.</p>
+        </div>
+        <div class="portal-grid">
+          <a class="portal-card portal-card-library" href={base + 'biblioteca/'} data-reveal>
+            <img src={scene('imperial-library.webp')} alt="" loading="lazy" />
+            <span class="portal-door" aria-hidden="true"><i></i><b></b><em></em></span>
+            <span class="portal-card-no">01</span><span class="portal-card-icon" aria-hidden="true">✳</span>
+            <div><small>Leia e descubra</small><h3>Biblioteca<br />Imperial</h3><span class="portal-card-link">Explorar volumes <b>↗</b></span></div>
+          </a>
+          <a class="portal-card portal-card-archive" href={base + 'arquivo/'} data-reveal>
+            <img src={scene('arkhavel-collapse.webp')} alt="" loading="lazy" />
+            <span class="portal-card-no">02</span><span class="portal-card-icon" aria-hidden="true">⌖</span>
+            <div><small>Memória e origem</small><h3>Arquivo de<br />Arkhavel</h3><span class="portal-card-link">Abrir registros <b>↗</b></span></div>
+          </a>
+          <a class="portal-card portal-card-atlas" href={base + 'atlas/'} data-reveal>
+            <img src={scene('corrupted-forest.webp')} alt="" loading="lazy" />
+            <span class="portal-card-no">03</span><span class="portal-card-icon" aria-hidden="true">⌘</span>
+            <div><small>Geografia narrativa</small><h3>Atlas de<br />Aethrion</h3><span class="portal-card-link">Conhecer o atlas <b>↗</b></span></div>
+          </a>
+          <article class="portal-card portal-card-soon" data-reveal>
+            <SealedScroll class="portal-sealed-scroll" /><span class="portal-card-no">04</span>
+            <div><small>Arquivo audiovisual</small><h3>Ecos de<br />Mortis</h3><span class="coming-label">Em breve</span></div>
+          </article>
+          <article class="portal-card portal-card-soon portal-card-news" data-reveal>
+            <SealedScroll class="portal-sealed-scroll" /><span class="portal-card-no">05</span>
+            <div><small>Comunicados oficiais</small><h3>Notícias e<br />novidades</h3><span class="coming-label">Em breve</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive-feature" aria-labelledby="archive-feature-title">
+      <img src={scene('arkhavel-collapse.webp')} alt="" loading="lazy" />
+      <div class="archive-feature-shade"></div>
+      <div class="archive-feature-content page-width" data-reveal>
+        <div class="archive-feature-index">II <span>— MEMÓRIA</span></div>
+        <div>
+          <p class="section-label">Arquivo de Arkhavel</p>
+          <h2 id="archive-feature-title" class="section-title">Toda ruína<br />guarda uma <em>origem.</em></h2>
+          <p>Consulte os marcos narrativos com referências ao prólogo e aos capítulos. Cada registro deixa claro o que está confirmado e o que aguarda desenvolvimento.</p>
+          <a class="button button-ghost" href={base + 'arquivo/'}>Percorrer o arquivo <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="archive-feature-foot"><span>ARQUIVO · 01</span><span>PRÓLOGO · CAPÍTULO I</span></div>
+      </div>
+    </section>
+
+    <section class="atlas-teaser section-block" aria-labelledby="atlas-teaser-title">
+      <div class="page-width atlas-teaser-grid">
+        <div class="atlas-teaser-copy" data-reveal>
+          <p class="section-label">Atlas Interativo · Aethrion</p>
+          <h2 id="atlas-teaser-title" class="section-title">Cinco continentes.<br /><em>Um mundo revelado aos poucos.</em></h2>
+          <p>Vardhena abre o caminho. Eryndor aparece parcialmente; os outros três continentes permanecem desconhecidos para o leitor. A cartografia de Vardhena está em revisão antes de ser publicada como mapa definitivo.</p>
+          <a class="button button-gold" href={base + 'atlas/'}>Entrar no Atlas <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="continent-wheel" data-reveal aria-label="Índice editorial dos cinco continentes, sem escala ou localização">
+          <div class="wheel-orbit wheel-orbit-a"></div><div class="wheel-orbit wheel-orbit-b"></div>
+          <div class="wheel-core"><span>✳</span><small>AETHRION</small></div>
+          <a class="wheel-node node-vardhena" href={base + 'atlas/?continente=vardhena'}><b>Vardhena</b><small>Aberto</small></a>
+          <a class="wheel-node node-eryndor" href={base + 'atlas/?continente=eryndor'}><b>Eryndor</b><small>Parcial</small></a>
+          <a class="wheel-node node-kharveth" href={base + 'atlas/?continente=kharveth'}><b>Kharveth</b><small>Desconhecido</small></a>
+          <a class="wheel-node node-namaroth" href={base + 'atlas/?continente=namaroth'}><b>Namaroth</b><small>Desconhecido</small></a>
+          <a class="wheel-node node-vaeloria" href={base + 'atlas/?continente=vaeloria'}><b>Vaeloria</b><small>Desconhecido</small></a>
+          <span class="wheel-note">Índice editorial · sem coordenadas</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="author-feature" id="autor" aria-labelledby="author-title">
+      <div class="author-feature-image"><img src={base + 'caio-almeida.webp'} alt="Caio Almeida em cenário de fantasia, retrato editorial do autor" loading="lazy" /></div>
+      <div class="author-feature-shade" aria-hidden="true"></div>
+      <div class="author-feature-copy page-width" data-reveal>
+        <p class="section-label">O autor</p>
+        <h2 id="author-title" class="section-title">Caio<br /><em>Almeida</em></h2>
+        <p>Autor de <i>Crônicas do Negro e do Dourado</i>, uma saga de fantasia sobre impérios, memória e as pessoas que tentam reconstruir o que a história deixou para trás.</p>
+        <a class="text-link" href="https://www.instagram.com/o__duque/" target="_blank" rel="noopener noreferrer">Acompanhe <b>@o__duque</b> <span aria-hidden="true">↗</span></a>
+      </div>
+      <span class="author-signature" aria-hidden="true">Caio Almeida</span>
+    </section>
+
+    <section class="closing-callout" id="contato" aria-labelledby="closing-title">
+      <div class="closing-callout-inner page-width" data-reveal>
+        <p class="section-label">Crônicas do Negro e do Dourado · Livro I</p>
+        <h2 id="closing-title" class="section-title">A história começa<br />entre as <em>cinzas.</em></h2>
+        <a class="button button-gold" href={book.amazon} target="_blank" rel="noopener noreferrer">Encontrar Cinzas do Passado <span aria-hidden="true">↗</span></a>
+        <a class="contact-link" href="https://www.instagram.com/o__duque/" target="_blank" rel="noopener noreferrer">Contato e novidades · @o__duque ↗</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

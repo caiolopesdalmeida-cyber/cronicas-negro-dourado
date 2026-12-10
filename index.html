@@ -3,67 +3,283 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0a09">
-  <meta name="description" content="Entre no universo de Crônicas do Negro e do Dourado, saga de fantasia épica de Caio Almeida. Conheça Cinzas do Passado e encontre o livro na Amazon.">
-  <title>Crônicas do Negro e do Dourado | Caio Almeida</title>
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Entre no universo de Crônicas do Negro e do Dourado. Conheça o Livro I, percorra os registros de Arkhavel e explore o Atlas de Aethrion.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="O Universo de Arkhavel">
+  <meta property="og:title" content="O Universo de Arkhavel — Crônicas do Negro e do Dourado">
+  <meta property="og:description" content="Dos escombros de uma era esquecida, nasce a história de um novo império.">
+  <meta property="og:image" content="assets/site/arkhavel-collapse.webp">
+  <title>O Universo de Arkhavel | Crônicas do Negro e do Dourado</title>
   <link rel="icon" href="sun.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/site/arkhavel-collapse.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="assets/fonts/cormorant-garamond/cormorant-garamond-regular.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="visual-system.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="portal-page">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Crônicas do Negro e do Dourado, início"><span class="brand-mark">✴</span><span>Crônicas <i>do</i><br>Negro <i>e do</i> Dourado</span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span><span></span></button>
-    <nav id="site-nav" class="nav" aria-label="Menu principal">
-      <a href="#universo">A saga</a><a href="#livro">O livro</a><a href="#autor">O autor</a><a href="#contato">Contato</a>
-      <a class="nav-cta" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Encontrar o livro <span>↗</span></a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-fill"></span></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#inicio" aria-label="O Universo de Arkhavel, início">
+      <span class="brand-kicker">O universo de</span>
+      <span class="brand-title">Arkhavel</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+      <a href="#origens">O universo</a>
+      <a href="#portal">Explorar</a>
+      <a href="#livro">O livro</a>
+      <a href="#arquivo">Arquivo</a>
+      <a href="atlas/atlas.html">Atlas</a>
+      <a class="nav-buy" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Conhecer a obra <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+
+  <nav class="chapter-rail" aria-label="Percorrer as seções">
+    <a href="#inicio" aria-label="Início" aria-current="location"><span>01</span><i></i></a>
+    <a href="#origens" aria-label="Origens"><span>02</span><i></i></a>
+    <a href="#portal" aria-label="Explorar"><span>03</span><i></i></a>
+    <a href="#livro" aria-label="O livro"><span>04</span><i></i></a>
+    <a href="#arquivo" aria-label="Arquivo"><span>05</span><i></i></a>
+    <a href="#atlas" aria-label="Atlas"><span>06</span><i></i></a>
+  </nav>
+
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-image" aria-hidden="true"></div><div class="hero-vignette" aria-hidden="true"></div>
-      <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span></span> Uma saga de fantasia épica <span></span></p>
-        <h1 id="hero-title">Quando um império<br>nasce das <em>cinzas</em></h1>
-        <p class="hero-sub">Crônicas do Negro e do Dourado</p>
-        <p class="hero-text">O mundo temeu a magia. O tempo não apagou suas consequências.</p>
-        <a class="button button-gold" href="#livro">Descubra o primeiro livro <span>↓</span></a>
-      </div>
-      <div class="hero-caption"><span>01</span><span class="caption-line"></span><span>As terras de Arkhavel</span></div>
-      <a class="scroll-cue" href="#universo" aria-label="Role para conhecer a saga">⌄</a>
-    </section>
-    <section class="intro section" id="universo">
-      <div class="section-kicker reveal"><span class="sun-symbol">✳</span><span>O universo</span><span class="fine-line"></span><span>Uma história de poder, memória e legado</span></div>
-      <div class="intro-grid">
-        <div class="intro-heading reveal"><p class="overline">Crônicas do Negro e do Dourado · Livro I</p><h2>Do que o mundo<br>é feito <em>depois</em><br>do fim?</h2></div>
-        <div class="intro-body reveal"><p>Quando Arkhavel caiu, o mundo aprendeu a temer a magia. Kai sobreviveu ao colapso e atravessou os séculos carregando o preço disso.</p><p>Nas terras queimadas onde a antiga cidade existiu, um homem sem sobrenome ergue casas com as próprias mãos e reúne aldeias esquecidas sob um único estandarte: o negro e o dourado.</p><p>Assim nasce Mortis Aurea — um império feito de gente que não tinha para onde ir.</p><a class="text-link" href="#livro">Entre nessa história <span>⟶</span></a></div>
-      </div>
-    </section>
-    <section class="book-section section" id="livro">
-      <div class="book-glow" aria-hidden="true"></div>
-      <div class="book-layout">
-        <div class="book-stage reveal" aria-label="Mockup tridimensional da capa do livro">
-          <div class="book-shadow"></div><div class="book-object"><div class="book-pages"></div><div class="book-cover"><img src="capa-cinzas-do-passado.webp" alt="Capa de Crônicas do Negro e do Dourado I: Cinzas do Passado, de Caio Almeida"></div></div>
-          <div class="book-edition">A semente de um novo império <span>✦</span></div>
+      <img class="hero-backdrop" src="assets/site/arkhavel-collapse.webp" alt="" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-inner page-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Crônicas do Negro e do Dourado <span class="eyebrow-index">· Livro I</span></p>
+          <h1 id="hero-title"><span class="hero-line">O Universo</span><br>de <em>Arkhavel</em></h1>
+          <p class="hero-manifesto">Dos escombros de uma era esquecida, nasce a história de um novo império.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#portal">Explorar o universo <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="#livro">Conhecer a obra <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-location"><span class="status-dot" aria-hidden="true"></span> Um universo literário em expansão <span class="hero-location-rule"></span> Aethrion</p>
         </div>
-        <div class="book-copy reveal"><p class="overline">O primeiro volume</p><h2 id="book-title">Cinzas<br>do <em>Passado</em></h2><div class="gold-rule"><span>✦</span></div>
-          <p class="book-deck">Uma cidade caiu. Séculos se passaram. E, entre as ruínas, alguém ousou começar de novo.</p>
+
+        <div class="hero-book reveal" data-book-tilt>
+          <div class="hero-book-orbit" aria-hidden="true"></div>
+          <figure class="book-object">
+            <span class="book-spine" aria-hidden="true"></span>
+            <img src="capa-cinzas-do-passado.webp" alt="Capa oficial de Cinzas do Passado, primeiro volume de Crônicas do Negro e do Dourado" width="1024" height="1792">
+          </figure>
+          <div class="book-folio"><span>Volume I</span><i aria-hidden="true"></i><span>Cinzas do Passado</span></div>
+        </div>
+      </div>
+      <a class="hero-scroll" href="#origens"><span>Descer ao arquivo</span><i aria-hidden="true"></i></a>
+      <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>O começo</span></div>
+    </section>
+
+    <section class="origin-section section-shell" id="origens" aria-labelledby="origin-title">
+      <div class="section-topline reveal"><span class="section-no">01</span><span class="section-label">Do colapso ao recomeço</span><span class="section-rule"></span><span class="section-context">Prólogo · Capítulo I</span></div>
+      <div class="origin-grid page-wrap">
+        <figure class="origin-visual reveal">
+          <img src="assets/site/draemor-rebuild.webp" alt="Ilustração atmosférica de uma casa sendo reconstruída num vale coberto por cinzas">
+          <figcaption><span>Vardhena</span><i aria-hidden="true"></i><span>Arredores de Draemor</span></figcaption>
+        </figure>
+        <article class="origin-copy reveal">
+          <p class="overline">Setecentos e cinquenta anos depois</p>
+          <h2 id="origin-title">O primeiro gesto foi <em>reconstruir.</em></h2>
+          <p class="origin-lead">A antiga cidade caiu. Entre as ruínas, o Livro I começa com uma casa que alguém tenta erguer outra vez.</p>
+          <p>Nos arredores de Draemor, Kai encontra um aldeão trabalhando sozinho. O encontro não começa com uma coroa ou uma batalha: começa com madeira, pedra e duas pessoas dividindo o peso da reconstrução.</p>
+          <a class="text-link" href="#arquivo">Ler os registros do início <span aria-hidden="true">⟶</span></a>
+          <div class="origin-footnote"><span class="footnote-mark">I</span><span>Referência narrativa<br><b>Capítulo I · p. 5</b></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="exploration-section section-shell" id="portal" aria-labelledby="portal-title">
+      <div class="section-topline reveal"><span class="section-no">02</span><span class="section-label">Um mundo para percorrer</span><span class="section-rule"></span><span class="section-context">Portal de Arkhavel</span></div>
+      <div class="exploration-heading page-wrap reveal">
+        <div><p class="overline">Escolha um registro</p><h2 id="portal-title">As portas de <em>Aethrion.</em></h2></div>
+        <p>Biblioteca, arquivo e atlas se abrem conforme os registros são preparados. As áreas ainda sem material permanecem assinaladas.</p>
+      </div>
+      <div class="explorer page-wrap">
+        <div class="explorer-stage" id="explorer-stage" role="tabpanel" tabindex="0" aria-labelledby="explorer-tab-library">
+          <img id="explorer-image" class="explorer-image" src="assets/site/imperial-library.webp" alt="Interior de biblioteca monumental, usado como ilustração editorial">
+          <div class="explorer-scrim" aria-hidden="true"></div>
+          <div class="explorer-copy">
+            <p class="explorer-count"><span id="explorer-number">01</span><i></i><span id="explorer-category">Leitura</span></p>
+            <span id="explorer-status" class="explorer-status" hidden></span>
+            <h3 id="explorer-title">Biblioteca Imperial</h3>
+            <p id="explorer-description">Obras e volumes publicados da saga, preservados em uma biblioteca dedicada à leitura.</p>
+            <a id="explorer-link" class="text-link" href="#livro">Entrar na biblioteca <span aria-hidden="true">⟶</span></a>
+            <span id="explorer-locked" class="locked-note" hidden>Este registro será aberto quando houver material aprovado.</span>
+          </div>
+          <div class="explorer-caption"><span>O Universo de Arkhavel</span><span id="explorer-caption-scene">Acervo editorial</span></div>
+        </div>
+        <div class="explorer-controls">
+          <button class="explorer-step" type="button" data-explorer-prev aria-label="Área anterior">←</button>
+          <div class="explorer-tabs" role="tablist" aria-label="Áreas do universo">
+            <button type="button" role="tab" aria-selected="true" aria-controls="explorer-stage" tabindex="0" data-explorer-tab="library"><span>01</span><b>Biblioteca</b></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="explorer-stage" tabindex="-1" data-explorer-tab="archive"><span>02</span><b>Arquivo</b></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="explorer-stage" tabindex="-1" data-explorer-tab="atlas"><span>03</span><b>Atlas</b></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="explorer-stage" tabindex="-1" data-explorer-tab="echoes"><span>04</span><b>Ecos de Mortis</b><i class="tab-lock">Em breve</i></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="explorer-stage" tabindex="-1" data-explorer-tab="news"><span>05</span><b>Notícias</b><i class="tab-lock">Em breve</i></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="explorer-stage" tabindex="-1" data-explorer-tab="series"><span>06</span><b>A saga</b></button>
+          </div>
+          <button class="explorer-step" type="button" data-explorer-next aria-label="Próxima área">→</button>
+        </div>
+        <p id="explorer-live" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="book-section section-shell" id="livro" aria-labelledby="book-title">
+      <div class="book-backdrop" aria-hidden="true"></div>
+      <div class="section-topline reveal"><span class="section-no">03</span><span class="section-label">Biblioteca Imperial · Volume I</span><span class="section-rule"></span><span class="section-context">Obra publicada</span></div>
+      <div class="book-layout page-wrap">
+        <div class="book-display reveal" data-book-tilt>
+          <div class="book-light" aria-hidden="true"></div>
+          <figure class="book-object book-object-large">
+            <span class="book-spine" aria-hidden="true"></span>
+            <img src="capa-cinzas-do-passado.webp" alt="Capa oficial de Crônicas do Negro e do Dourado I: Cinzas do Passado, de Caio Almeida" width="1024" height="1792" loading="lazy">
+          </figure>
+          <p class="book-display-caption"><span>Crônicas do Negro e do Dourado</span><i></i><span>Livro I</span></p>
+        </div>
+        <article class="book-copy reveal">
+          <p class="overline">A primeira crônica</p>
+          <h2 id="book-title">Cinzas<br>do <em>Passado</em></h2>
+          <p class="book-subtitle">A Semente de um Novo Império</p>
+          <div class="ornamental-rule" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+          <p class="book-lead">Uma cidade caiu. Séculos se passaram. E, entre as ruínas, alguém ousou começar de novo.</p>
           <p>Althea, princesa de um reino em ruínas, descobre que governar é escolher quem será lembrado. Ao norte, Lord Valerius Noxus constrói sua própria unificação — com pactos, memória e uma paciência que não perdoa.</p>
           <p>Duas potências crescem no mesmo continente. Uma pergunta pesa mais a cada dia: o que permanece quando o homem que segura o mundo não pode mais segurá-lo?</p>
-          <div class="book-meta"><span><b>Autor</b>Caio Almeida</span><span><b>Série</b>Crônicas do Negro e do Dourado · I</span></div>
-          <a class="button button-gold buy-button" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Comprar na Amazon <span>↗</span></a>
-          <p class="store-note">Você será direcionado à página do livro na Amazon Brasil.</p>
+          <div class="book-meta"><span><small>Autor</small>Caio Almeida</span><span><small>Série</small>Crônicas do Negro e do Dourado · I</span></div>
+          <div class="format-picker" role="group" aria-label="Formato do livro">
+            <span class="format-label">Escolha um formato</span>
+            <div class="format-options">
+              <button type="button" data-format="kindle" aria-pressed="true">Kindle</button>
+              <button type="button" data-format="paperback" aria-pressed="false">Capa comum</button>
+              <button type="button" data-format="hardcover" aria-pressed="false">Capa dura</button>
+            </div>
+            <p id="format-feedback" class="format-feedback" aria-live="polite">Formato selecionado: Kindle.</p>
+          </div>
+          <a class="button button-primary buy-button" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Ver o livro na Amazon <span aria-hidden="true">↗</span></a>
+          <p class="store-note">A disponibilidade e os formatos são exibidos na página da Amazon.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="archive-section section-shell" id="arquivo" aria-labelledby="archive-title">
+      <div class="section-topline reveal"><span class="section-no">04</span><span class="section-label">Arquivo de Arkhavel</span><span class="section-rule"></span><span class="section-context">Registros do Livro I</span></div>
+      <div class="archive-heading page-wrap reveal">
+        <div><p class="overline">Fragmentos com origem</p><h2 id="archive-title">O que o livro <em>registra.</em></h2></div>
+        <p>Os marcos abaixo citam apenas informações localizadas na narrativa e no material editorial autorizado.</p>
+      </div>
+      <div class="archive-layout page-wrap">
+        <div class="archive-image reveal">
+          <img src="assets/site/arkhavel-collapse.webp" alt="Torres e pontes da antiga Arkhavel desaparecendo entre fumaça e fragmentos de pedra" loading="lazy">
+          <span class="archive-image-label">Lâmina de arquivo · ilustração atmosférica</span>
+        </div>
+        <ol class="archive-timeline">
+          <li class="archive-entry reveal">
+            <span class="timeline-marker">I</span>
+            <details open>
+              <summary><span class="timeline-date">Há doze séculos</span><span class="timeline-title">Arkhavel antes da queda</span><span class="timeline-toggle" aria-hidden="true">+</span></summary>
+              <div class="timeline-body"><p>O prólogo recorda Arkhavel como um farol de magia e poder, com cidades suspensas entre nuvens e pontes marcadas por feitiços antigos.</p><small>Prólogo · p. 3</small></div>
+            </details>
+          </li>
+          <li class="archive-entry reveal">
+            <span class="timeline-marker">II</span>
+            <details>
+              <summary><span class="timeline-date">750 anos antes do início</span><span class="timeline-title">O colapso de Arkhavel</span><span class="timeline-toggle" aria-hidden="true">+</span></summary>
+              <div class="timeline-body"><p>Torres caem, cidades suspensas se despedaçam e, após o silêncio, restam ruínas fumegantes.</p><small>Prólogo · pp. 3–4</small></div>
+            </details>
+          </li>
+          <li class="archive-entry reveal">
+            <span class="timeline-marker">III</span>
+            <details>
+              <summary><span class="timeline-date">Início do Livro I</span><span class="timeline-title">Kai e a casa em Draemor</span><span class="timeline-toggle" aria-hidden="true">+</span></summary>
+              <div class="timeline-body"><p>Nos arredores da vila, Kai encontra um aldeão tentando reconstruir a casa. O primeiro capítulo situa a narrativa setecentos e cinquenta anos após o colapso.</p><small>Capítulo I · p. 5</small></div>
+            </details>
+          </li>
+        </ol>
+      </div>
+      <p class="source-note page-wrap">Esta seleção não é uma cronologia completa. Cada registro indica sua origem e mantém em aberto o que ainda não foi confirmado.</p>
+    </section>
+
+    <section class="atlas-feature section-shell" id="atlas" aria-labelledby="atlas-title">
+      <img class="atlas-feature-image" src="assets/site/corrupted-forest.webp" alt="" loading="lazy">
+      <div class="atlas-feature-shade" aria-hidden="true"></div>
+      <div class="atlas-feature-content page-wrap reveal">
+        <div>
+          <p class="overline">Atlas Interativo · Aethrion</p>
+          <h2 id="atlas-title">Cinco continentes.<br><em>Conhecimento em camadas.</em></h2>
+          <p>Vardhena está aberta à exploração. Eryndor permanece parcialmente conhecido. Kharveth, Namaroth e Vaeloria seguem bloqueados nesta etapa da narrativa.</p>
+          <a class="button button-primary" href="atlas/atlas.html">Abrir o Atlas <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="continent-index" aria-label="Estados de visibilidade dos continentes">
+          <a href="atlas/atlas.html?continente=vardhena"><span class="continent-state">Aberto</span><b>Vardhena</b><i>01</i></a>
+          <a href="atlas/atlas.html?continente=eryndor"><span class="continent-state">Parcial</span><b>Eryndor</b><i>02</i></a>
+          <a href="atlas/atlas.html?continente=kharveth"><span class="continent-state">Bloqueado</span><b>Kharveth</b><i>03</i></a>
+          <a href="atlas/atlas.html?continente=namaroth"><span class="continent-state">Bloqueado</span><b>Namaroth</b><i>04</i></a>
+          <a href="atlas/atlas.html?continente=vaeloria"><span class="continent-state">Bloqueado</span><b>Vaeloria</b><i>05</i></a>
+          <small>Índice editorial · sem escala ou posição geográfica</small>
         </div>
       </div>
     </section>
-    <section class="quote-section" aria-label="Tema da saga"><div class="quote-frame reveal"><span class="quote-mark">“</span><p>O que permanece quando o mundo<br>não pode mais ser segurado?</p><span class="quote-credit">— Uma pergunta de Mortis Aurea</span><span class="quote-ornament">✳</span></div></section>
-    <section class="author section" id="autor"><div class="author-ornament" aria-hidden="true">✳</div><div class="author-copy reveal"><p class="overline">Por trás das crônicas</p><h2>Caio <em>Almeida</em></h2><p>Caio Almeida é o autor de <i>Crônicas do Negro e do Dourado</i>, uma saga de fantasia sobre impérios, memória e as pessoas que tentam reconstruir o que a história deixou para trás.</p><p>Em <i>Cinzas do Passado</i>, primeiro volume da série, ele convida o leitor a atravessar as ruínas de Arkhavel e acompanhar o nascimento de um novo império.</p><a class="social-link" href="https://www.instagram.com/o__duque/" target="_blank" rel="noopener noreferrer"><span class="instagram-icon">◎</span> Acompanhe <b>@o__duque</b> <span>↗</span></a></div><figure class="author-portrait reveal"><img src="caio-almeida.webp" alt="Caio Almeida em traje de fantasia, diante de um salão com emblemas dourados"><figcaption>Caio Almeida <span>✦</span></figcaption></figure></section>
-    <section class="contact section" id="contato"><div class="contact-inner reveal"><p class="overline">A história continua</p><h2>Entre para<br><em>Mortis Aurea</em></h2><p>Conheça o primeiro volume e acompanhe as novidades da saga.</p><div class="contact-actions"><a class="button button-gold" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Comprar na Amazon <span>↗</span></a><a class="button button-quiet" href="https://www.instagram.com/o__duque/" target="_blank" rel="noopener noreferrer">Instagram @o__duque <span>↗</span></a></div></div></section>
+
+    <section class="future-section section-shell" aria-labelledby="future-title">
+      <div class="section-topline reveal"><span class="section-no">05</span><span class="section-label">Novos registros aguardam sua hora</span><span class="section-rule"></span><span class="section-context">Abertura editorial gradual</span></div>
+      <div class="future-heading page-wrap reveal"><p class="overline">O universo continua crescendo</p><h2 id="future-title">Há portas que ainda <em>aguardam.</em></h2></div>
+      <div class="future-grid page-wrap">
+        <article class="future-card future-echoes reveal">
+          <img src="assets/site/imperial-library.webp" alt="" loading="lazy">
+          <div class="future-card-shade" aria-hidden="true"></div>
+          <div class="future-card-content"><span class="future-tag">Em breve</span><p class="overline">Arquivo audiovisual</p><h3>Ecos de Mortis</h3><p>Esta área será aberta quando os conteúdos forem preparados e aprovados.</p></div>
+        </article>
+        <article class="future-card future-news reveal">
+          <img src="assets/site/draemor-rebuild.webp" alt="" loading="lazy">
+          <div class="future-card-shade" aria-hidden="true"></div>
+          <div class="future-card-content"><span class="future-tag">Em breve</span><p class="overline">Gazeta imperial</p><h3>Notícias e novidades</h3><p>Comunicados oficiais serão reunidos aqui quando estiverem disponíveis.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="quote-section" aria-label="Trecho do Livro I">
+      <img src="assets/site/corrupted-forest.webp" alt="" loading="lazy">
+      <div class="quote-shade" aria-hidden="true"></div>
+      <figure class="quote-frame reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Às vezes, para proteger,<br>é preciso encará-lo.</blockquote><figcaption>Kai <i aria-hidden="true"></i> Capítulo I</figcaption></figure>
+    </section>
+
+    <section class="author-section section-shell" id="autor" aria-labelledby="author-title">
+      <div class="section-topline reveal"><span class="section-no">06</span><span class="section-label">Por trás das crônicas</span><span class="section-rule"></span><span class="section-context">O autor</span></div>
+      <div class="author-layout page-wrap">
+        <article class="author-copy reveal">
+          <p class="overline">Caio Almeida</p>
+          <h2 id="author-title">Uma história<br>não termina quando<br>o livro se <em>fecha.</em></h2>
+          <p>Caio Almeida é o autor de <i>Crônicas do Negro e do Dourado</i>, uma saga de fantasia sobre impérios, memória e as pessoas que tentam reconstruir o que a história deixou para trás.</p>
+          <p>Em <i>Cinzas do Passado</i>, primeiro volume da série, ele convida o leitor a atravessar as ruínas de Arkhavel e acompanhar o nascimento de um novo império.</p>
+          <a class="social-link" href="https://www.instagram.com/o__duque/" target="_blank" rel="noopener noreferrer">Acompanhe <b>@o__duque</b><span aria-hidden="true">↗</span></a>
+        </article>
+        <figure class="author-portrait reveal"><img src="caio-almeida.webp" alt="Retrato de Caio Almeida em traje escuro com detalhes dourados" loading="lazy"><figcaption>Caio Almeida</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="closing-section" id="contato" aria-labelledby="closing-title">
+      <img src="assets/site/arkhavel-collapse.webp" alt="" loading="lazy">
+      <div class="closing-shade" aria-hidden="true"></div>
+      <div class="closing-copy page-wrap reveal">
+        <p class="overline">Crônicas do Negro e do Dourado · Livro I</p>
+        <h2 id="closing-title">A próxima página<br>começa <em>agora.</em></h2>
+        <div class="closing-actions"><a class="button button-primary" href="https://www.amazon.com.br/dp/B0HV6X9HLR" target="_blank" rel="noopener noreferrer">Conhecer Cinzas do Passado <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://www.instagram.com/o__duque/" target="_blank" rel="noopener noreferrer">Instagram @o__duque <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
   </main>
-  <footer class="footer"><a class="footer-brand" href="#inicio">✳ <span>Crônicas do Negro e do Dourado</span></a><span>Uma saga de Caio Almeida</span><a href="#inicio">Voltar ao início ↑</a><small>© <span id="year">2026</span> Caio Almeida. Todos os direitos reservados.</small></footer>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#inicio"><span>O Universo de</span><b>Arkhavel</b></a>
+    <p>Crônicas do Negro e do Dourado <i>·</i> Caio Almeida</p>
+    <a class="footer-top" href="#inicio">Voltar ao início ↑</a>
+    <small>© <span id="year">2026</span> Caio Almeida. Todos os direitos reservados.</small>
+  </footer>
 </body>
 </html>
-
-

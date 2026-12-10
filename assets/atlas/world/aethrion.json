@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "world": {
+    "id": "aethrion",
+    "name": "Aethrion",
+    "continent_count": 5,
+    "canon_status": "confirmed",
+    "visibility": "partial",
+    "discovery_status": "fragmentary",
+    "narrative_release": "partial",
+    "spoiler_level": "none",
+    "continents": [
+      {
+        "id": "vardhena",
+        "name": "Vardhena",
+        "data_file": "continents/vardhena.json",
+        "canon_status": "confirmed",
+        "visibility": "open",
+        "discovery_status": "explored",
+        "narrative_release": "revealed",
+        "spoiler_level": "none"
+      },
+      {
+        "id": "eryndor",
+        "name": "Eryndor",
+        "data_file": "continents/eryndor.json",
+        "canon_status": "confirmed",
+        "visibility": "partial",
+        "discovery_status": "fragmentary",
+        "narrative_release": "partial",
+        "spoiler_level": "minor"
+      },
+      {
+        "id": "kharveth",
+        "name": "Kharveth",
+        "data_file": "continents/kharveth.json",
+        "canon_status": "confirmed",
+        "visibility": "locked",
+        "discovery_status": "unknown",
+        "narrative_release": "withheld",
+        "spoiler_level": "major"
+      },
+      {
+        "id": "namaroth",
+        "name": "Namaroth",
+        "data_file": "continents/namaroth.json",
+        "canon_status": "confirmed",
+        "visibility": "locked",
+        "discovery_status": "unknown",
+        "narrative_release": "withheld",
+        "spoiler_level": "major"
+      },
+      {
+        "id": "vaeloria",
+        "name": "Vaeloria",
+        "data_file": "continents/vaeloria.json",
+        "canon_status": "confirmed",
+        "visibility": "locked",
+        "discovery_status": "unknown",
+        "narrative_release": "withheld",
+        "spoiler_level": "major"
+      }
+    ]
+  }
+}

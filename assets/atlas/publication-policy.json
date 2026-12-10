@@ -1,0 +1,32 @@
+{
+  "id": "public-release-policy",
+  "version": "1.0.0",
+  "known_canon_statuses": [
+    "confirmed",
+    "incorporated",
+    "proposal",
+    "reserved",
+    "unknown"
+  ],
+  "canon_status": [
+    "confirmed",
+    "incorporated"
+  ],
+  "visibility": [
+    "open",
+    "partial"
+  ],
+  "discovery_status": [
+    "explored",
+    "fragmentary"
+  ],
+  "narrative_release": [
+    "revealed",
+    "partial"
+  ],
+  "spoiler_level_without_opt_in": [
+    "none",
+    "minor"
+  ],
+  "notes": "Este arquivo descreve estados editoriais, não constitui um controle de segurança. Apenas o conjunto curado de dados públicos é compilado no site estático. Registros reservados não devem ser adicionados a assets entregues ao visitante."
+}
