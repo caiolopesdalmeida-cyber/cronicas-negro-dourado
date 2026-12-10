@@ -274,6 +274,10 @@ if (list) {
     const entity = publicEntities.find((item) => item.id === id);
     if (!entity) return;
     if (id === 'luminar') {
+      // Mesmo contrato de seleção usado por Mortis Aurea: zoom pertence ao palco do mapa.
+      stage.dataset.zoom = 'in';
+      stage.style.setProperty('--zoom-x', '68%');
+      stage.style.setProperty('--zoom-y', '20%');
       eryndorMapWrap?.classList.add('is-luminar-zoom');
       eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'true');
     }
