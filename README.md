@@ -6,11 +6,14 @@ Site estático em português, preparado para GitHub Pages. Inclui capa do livro,
 
 - **Biblioteca Imperial:** catálogo inicial com o Livro I e acesso à página da Amazon.
 - **Arquivo de Arkhavel:** marcos narrativos com capítulo e página de referência no Livro I.
-- **Atlas Interativo:** índice pesquisável de lugares citados, sem coordenadas ou fronteiras inferidas.
-- **Ecos de Mortis:** registro textual de uma tradição citada no Capítulo IV; áudio ou conteúdo complementar aguardam aprovação editorial.
-- **Notícias e novidades:** espaço para atualizações oficiais e ligação ao Instagram do autor.
+- **Atlas Interativo:** módulo independente em `atlas/atlas.html`, com dados JSON separados da interface, estados editoriais por registro, camadas e suporte a GeoJSON.
+- **Ecos de Mortis** e **Notícias e novidades:** visíveis no portal com o estado “Em breve”.
 
-Os registros narrativos indicam suas fontes no livro. Lacunas canônicas e dados geográficos não confirmados permanecem pendentes de validação do autor.
+O Atlas apresenta os cinco continentes de Aethrion. Arkhavel é tratada como antiga cidade e território histórico de Vardhena. Vardhena está aberta; Eryndor aparece parcialmente, sem cartografia detalhada; os demais continentes estão bloqueados. Os arquivos GeoJSON estão vazios até haver cartografia aprovada.
+
+## Dados editoriais e visibilidade
+
+Os registros usam `canon_status`, `visibility`, `discovery_status`, `narrative_release` e `spoiler_level`. A interface só apresenta registros aprovados pela política pública. Como o GitHub Pages é estático, os dados não liberados ficam fora dos arquivos públicos; um filtro de interface não é controle de acesso.
 
 ## Publicação
 
