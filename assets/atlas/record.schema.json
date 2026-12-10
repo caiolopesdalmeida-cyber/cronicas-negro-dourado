@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro editorial do Atlas de Aethrion",
+  "type": "object",
+  "required": [
+    "id",
+    "canon_status",
+    "visibility",
+    "discovery_status",
+    "narrative_release",
+    "spoiler_level"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "canon_status": {
+      "enum": [
+        "confirmed",
+        "incorporated",
+        "provisional",
+        "unknown"
+      ]
+    },
+    "visibility": {
+      "enum": [
+        "open",
+        "partial",
+        "locked",
+        "blocked"
+      ]
+    },
+    "discovery_status": {
+      "enum": [
+        "explored",
+        "fragmentary",
+        "unknown",
+        "blocked"
+      ]
+    },
+    "narrative_release": {
+      "enum": [
+        "revealed",
+        "partial",
+        "withheld"
+      ]
+    },
+    "spoiler_level": {
+      "enum": [
+        "none",
+        "minor",
+        "major"
+      ]
+    },
+    "geometry": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "additionalProperties": true
+}
