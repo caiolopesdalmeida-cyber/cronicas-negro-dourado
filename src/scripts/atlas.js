@@ -271,6 +271,7 @@ if (list) {
     if (!entity) return;
     if (id === 'luminar') {
       eryndorMapWrap?.classList.add('is-luminar-zoom');
+      eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'true');
     }
     showRecord(entity, entity.kind, 'Eryndor · maior ilha · baía portuária');
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -315,17 +316,18 @@ if (list) {
     });
   });
   entityList?.querySelectorAll('[data-entity]').forEach((button) => button.addEventListener('click', () => {
-    const entity = publicEntities.find((item) => item.id === button.dataset.entity);
-    showRecord(entity, entity.kind, 'Eryndor · apresentação parcial');
+    openEntity(button.dataset.entity);
   }));
   detailClose?.addEventListener('click', () => {
     detail.hidden = true;
     eryndorMapWrap?.classList.remove('is-luminar-zoom');
+    eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'false');
     selectMapRecord('', '');
   });
   mapReset?.addEventListener('click', () => {
     detail.hidden = true;
-    eryndorMapWrap?.querySelector('.eryndor-map-art')?.classList.remove('is-luminar-zoom');
+    eryndorMapWrap?.classList.remove('is-luminar-zoom');
+    eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'false');
     selectMapRecord('', '');
     stage.dataset.zoom = '';
   });
