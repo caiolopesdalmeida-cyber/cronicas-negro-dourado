@@ -272,6 +272,27 @@ if (list) {
     showRecord(entity, entity.kind, 'Eryndor · maior ilha · baía portuária');
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
+  document.querySelectorAll('[data-world-city="luminar"]').forEach((node) => {
+    const activateLuminar = () => {
+      const worldMap = document.querySelector('.aethrion-world-map');
+      worldMap?.classList.add('luminar-zoom');
+      window.setTimeout(() => worldMap?.classList.remove('luminar-zoom'), 1100);
+      const open = () => {
+        const eryndorOption = options.find((item) => item.dataset.continent === 'eryndor');
+        eryndorOption?.click();
+        window.setTimeout(() => openEntity('luminar'), 80);
+      };
+      if (currentContinent !== 'eryndor') open();
+      else openEntity('luminar');
+    };
+    node.addEventListener('click', activateLuminar);
+    node.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activateLuminar();
+      }
+    });
+  });
   document.querySelectorAll('[data-open-entity]').forEach((button) => {
     const activateEntity = () => {
       if (button.dataset.openEntity === 'luminar' && currentContinent !== 'eryndor') {
