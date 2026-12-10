@@ -115,6 +115,10 @@ if (list) {
     const continent = continents.find((item) => item.id === id);
     if (!continent) return;
     currentContinent = id;
+    // Cada continente abre sempre em estado neutro; Luminar só aproxima após clique explícito.
+    eryndorMapWrap?.classList.remove('is-luminar-zoom');
+    eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'false');
+    stage.dataset.zoom = '';
     if (worldView && continentView) { worldView.hidden = true; workbench.hidden = false; continentView.hidden = false; }
     options.forEach((button) => button.setAttribute('aria-selected', String(button.dataset.continent === id)));
     selectedTitle.textContent = continent.name;
