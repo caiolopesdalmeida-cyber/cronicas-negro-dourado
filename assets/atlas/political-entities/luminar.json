@@ -1,0 +1,16 @@
+{
+  "id": "luminar",
+  "name": "Luminar",
+  "type": "federative_mercantile_naval_kingdom",
+  "continent": "eryndor",
+  "government": "council",
+  "council": "Conselho das Casas Mercantes e dos Capitães",
+  "maritime_power": true,
+  "hereditary_monarchy": false,
+  "canon_status": "confirmed",
+  "visibility": "partial",
+  "discovery_status": "fragmentary",
+  "narrative_release": "partial",
+  "spoiler_level": "minor",
+  "public_summary": "Reino-federativo mercante e naval, governado pelo Conselho das Casas Mercantes e dos Capitães."
+}
