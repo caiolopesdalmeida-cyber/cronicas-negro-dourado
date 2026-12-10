@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const {
+  title = 'O Universo de Arkhavel',
+  description = 'Portal oficial de Crônicas do Negro e do Dourado, de Caio Almeida.',
+  image = 'capa-cinzas-do-passado.webp',
+  page = 'home',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const pathname = Astro.url.pathname.replace(/^\/+/, '');
+const canonical = new URL(base + pathname, Astro.site);
+const socialImage = new URL(base + image, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Caio Almeida" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="O Universo de Arkhavel" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage.toString()} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={canonical.toString()} />
+    <link rel="icon" href={base + 'sun.svg'} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body id="topo" data-page={page}>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+    <div class="chapter-sheen" aria-hidden="true"></div>
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+    <button class="ambience-toggle" type="button" aria-pressed="false" aria-label="Ativar som ambiente" title="Ativar som ambiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+    </button>
+    <audio id="site-ambience" preload="none" loop>
+      <source src={base + 'assets/site/aethrion-ecos-da-eternidade.wav'} type="audio/wav" />
+    </audio>
+    <div class="site-noise" aria-hidden="true"></div>
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

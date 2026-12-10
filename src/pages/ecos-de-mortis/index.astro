@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/inner-pages.css';
+const base = import.meta.env.BASE_URL;
+---
+<SiteLayout title="Ecos de Mortis | O Universo de Arkhavel" description="Arquivo audiovisual de O Universo de Arkhavel. Conteúdo em preparação." page="ecos">
+  <main id="conteudo">
+    <section class="page-hero waiting-hero">
+      <img src={base + 'assets/site/corrupted-forest.webp'} alt="" fetchpriority="high" />
+      <div class="page-width page-hero-content" data-reveal>
+        <p class="eyebrow">Arquivo audiovisual · Dossiê 04</p>
+        <h1 class="display-title">Ecos de<br /><em>Mortis</em></h1>
+        <p>Uma nova forma de atravessar as crônicas está sendo preparada.</p>
+      </div>
+    </section>
+    <section class="waiting-section section-block">
+      <div class="page-width waiting-card" data-reveal>
+        <span class="waiting-sigil" aria-hidden="true">✳</span>
+        <p class="section-label">Em breve</p>
+        <h2 class="section-title">Esta porta<br /><em>ainda aguarda.</em></h2>
+        <p>O espaço será aberto quando o autor disponibilizar e aprovar o material. Até lá, esta página permanece reservada.</p>
+        <a class="button button-ghost" href={base}>Voltar ao portal <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

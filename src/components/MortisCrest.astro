@@ -1,0 +1,41 @@
+---
+const { class: className = '', label = 'Estandarte de Mortis Aurea' } = Astro.props;
+---
+<svg
+  class:list={['mortis-crest', className]}
+  viewBox="0 0 320 440"
+  role="img"
+  aria-label={label}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path class="crest-cloth" d="M54 12 Q158 3 266 13 L257 356 L214 391 L160 357 L105 391 L63 354Z" />
+  <path class="crest-cloth-edge" d="M64 22 Q158 14 256 23 L249 348 L213 378 L160 346 L106 378 L72 348Z" />
+  <path class="crest-stitch crest-stitch-left" d="M76 32 Q82 180 79 340 M245 33 Q238 180 242 340" />
+  <path class="crest-stitch" d="M91 31 Q158 25 229 32 M91 342 L108 365 L160 335 L211 365 L231 343" />
+
+  <g class="crest-crown" aria-hidden="true">
+    <path d="M137 84 L142 62 L154 75 L160 53 L167 75 L180 62 L184 84Z" />
+    <path d="M140 86 Q160 91 181 86 L178 94 Q160 99 143 94Z" />
+    <circle cx="142" cy="62" r="2.3" /><circle cx="160" cy="53" r="2.7" /><circle cx="180" cy="62" r="2.3" />
+  </g>
+
+  <g class="crest-ouroboros" aria-hidden="true">
+    <path class="ouroboros-shadow" pathLength="1" d="M154 99 C110 98 78 130 77 176 C75 225 111 263 160 266 C210 268 247 231 247 183 C247 142 223 109 188 100" />
+    <path class="ouroboros-body" pathLength="1" d="M154 99 C110 98 78 130 77 176 C75 225 111 263 160 266 C210 268 247 231 247 183 C247 142 223 109 188 100" />
+    <path class="ouroboros-inner" pathLength="1" d="M154 111 C116 111 90 139 89 177 C88 219 119 251 160 253 C201 255 235 223 235 184 C235 151 216 123 188 111" />
+    <path class="ouroboros-tail" d="M153 99 L168 91 L166 104 L158 111Z" />
+    <path class="ouroboros-head" d="M188 91 C204 88 218 95 226 106 L211 118 L190 111 L178 102Z" />
+    <path class="ouroboros-jaw" d="M188 104 Q204 111 216 105" />
+    <circle class="ouroboros-eye" cx="211" cy="99" r="2.2" />
+    <path class="ouroboros-scale" d="M105 121l9 6m-23 28 11 2m-12 35 11-1m3 36 10-5m115-81-10 2m11 34-11-1m7 35-10-5m-22 34-8-7" />
+  </g>
+
+  <g class="crest-tree" aria-hidden="true">
+    <path class="tree-trunk" pathLength="1" d="M160 120 C158 147 162 166 159 185 C158 204 161 223 159 245" />
+    <path class="tree-branches" pathLength="1" d="M159 145 C145 136 139 124 136 115 M159 153 C174 141 180 126 183 115 M159 164 C143 159 131 149 126 138 M160 168 C176 161 188 148 192 136 M159 181 C143 179 130 170 119 161 M160 184 C177 181 191 171 202 158 M159 198 C145 197 130 191 119 181 M160 202 C175 199 189 190 201 179 M159 215 C146 213 135 209 125 201 M160 218 C174 215 187 207 196 197" />
+    <path class="tree-twigs" pathLength="1" d="M137 116l-8-8m11 12 1-13m42 9 8-9m-10 12-1-13m-54 33-9-5m11 8 1-11m71 5 10-6m-12 9-1-11m-82 37-10-5m13 8 1-11m82 9 11-7m-13 10-1-11m-81 31-10-5m13 8 1-10m73 9 10-6m-13 9-1-10" />
+    <path class="tree-roots" pathLength="1" d="M159 241 C155 257 146 266 136 275 M159 243 C163 258 174 268 184 276 M157 246 C149 252 140 254 129 254 M162 247 C172 252 181 253 193 251 M153 253 C148 264 146 273 146 282 M166 254 C170 266 171 273 169 283" />
+  </g>
+
+  <path class="crest-cloth-fold" d="M83 44 Q92 160 85 304 M235 47 Q225 169 234 304" />
+</svg>

@@ -176,3 +176,39 @@ O diagnóstico deve distinguir ferramentas realmente acessíveis de ferramentas 
 
 Objetivo: aproveitar com eficiência o ecossistema de ferramentas disponível, mantendo baixo custo e o controle do proprietário sobre as decisões do projeto.
 
+### 13. Diretriz cartográfica de Aethrion
+
+Aethrion possui exatamente cinco continentes: Vardhena, Eryndor, Kharveth, Namaroth e Vaeloria. Arkhavel é uma antiga cidade e território histórico de Vardhena, nunca um continente. Vardhena é o continente principal do Livro I.
+
+Luminar está associada a Eryndor. É um reino-federativo mercante e naval governado pelo Conselho das Casas Mercantes e dos Capitães; não é uma cidade nem uma monarquia hereditária. Mirialis Selevim integra o Conselho e possui influência política. Detalhes não liberados de redes marítimas não devem ser publicados.
+
+A interface pública deverá manter Vardhena aberta, Eryndor parcial e Kharveth, Namaroth e Vaeloria desconhecidos/bloqueados. O estado desconhecido não deve ser tratado como inexistência. A cartografia detalhada de Eryndor e qualquer geografia dos três continentes bloqueados ficam fora do pacote público.
+
+Todo registro cartográfico deverá distinguir canon_status, visibility, discovery_status, narrative_release e spoiler_level. O estado do cânone deve permitir confirmed, incorporated, proposal, reserved e unknown. Geometria proposta não é cânone confirmado.
+
+Dados de planejamento não devem ser incluídos nos assets públicos, bundles JavaScript, GeoJSON publicados, páginas, URLs ou endpoints. O repositório é público; conteúdo reservado não pode ser considerado privado por estar fora da interface.
+
+### 14. Aprovação de mapas
+
+Não inferir coordenadas, contornos de costa, fronteiras, cursos d’água, relevo ou nomes geográficos como fatos. A Bíblia Cartográfica do autor define relações relativas e permite preparar propostas visuais identificadas como não canônicas.
+
+Antes da integração definitiva, apresentar ao autor a distribuição espacial de Vardhena, incluindo norte, escala, regiões e posições relativas. A geometria só poderá ser convertida para GeoJSON público depois de aprovação expressa. Registrar origem, estado editorial e relações por identificadores permanentes.
+
+Eryndor deve permanecer limitado ao conhecimento liberado pela narrativa. Categorias de rota, portos, passagens e redes marítimas podem ser preparadas em esquema sem coordenadas ou linhas definitivas.
+
+Camadas previstas: física, política, econômica, arcana, histórica, narrativa e rotas. Mudanças históricas não devem receber datas exatas que o autor não estabeleceu. Registros regionais e localidades devem possuir referências de origem sempre que disponíveis.
+
+O autor aprovou a distribuição relativa de Vardhena em 10/12/2026 e pediu uma apresentação de cartografia medieval. Essa aprovação autoriza exibir uma ilustração vetorial sem escala que preserve as relações espaciais aprovadas. Não aprova coordenadas geográficas, limites exatos, cursos d’água definitivos ou fronteiras canônicas. Manter esses traços explicitamente identificados como esquemáticos; o GeoJSON permanece vazio até que haja geometria precisa aprovada.
+
+O Adendo Cartográfico fornecido em 10/12/2026 complementa a Bíblia e atualiza as posições de desenvolvimento: Ghanivart fica a oeste do núcleo central, no interior; Valthera fica no Sul, com litoral meridional e porto em enseada protegida; Draemor fica a oeste ou noroeste do núcleo de Arkhavel; o Norte reúne montanhas, passagens e territórios politicamente fragmentados; as tradições arcanas ficam no interior meridional, a leste ou sudeste de Valthera; o Leste permanece sem cartografia política pública. A distribuição relativa aprovada pode orientar os mapas e as propostas de relevo, hidrografia, rotas e ocupação, sempre sinalizadas como esquemáticas ou propostas.
+
+O adendo também autoriza preparar propostas internas para Eryndor e suas rotas. A posição de Eryndor a leste ou sudeste de Vardhena e a organização detalhada de Luminar são decisões de desenvolvimento, não fatos do Livro I. Não enviar essas geometrias ou relações internas ao pacote público enquanto não houver liberação narrativa explícita. A interface pública continua mostrando Eryndor apenas parcialmente e mantém os três continentes reservados sem cartografia.
+
+### 15. Brasão e abertura cinematográfica
+
+O estandarte canônico de Mortis Aurea possui campo de tecido negro, Ouroboros dourado em forma circular, árvore prateada no interior, raízes visíveis, galhos sem folhas e uma pequena coroa dourada acima da árvore. Não substituir ou complementar esse brasão com símbolos genéricos nem alterar sua identidade.
+
+A abertura deve revelar o estandarte e o brasão com iluminação progressiva, depois apresentar “MORTIS AUREA”, “EX TENEBRIS, AETERNITAS.” e o nome do universo. Deve permitir pular, tocar apenas uma vez por sessão, respeitar movimento reduzido e nunca reproduzir áudio sem consentimento.
+
+Prancha de proposta para revisão pode existir apenas em ambiente local, separada da publicação e identificada como não canônica. Não enviar essa proposta ao GitHub Pages sem a aprovação cartográfica do autor.
+

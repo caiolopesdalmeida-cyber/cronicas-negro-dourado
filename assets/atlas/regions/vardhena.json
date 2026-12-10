@@ -1,4 +1,164 @@
 {
   "continent": "vardhena",
-  "records": []
+  "records": [
+    {
+      "id": "v-01",
+      "name": "Núcleo das Antigas Terras de Arkhavel",
+      "record_type": "historical_region",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Interior central de Vardhena.",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": [
+        "historical",
+        "arcane"
+      ],
+      "related": [
+        "arkhavel",
+        "mortis-aurea",
+        "draemor"
+      ],
+      "source": [
+        "Bíblia Cartográfica e Registro Territorial · seção 3.1",
+        "Livro I · Prólogo"
+      ],
+      "public_summary": "Território histórico da antiga cidade de Arkhavel. A posição relativa está aprovada; a extensão e o contorno mostrados são esquemáticos e sem escala."
+    },
+    {
+      "id": "v-02",
+      "name": "Coração Imperial de Mortis Aurea",
+      "record_type": "political_region",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Região central, sobre as antigas terras de Arkhavel.",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": [
+        "political",
+        "historical"
+      ],
+      "related": [
+        "arkhavel",
+        "mortis-aurea"
+      ],
+      "source": [
+        "Bíblia Cartográfica e Registro Territorial · seções 3.1 e 4.2"
+      ],
+      "public_summary": "Centro territorial, político e administrativo de Mortis Aurea. O império era interiorano em sua origem."
+    },
+    {
+      "id": "v-03",
+      "name": "Região de Ghanivart",
+      "record_type": "agricultural_region",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Oeste do núcleo de Arkhavel e Mortis Aurea, em área interiorana e bacia hidrográfica; posição relativa aprovada.",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": [
+        "physical",
+        "economic"
+      ],
+      "related": [
+        "mortis-aurea"
+      ],
+      "source": [
+        "Bíblia Cartográfica e Registro Territorial · seções 3.1 e 4.3",
+        "Adendo Cartográfico · parte I, seção 4"
+      ],
+      "public_summary": "Região agrícola ocidental associada a cursos d’água, aquedutos, canais elevados, reservatórios e controle de enchentes. As linhas d’água do mapa são esquemáticas."
+    },
+    {
+      "id": "v-04",
+      "name": "Territórios Setentrionais",
+      "record_type": "geographic_and_political_region",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "fragmentary",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Norte de Vardhena.",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": [
+        "physical",
+        "political"
+      ],
+      "related": [
+        "valerius-noxus"
+      ],
+      "source": [
+        "Bíblia Cartográfica e Registro Territorial · seções 3.1 e 4.7"
+      ],
+      "public_summary": "Área setentrional associada a passagens montanhosas, casas independentes e fronteiras de influência instável. Os contornos ilustrados não são limites definitivos."
+    },
+    {
+      "id": "v-05",
+      "name": "Terras de influência de Valerius Noxus",
+      "record_type": "area_of_influence",
+      "canon_status": "confirmed",
+      "visibility": "partial",
+      "discovery_status": "fragmentary",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Norte, próximo às fronteiras imperiais.",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": [
+        "political",
+        "historical"
+      ],
+      "related": [
+        "valerius-noxus",
+        "vardhena-north"
+      ],
+      "source": [
+        "Bíblia Cartográfica e Registro Territorial · seção 3.1"
+      ],
+      "public_summary": "Influência política e militar em expansão; não equivale ao domínio integral sobre o Norte."
+    },
+    {
+      "id": "v-06",
+      "name": "Valthera e o litoral meridional",
+      "record_type": "coastal_historical_territory",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "partial",
+      "spoiler_level": "minor",
+      "relative_position": "Sul de Vardhena, junto à costa marítima.",
+      "position_status": "confirmed-relative",
+      "geometry": null,
+      "geometry_status": "proposal",
+      "layers": [
+        "physical",
+        "economic",
+        "historical"
+      ],
+      "related": [
+        "mortis-aurea",
+        "valthera-port"
+      ],
+      "source": [
+        "Bíblia Cartográfica e Registro Territorial · seções 3.1 e 4.5",
+        "Adendo Cartográfico · parte I, seção 5"
+      ],
+      "public_summary": "Antigo reino costeiro do Sul, com um porto estratégico em enseada protegida. O nome oficial e as coordenadas do porto não foram definidos."
+    }
+  ]
 }

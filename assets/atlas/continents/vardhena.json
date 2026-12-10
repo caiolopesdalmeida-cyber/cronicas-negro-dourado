@@ -6,7 +6,7 @@
   "discovery_status": "explored",
   "narrative_release": "revealed",
   "spoiler_level": "none",
-  "public_summary": "Vardhena é o continente principal da narrativa do Livro I. Arkhavel é uma antiga cidade e território histórico deste continente.",
+  "public_summary": "Vardhena é o continente principal da narrativa do Livro I. Arkhavel é uma antiga cidade e território histórico de Vardhena.",
   "geometry_file": "geometry/vardhena.geojson",
   "records": [
     {

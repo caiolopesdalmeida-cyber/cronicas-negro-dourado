@@ -17,4 +17,4 @@ Cada registro editorial deve definir `canon_status`, `visibility`, `discovery_st
 
 O GitHub Pages é estático: qualquer arquivo publicado pode ser baixado diretamente, mesmo que a interface não o mostre. Por isso, os arquivos públicos contêm apenas dados liberados para este pacote. Não colocar registros bloqueados, mapas internos, coordenadas ou detalhes ainda não autorizados em `assets/atlas/`. Manter o conhecimento interno fora do repositório público; a política da interface controla apresentação, não acesso.
 
-Não adicionar coordenadas, fronteiras, formas de costa ou relações geográficas inferidas. Os GeoJSON permanecem vazios e o esquema atual não indica posições geográficas nem escala.
+O autor aprovou a distribuição relativa de Vardhena em 10/12/2026. O site a apresenta em uma ilustração vetorial sem escala, cuja silhueta, relevo, hidrografia, rotas e posições pontuais continuam esquemáticos. Essa ilustração não equivale a coordenadas geográficas nem a limites canônicos. Manter os GeoJSON vazios até a aprovação de geometria precisa. Não adicionar dados reservados de Eryndor, Kharveth, Namaroth ou Vaeloria ao pacote público.

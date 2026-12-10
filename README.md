@@ -1,29 +1,66 @@
-# O Universo de Arkhavel — portal da saga
+# O Universo de Arkhavel
 
-Site estático em português, preparado para GitHub Pages. Inclui capa do livro, retrato do autor, arte original do universo, mockup 3D em CSS, links de compra na Amazon e Instagram, navegação responsiva e animações suaves com suporte a `prefers-reduced-motion`.
+Portal editorial estático em português para a saga **Crônicas do Negro e do Dourado**, preparado para GitHub Pages. A aplicação foi migrada para Astro para manter páginas e componentes consistentes, sem introduzir backend.
 
-## Áreas do portal
+## Áreas
 
-- **Biblioteca Imperial:** catálogo inicial com o Livro I e acesso à página da Amazon.
-- **Arquivo de Arkhavel:** marcos narrativos com capítulo e página de referência no Livro I.
-- **Atlas Interativo:** módulo independente em `atlas/atlas.html`, com dados JSON separados da interface, estados editoriais por registro, camadas e suporte a GeoJSON.
-- **Ecos de Mortis** e **Notícias e novidades:** visíveis no portal com o estado “Em breve”, até haver material editorial aprovado.
-- **Crônicas do Negro e do Dourado:** apresentação do Livro I e acesso à página de compra.
+- **Portal:** abertura cinematográfica opcional, apresentação do Livro I, autor e navegação.
+- **Biblioteca Imperial:** catálogo pesquisável e página de detalhes de *Cinzas do Passado*, com CTA para a Amazon Brasil.
+- **Arquivo de Arkhavel:** registros pesquisáveis, filtros e referências ao Livro I.
+- **Atlas de Aethrion:** seleção de continentes e regiões, detalhes, relações, camadas e períodos históricos liberados.
+- **Ecos de Mortis** e **Notícias:** páginas e cartões preservados como “Em breve”.
+- **Autor:** retrato fornecido pelo autor e ligação para @o__duque.
 
-## Direção visual
+## Desenvolvimento local
 
-O portal usa uma identidade editorial de fantasia épica, com preto profundo (`#090909`), carvão (`#141414`), ouro envelhecido (`#B99A55`), ouro imperial (`#D6B56D`), prata antiga (`#A9A9A4`), pedra (`#77736B`), pergaminho (`#D8CCB0`) e branco suave (`#E8E4DC`). Títulos serifados e texto em fontes do sistema evitam requisições externas de fontes.
+Requer Node.js e pnpm.
 
-A arte de fundo existente e a capa oficial são preservadas. Referências visuais podem partir das descrições do Livro I, sem enviar o manuscrito a serviços externos ou converter imagens atmosféricas em cartografia ou fatos canônicos. O símbolo de Mortis Aurea deve seguir a descrição autoral registrada nas diretrizes do projeto.
+~~~text
+pnpm install
+pnpm dev
+~~~
 
-As animações são discretas, funcionam sem JavaScript e respeitam `prefers-reduced-motion`. O menu pode ser usado por teclado, inclusive com `Escape` para fechá-lo.
+Validação e build:
 
-O Atlas apresenta os cinco continentes de Aethrion. Arkhavel é tratada como antiga cidade e território histórico de Vardhena. Vardhena está aberta; Eryndor aparece parcialmente, sem cartografia detalhada; os demais continentes estão bloqueados. Os arquivos GeoJSON estão vazios até haver cartografia aprovada.
+~~~text
+pnpm validate
+pnpm test
+pnpm build
+pnpm preview
+~~~
 
-## Dados editoriais e visibilidade
+Astro gera um site estático em dist/. O build cria sitemap e robots.txt. Em GitHub Actions, o endereço-base recebe o caminho do repositório; localmente usa a raiz.
 
-Os registros usam `canon_status`, `visibility`, `discovery_status`, `narrative_release` e `spoiler_level`. A interface só apresenta registros aprovados pela política pública. Como o GitHub Pages é estático, os dados não liberados ficam fora dos arquivos públicos; um filtro de interface não é controle de acesso.
+## Ferramentas e custo
 
-## Publicação
+- Astro 7 e Leaflet 1.9 são bibliotecas open source, sem cobrança de licença ou serviço. Leaflet não inclui imagens de mapa, tiles nem hospedagem. O Atlas usa plano local CRS.Simple e GeoJSON aprovado.
+- Node e pnpm executam compilação, validações e testes locais.
+- GitHub Pages continua sendo a hospedagem prevista; nenhum push, publicação ou alteração externa foi feito nesta etapa.
+- O projeto mantém compatibilidade estática. Não foram adicionados APIs, serviços pagos, geração remota de mapas ou dependências de autenticação.
+- O workspace disponibiliza Figma, Canva, GitHub, OpenArt e Runway. O projeto existente já possui um arquivo visual no Figma; esta implementação trabalhou diretamente no código e nos assets presentes. Não houve uso de serviços que possam consumir créditos; nenhum crédito foi gasto.
 
-Este repositório é a fonte do site. O GitHub Pages publica a partir de `main` e da pasta raiz. Links: Amazon Brasil — https://www.amazon.com.br/dp/B0HV6X9HLR · Instagram — https://www.instagram.com/o__duque/.
+## Integridade editorial e cartográfica
+
+O autor decide o cânone e a direção visual. A interface pública usa registros curados separados dos dados de trabalho. Como o site é estático, conteúdo não publicado não pode ser protegido apenas com JavaScript ou CSS; ele não deve entrar no pacote público.
+
+Aethrion possui cinco continentes. Vardhena está aberta; Eryndor é parcial; Kharveth, Namaroth e Vaeloria permanecem desconhecidos. Arkhavel é uma antiga cidade e território histórico de Vardhena, nunca um continente. Luminar é uma federação marítima governada por conselho. Nenhum dado cartográfico reservado é importado pela aplicação.
+
+A Bíblia Cartográfica permitiu criar uma **proposta local de Vardhena**, que ainda precisa da aprovação do autor. O site público não contém sua geometria. A prancha marcada como não canônica está em review-only/, diretório ignorado pelo Git.
+
+Especificações completas de estados editoriais, publicação e cartografia estão em docs/atlas/README.md.
+
+## Imagens
+
+As quatro ilustrações WebP em assets/site/ foram preparadas para o portal com base no Livro I. Elas criam atmosfera e não afirmam geografia canônica. A capa do livro e o retrato do autor foram preservados como fornecidos.
+
+Os assets enviados ao build são copiados explicitamente para site-public/; o Astro não usa public/ nem copia o diretório de trabalho assets/atlas/.
+
+## Som ambiente
+
+O controle de ambiência usa a trilha fornecida pelo autor em `site-public/assets/site/aethrion-ecos-da-eternidade.wav`. Ela fica em repetição, começa e termina com transição suave de volume e só é carregada quando o visitante ativa o botão. O WAV tem aproximadamente 37 MB; `preload="none"` evita esse tráfego para quem não ligar o som.
+
+## Links editoriais
+
+- Amazon Brasil: https://www.amazon.com.br/dp/B0HV6X9HLR
+- Instagram: https://www.instagram.com/o__duque/
+- Figma: [O Universo de Arkhavel — Portal e Atlas](https://www.figma.com/design/5eCFz8ZsxN8nmFQysy9EAr)

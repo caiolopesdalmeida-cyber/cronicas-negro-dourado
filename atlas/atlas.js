@@ -15,7 +15,8 @@ const state={
   eyebrow:$("#selected-eyebrow"), visibility:$("#selected-visibility"), statuses:$("#selected-statuses"),
   summary:$("#selected-summary"), records:$("#record-list"), map:$("#atlas-map"),
   mapEmpty:$("#map-empty"), mapMessage:$("#map-message"), mapTitle:$("#map-title"),
-  layerControls:$("#layer-controls"), spoiler:$("#spoiler-toggle"), global:$("#atlas-status")
+  layerControls:$("#layer-controls"), spoiler:$("#spoiler-toggle"), global:$("#atlas-status"),
+  indexGrid:$("#continent-index-grid")
 };
 function make(tag,className,text){
   const node=document.createElement(tag);
@@ -104,7 +105,17 @@ function renderLayerControls(){
   });
 }
 function showMapMessage(message){
-  state.map.replaceChildren();state.map.hidden=true;state.mapEmpty.hidden=false;state.mapMessage.textContent=message;
+  state.indexGrid.hidden=true;state.map.replaceChildren();state.map.hidden=true;state.mapEmpty.hidden=false;state.mapMessage.textContent=message;
+}
+function showWorldIndex(){
+  state.map.replaceChildren();state.map.hidden=true;state.mapEmpty.hidden=true;state.indexGrid.replaceChildren();
+  atlasData.world.continents.forEach((continent,index)=>{
+    const button=make("button","index-continent-card");button.type="button";button.dataset.targetId=continent.id;
+    button.append(make("span","index-number",String(index+1).padStart(2,"0")),make("b","",continent.name),make("small","",labelFor("visibility",continent.visibility)));
+    button.addEventListener("click",()=>setSelected(continent.id));state.indexGrid.append(button);
+  });
+  state.indexGrid.append(make("p","index-footnote","Índice esquemático · sem escala, distância ou posição geográfica"));
+  state.indexGrid.hidden=false;
 }
 function appendStatus(record,parent){
   state.statuses.replaceChildren(statusChips(record));
@@ -224,9 +235,7 @@ async function renderSelected(){
   }
   if(isWorld){
     state.summary.textContent="Aethrion possui cinco continentes. A visão geral não indica posições relativas: nenhuma geometria global foi aprovada.";
-    const worldGeo=await loadJson("geometry/world.geojson");
-    geometryCache={features:worldGeo.features||[],parent:record,emptyMessage:"A estrutura dos cinco continentes está catalogada; suas posições no mundo ainda não foram aprovadas."};
-    await drawSelectedGeometry();return;
+    showWorldIndex();return;
   }
   const detail=await loadJson(record.data_file);
   state.summary.textContent=detail.public_summary||"Este registro não possui uma descrição pública nesta etapa.";
@@ -266,6 +275,8 @@ async function initializeAtlas(){
     ]);
     atlasData=results[0];policy=results[1];layers=results.slice(2,9);routeData=results[9];
     if(atlasData.world.continent_count!==5||atlasData.world.continents.length!==5)throw new Error("A lista de continentes não corresponde ao cânone configurado.");
+    const requested=new URLSearchParams(location.search).get("continente");
+    if(requested&&atlasData.world.continents.some(item=>item.id===requested))selectedId=requested;
     $("#continent-count").textContent=String(atlasData.world.continent_count);
     renderTabs();renderLayerControls();state.loading.hidden=true;state.panel.hidden=false;
     state.list.addEventListener("click",event=>{const button=event.target.closest("[data-target-id]");if(button)setSelected(button.dataset.targetId);});

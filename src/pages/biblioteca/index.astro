@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/inner-pages.css';
+import { book } from '../../data/editorial.js';
+const base = import.meta.env.BASE_URL;
+---
+<SiteLayout
+  title="Biblioteca Imperial | O Universo de Arkhavel"
+  description="Conheça os volumes publicados de Crônicas do Negro e do Dourado."
+  page="library"
+>
+  <main id="conteudo">
+    <section class="page-hero library-hero">
+      <img src={base + 'assets/site/imperial-library.webp'} alt="" fetchpriority="high" />
+      <div class="page-width page-hero-content" data-reveal>
+        <p class="eyebrow">Leituras de Aethrion · Dossiê 01</p>
+        <h1 class="display-title">Biblioteca<br /><em>Imperial</em></h1>
+        <p>Volumes de <i>Crônicas do Negro e do Dourado</i>. Uma história de memória, impérios e reconstrução.</p>
+      </div>
+    </section>
+    <section class="section-block" aria-labelledby="catalog-title">
+      <div class="page-width">
+        <div class="section-header" data-reveal>
+          <div><p class="section-label">Catálogo</p><h2 id="catalog-title" class="section-title">A saga começa<br /><em>por aqui.</em></h2></div>
+          <p>O primeiro volume está disponível em formatos digitais e impressos. Consulte a página da Amazon para verificar opções e disponibilidade.</p>
+        </div>
+        <section class="imperial-bookshelf" aria-label="Estante imperial de volumes">
+          <p class="bookshelf-inscription">Volumes sob a guarda do Arquivo Imperial</p>
+          <div class="bookshelf-board bookshelf-top" aria-hidden="true"></div>
+          <div class="bookshelf-books">
+            <span class="shelf-book shelf-book-sealed shelf-book-short" aria-disabled="true" title="Volume ainda não lançado"><i>✦</i><b>Volume<br />reservado</b><small>SELADO</small></span>
+            <span class="shelf-book shelf-book-sealed shelf-book-tall" aria-disabled="true" title="Volume ainda não lançado"><i>✦</i><b>Crônicas<br />por revelar</b><small>EM BREVE</small></span>
+            <a class="shelf-book shelf-book-first" href={base + 'biblioteca/cinzas-do-passado/'} aria-label="Abrir Livro I: Cinzas do Passado"><i>✦</i><b>Crônicas<br />do Negro<br />e do Dourado</b><strong>I</strong><small>CINZAS DO PASSADO</small></a>
+            <span class="shelf-book shelf-book-sealed shelf-book-mid" aria-disabled="true" title="Volume ainda não lançado"><i>✦</i><b>Volume<br />reservado</b><small>SELADO</small></span>
+            <span class="shelf-book shelf-book-sealed shelf-book-short" aria-disabled="true" title="Volume ainda não lançado"><i>✦</i><b>Crônicas<br />futuras</b><small>EM BREVE</small></span>
+          </div>
+          <div class="bookshelf-board bookshelf-shelf" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="bookshelf-caption"><span>Disponível para leitura</span><span>Volumes ainda não lançados permanecem selados</span></p>
+        </section>
+        <div class="catalog-toolbar">
+          <label for="book-search">Buscar no catálogo</label>
+          <div class="catalog-search"><span aria-hidden="true">⌕</span><input id="book-search" type="search" placeholder="Título ou série" autocomplete="off" /></div>
+          <p id="book-count" role="status" aria-live="polite">1 volume</p>
+        </div>
+        <article class="catalog-card" data-book-card data-search-text="cinzas do passado crônicas do negro e do dourado fantasia épica volume um">
+          <a class="catalog-cover" href={base + 'biblioteca/cinzas-do-passado/'} aria-label="Detalhes de Cinzas do Passado">
+            <img src={base + 'capa-cinzas-do-passado.webp'} alt="Capa de Cinzas do Passado" loading="lazy" />
+          </a>
+          <div class="catalog-info">
+            <p class="section-label">Livro I · Crônicas do Negro e do Dourado</p>
+            <h3>{book.title}</h3>
+            <p class="catalog-tagline">{book.tagline}</p>
+            <p>{book.description}</p>
+            <div class="format-list" aria-label="Formatos informados pela página da Amazon">
+              {book.formats.map((format) => <span>{format}</span>)}
+            </div>
+            <div class="catalog-actions">
+              <a class="button button-gold" href={base + 'biblioteca/cinzas-do-passado/'}>Ficha do livro <span aria-hidden="true">→</span></a>
+              <a class="text-link" href={book.amazon} target="_blank" rel="noopener noreferrer">Amazon Brasil <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <p id="book-empty" class="empty-state" hidden>Nenhum volume corresponde à busca. Tente outro termo.</p>
+      </div>
+    </section>
+    <section class="library-note-section">
+      <div class="page-width library-note">
+        <span class="library-note-symbol" aria-hidden="true">✳</span>
+        <div><p class="section-label">Próximos volumes</p><h2>Novas crônicas<br /><em>serão anunciadas.</em></h2><p>Este catálogo será atualizado quando o autor disponibilizar novos livros.</p></div>
+        <span class="pill">Acompanhe as novidades</span>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+<script>
+  const search = document.querySelector('#book-search');
+  const card = document.querySelector('[data-book-card]');
+  const count = document.querySelector('#book-count');
+  const empty = document.querySelector('#book-empty');
+  search?.addEventListener('input', () => {
+    const query = search.value.trim().toLocaleLowerCase('pt-BR');
+    const match = card.dataset.searchText.includes(query);
+    card.hidden = !match;
+    empty.hidden = match;
+    count.textContent = match ? '1 volume' : '0 volumes';
+  });
+</script>

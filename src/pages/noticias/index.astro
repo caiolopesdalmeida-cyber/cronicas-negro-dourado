@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/inner-pages.css';
+const base = import.meta.env.BASE_URL;
+---
+<SiteLayout title="Notícias e novidades | O Universo de Arkhavel" description="Comunicados de O Universo de Arkhavel. A seção será aberta quando houver conteúdo aprovado." page="news">
+  <main id="conteudo">
+    <section class="page-hero news-hero">
+      <img src={base + 'assets/site/draemor-rebuild.webp'} alt="" fetchpriority="high" />
+      <div class="page-width page-hero-content" data-reveal>
+        <p class="eyebrow">Gazeta imperial · Dossiê 05</p>
+        <h1 class="display-title">Notícias e<br /><em>novidades</em></h1>
+        <p>Os próximos comunicados oficiais serão reunidos aqui.</p>
+      </div>
+    </section>
+    <section class="waiting-section section-block">
+      <div class="page-width waiting-card" data-reveal>
+        <span class="waiting-sigil" aria-hidden="true">✳</span>
+        <p class="section-label">Em breve</p>
+        <h2 class="section-title">A próxima notícia<br /><em>virá do autor.</em></h2>
+        <p>Não há comunicados publicados nesta seção. Ela será atualizada quando Caio Almeida disponibilizar conteúdo.</p>
+        <a class="button button-ghost" href={base}>Voltar ao portal <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

@@ -19,7 +19,8 @@
       "enum": [
         "confirmed",
         "incorporated",
-        "provisional",
+        "proposal",
+        "reserved",
         "unknown"
       ]
     },
@@ -62,6 +63,53 @@
           "type": "object"
         }
       ]
+    },
+    "geometry_status": {
+      "enum": [
+        "approved",
+        "proposal",
+        "awaiting-approval",
+        "withheld",
+        "not-applicable"
+      ]
+    },
+    "position_status": {
+      "enum": [
+        "confirmed-relative",
+        "proposed-relative",
+        "unknown"
+      ]
+    },
+    "relative_position": {
+      "type": "string"
+    },
+    "source": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$"
+      }
+    },
+    "layers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "physical",
+          "political",
+          "economic",
+          "arcane",
+          "historical",
+          "narrative",
+          "routes"
+        ]
+      }
     }
   },
   "additionalProperties": true

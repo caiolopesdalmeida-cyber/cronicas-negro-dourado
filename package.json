@@ -1,0 +1,16 @@
+{
+  "name": "o-universo-de-arkhavel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build && node scripts/prepare-pages.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "node --test",
+    "validate": "node scripts/validate-project.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "leaflet": "^1.9.4"
+  }
+}
