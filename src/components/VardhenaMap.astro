@@ -1,5 +1,4 @@
 ---
-import mapArt from '../../assets/site/vardhena-cartography-base.png';
 ---
 <svg class="vardhena-map" viewBox="0 0 1400 920" role="group" aria-labelledby="vardhena-map-title vardhena-map-desc" data-period="arkhavel-before" data-active-layer="">
   <title id="vardhena-map-title">Carta ilustrada de Vardhena</title>
@@ -66,7 +65,7 @@ import mapArt from '../../assets/site/vardhena-cartography-base.png';
   <rect width="1400" height="920" fill="url(#atlas-sea)" />
   <rect width="1400" height="920" fill="url(#atlas-waves)" />
   <rect width="1400" height="920" fill="url(#atlas-grain)" opacity=".86" />
-  <image class="map-art-base" href={mapArt.src} x="0" y="0" width="1400" height="920" preserveAspectRatio="xMidYMid slice" loading="lazy" decoding="async" aria-hidden="true" />
+  <image class="map-art-base" href={import.meta.env.BASE_URL + 'assets/atlas/continents/vardhena-map-final.webp'} x="0" y="0" width="1400" height="920" preserveAspectRatio="xMidYMid slice" loading="lazy" decoding="async" aria-hidden="true" />
   <path d="M25 25h1350v870H25z" fill="none" stroke="#513e2a" stroke-width="3" />
   <path d="M34 34h1332v852H34z" fill="none" stroke="#9a7947" stroke-width="1.5" />
   <path d="M45 45h28m-14-14v28m1296-14h-28m14-14v28M45 875h28m-14-14v28m1296-14h-28m14-14v28" fill="none" stroke="#765937" stroke-width="2" />
