@@ -270,7 +270,7 @@ if (list) {
     const entity = publicEntities.find((item) => item.id === id);
     if (!entity) return;
     if (id === 'luminar') {
-      eryndorMapWrap?.querySelector('.eryndor-map-art')?.classList.add('is-luminar-zoom');
+      eryndorMapWrap?.classList.add('is-luminar-zoom');
     }
     showRecord(entity, entity.kind, 'Eryndor · maior ilha · baía portuária');
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -320,7 +320,7 @@ if (list) {
   }));
   detailClose?.addEventListener('click', () => {
     detail.hidden = true;
-    eryndorMapWrap?.querySelector('.eryndor-map-art')?.classList.remove('is-luminar-zoom');
+    eryndorMapWrap?.classList.remove('is-luminar-zoom');
     selectMapRecord('', '');
   });
   mapReset?.addEventListener('click', () => {
