@@ -6,7 +6,7 @@
   "discovery_status": "fragmentary",
   "narrative_release": "partial",
   "spoiler_level": "minor",
-  "public_summary": "Um reconhecimento inicial registra apenas o arquipélago de Eryndor. Cidades, rotas, limites e interior continental não possuem registro público; os contornos são esquemáticos e sem escala.",
+  "public_summary": "A leste de Vardhena, além-mar, Eryndor é um continente-arquipélago formado por centenas de ilhas e canais, sem uma massa continental contínua. Algumas ilhas sustentam cidades; outras podem desaparecer sob a maré. Seus muitos povos e línguas se conectam sobretudo pelo comércio. A maior parte do arquipélago e de suas rotas permanece fora dos registros conhecidos.",
   "geometry_file": "assets/atlas/geometry/eryndor.geojson",
   "records": [
     {
@@ -36,5 +36,16 @@
   "known_entities": [
     "luminar",
     "mirialis_selevim"
-  ]
+  ],
+  "geography": {
+    "relative_position": "A leste de Vardhena, do outro lado do mar",
+    "formation": "Centenas de ilhas e canais, sem massa continental contínua",
+    "features": [
+      "Ilhas de dimensões variadas",
+      "Canais e correntes marítimas",
+      "Algumas ilhas sujeitas à maré alta"
+    ],
+    "cultural_pattern": "Muitos povos e línguas; comércio como principal elo conhecido",
+    "knowledge_scope": "Fragmentário; numerosas ilhas, povos e rotas permanecem desconhecidos"
+  }
 }
