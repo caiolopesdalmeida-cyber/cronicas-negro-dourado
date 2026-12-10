@@ -577,3 +577,38 @@ body[data-page="home"] .portal-card-library:is(:hover,:focus-visible,:focus-with
 }
 @media (max-width:760px) { body[data-page="home"] .author-feature-copy { align-self:flex-end; margin-bottom:22px; padding:42px 24px; background:linear-gradient(95deg,rgba(12,10,8,.9),rgba(16,13,9,.75)); } }
 @media (prefers-reduced-motion:reduce) { body[data-page="home"] .author-feature-copy[data-reveal].is-visible { animation:none; } }
+
+
+/* Direção de arte: estandarte físico, tecido negro e metal antigo. */
+.crest-cloth { fill: url(#cloth-shade); stroke: #795b30; stroke-width: 2.2; stroke-linejoin: round; }
+.crest-cloth-edge { fill: none; stroke: url(#crest-gold); stroke-width: 3.2; opacity: .88; }
+.crest-stitch { fill: none; stroke: #8e6a35; stroke-width: 1.15; stroke-dasharray: 1.4 5; opacity: .8; }
+.crest-cloth-fold { fill: none; stroke: #4a3924; stroke-width: 5; opacity: .42; }
+.crest-cloth-shadow { fill: #000; opacity: .34; }
+.crest-crown { fill: url(#crest-gold); stroke: #523819; stroke-width: 2; stroke-linejoin: bevel; }
+.ouroboros-shadow { fill: none; stroke: #3b2813; stroke-width: 25; stroke-linecap: round; }
+.ouroboros-body { fill: none; stroke: url(#crest-gold); stroke-width: 18; stroke-linecap: round; }
+.ouroboros-inner { fill: none; stroke: #e1bd78; stroke-width: 2; opacity: .7; }
+.ouroboros-scales { fill: none; stroke: #63451e; stroke-width: 3; stroke-linecap: round; opacity: .9; }
+.ouroboros-tail,.ouroboros-head { fill: url(#crest-gold); stroke: #543819; stroke-width: 2.5; stroke-linejoin: round; }
+.ouroboros-jaw,.ouroboros-nostril { fill: none; stroke: #4b3217; stroke-width: 2.3; stroke-linecap: round; }
+.ouroboros-eye { fill: #120d08; stroke: #d4ad68; stroke-width: 1; }
+.tree-trunk,.tree-branches,.tree-twigs,.tree-roots { fill: none; stroke: url(#crest-silver); stroke-linecap: round; stroke-linejoin: round; }
+.tree-trunk { stroke-width: 8; }
+.tree-branches { stroke-width: 4.3; }
+.tree-twigs { stroke-width: 2.25; }
+.tree-roots { stroke-width: 3.4; }
+.crest-rivets { filter: drop-shadow(0 1px 2px #000); }
+.intro-stage { width: min(900px, calc(100% - 30px)); padding-top: 18px; }
+.intro-standard { width: min(365px, 54vw); margin-top: 0; filter: drop-shadow(0 30px 38px rgba(0,0,0,.95)) drop-shadow(0 0 22px rgba(156,117,51,.2)); }
+.intro-veil::before { background: radial-gradient(ellipse at 50% 48%,rgba(130,91,39,.13),transparent 34%),linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.3) 54%,#030303 100%); }
+.intro-landscape { filter: grayscale(.65) sepia(.2) contrast(1.35) brightness(.24); object-position: center 52%; }
+.intro-vignette { background: radial-gradient(ellipse at 50% 46%,transparent 0%,rgba(0,0,0,.5) 60%,rgba(0,0,0,.96) 100%); }
+.intro-standard::before { content: ""; position: absolute; z-index: -1; top: 6%; left: 50%; width: 76%; height: 2px; transform: translateX(-50%); background: linear-gradient(90deg,transparent,#6c512d 12%,#c49a55 50%,#6c512d 88%,transparent); box-shadow: 0 2px 12px #000; }
+.intro-standard::after { content: ""; position: absolute; z-index: -1; top: 7%; left: 50%; width: 1px; height: 13%; background: linear-gradient(#9b7841,transparent); }
+@media (max-width: 600px) {
+  .intro-stage { width: calc(100% - 24px); padding-top: 24px; }
+  .intro-standard { width: min(310px, 76vw); }
+  .intro-empire { font-size: clamp(25px, 8vw, 36px); letter-spacing: .16em; }
+  .intro-wordmark > span { font-size: 8px; letter-spacing: .2em; }
+}
