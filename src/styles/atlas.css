@@ -752,3 +752,36 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
 @media(prefers-reduced-motion:reduce) {
   #eryndor-map-wrap .eryndor-map-image { transition:none !important; }
 }
+
+
+/* Ajuste final: alvo sobre o núcleo urbano e botão de limpar seleção na carta de Eryndor. */
+#eryndor-map-wrap .eryndor-luminar-hotspot {
+  left: 67% !important;
+  top: 31% !important;
+  width: 30% !important;
+  height: 15% !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+  transform: scale(1.42) !important;
+  transform-origin: 67% 31% !important;
+}
+@media(max-width:640px) {
+  #eryndor-map-wrap .eryndor-luminar-hotspot {
+    left: 67% !important;
+    top: 31% !important;
+    width: 31% !important;
+    height: 15% !important;
+  }
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+    transform: scale(1.28) !important;
+    transform-origin: 67% 31% !important;
+  }
+}
+#atlas-map-stage:has(#eryndor-map-wrap:not([hidden])) #atlas-map-reset:not([hidden]) {
+  top: 12px;
+  right: 12px;
+  border-color: rgba(95,73,43,.72);
+  color: #473a2a;
+  background: rgba(237,223,194,.96);
+  box-shadow: 0 3px 12px rgba(0,0,0,.28);
+}
