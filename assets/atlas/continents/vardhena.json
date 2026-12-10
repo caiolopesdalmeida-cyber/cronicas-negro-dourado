@@ -1,0 +1,25 @@
+{
+  "id": "vardhena",
+  "name": "Vardhena",
+  "canon_status": "confirmed",
+  "visibility": "open",
+  "discovery_status": "explored",
+  "narrative_release": "revealed",
+  "spoiler_level": "none",
+  "public_summary": "Vardhena é o continente principal da narrativa do Livro I. Arkhavel é uma antiga cidade e território histórico deste continente.",
+  "geometry_file": "geometry/vardhena.geojson",
+  "records": [
+    {
+      "id": "arkhavel",
+      "name": "Arkhavel",
+      "record_type": "city_and_historical_territory",
+      "canon_status": "confirmed",
+      "visibility": "open",
+      "discovery_status": "explored",
+      "narrative_release": "revealed",
+      "spoiler_level": "none",
+      "public_summary": "Antiga cidade e território histórico de Vardhena. A cartografia e a extensão territorial não foram representadas neste atlas.",
+      "reference": "Diretriz editorial do autor · contexto no Prólogo do Livro I"
+    }
+  ]
+}
