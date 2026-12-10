@@ -1,30 +1,12 @@
-<svg class="aethrion-world-map" viewBox="0 0 1200 800" role="group" aria-label="Mapa-múndi ilustrado de Aethrion. Selecione um continente pelo nome.">
+<svg class="aethrion-world-map" viewBox="0 0 1200 800" role="group" aria-label="Mapa-múndi de Aethrion. Selecione uma região pelo nome impresso na carta.">
   <image class="world-map-art" href={import.meta.env.BASE_URL + 'assets/site/aethrion-map.webp'} x="0" y="0" width="1200" height="800" preserveAspectRatio="xMidYMid meet" />
-  <g class="world-label world-label-open" data-world-label="vardhena" tabindex="0" role="button" aria-label="Abrir Vardhena, continente principal">
-    <rect class="world-label-hit" x="175" y="365" width="300" height="76" rx="12"/>
-    <text x="325" y="411" text-anchor="middle">Vardhena</text>
-  </g>
-  <g class="world-label world-label-open" data-world-label="eryndor" tabindex="0" role="button" aria-label="Abrir Eryndor, continente-arquipélago">
-    <rect class="world-label-hit" x="690" y="360" width="300" height="76" rx="12"/>
-    <text x="840" y="406" text-anchor="middle">Eryndor</text>
-  </g>
-  <g class="world-label world-sealed-label" data-world-label="vaeloria" tabindex="0" role="button" aria-label="Vaeloria, continente desconhecido">
-    <rect class="world-label-hit" x="55" y="175" width="220" height="66" rx="10"/>
-    <text x="165" y="217" text-anchor="middle">Vaeloria</text>
-    <text class="world-status" x="165" y="239" text-anchor="middle">DESCONHECIDO</text>
-  </g>
-  <g class="world-label world-sealed-label" data-world-label="kharveth" tabindex="0" role="button" aria-label="Kharveth, continente desconhecido">
-    <rect class="world-label-hit" x="925" y="170" width="220" height="66" rx="10"/>
-    <text x="1035" y="212" text-anchor="middle">Kharveth</text>
-    <text class="world-status" x="1035" y="234" text-anchor="middle">DESCONHECIDO</text>
-  </g>
-  <g class="world-label world-sealed-label" data-world-label="namaroth" tabindex="0" role="button" aria-label="Namaroth, continente desconhecido">
-    <rect class="world-label-hit" x="475" y="640" width="250" height="66" rx="10"/>
-    <text x="600" y="681" text-anchor="middle">Namaroth</text>
-    <text class="world-status" x="600" y="703" text-anchor="middle">DESCONHECIDO</text>
-  </g>
-  <g class="world-label world-luminar-entry" data-world-label="eryndor" tabindex="0" role="button" aria-label="Luminar, cidade portuária de Eryndor; abrir carta de Eryndor">
-    <rect class="world-label-hit" x="770" y="470" width="190" height="52" rx="10"/>
-    <text x="865" y="502" text-anchor="middle">Luminar</text>
+  <!-- Áreas transparentes alinhadas aos nomes já impressos na arte. -->
+  <g class="world-hotspots">
+    <rect data-world-label="vaeloria" x="80" y="165" width="230" height="105" rx="22" aria-label="Abrir Vaeloria" role="button" tabindex="0"/>
+    <rect data-world-label="kharveth" x="900" y="165" width="240" height="105" rx="22" aria-label="Abrir Kharveth" role="button" tabindex="0"/>
+    <rect data-world-label="vardhena" x="190" y="355" width="230" height="105" rx="22" aria-label="Abrir Vardhena" role="button" tabindex="0"/>
+    <rect data-world-label="eryndor" x="745" y="350" width="220" height="105" rx="22" aria-label="Abrir Eryndor" role="button" tabindex="0"/>
+    <rect data-world-label="namaroth" x="475" y="625" width="250" height="95" rx="22" aria-label="Abrir Namaroth" role="button" tabindex="0"/>
+    <rect data-world-label="eryndor" class="world-luminar-hotspot" x="825" y="465" width="185" height="95" rx="22" aria-label="Abrir Luminar, cidade portuária de Eryndor" role="button" tabindex="0"/>
   </g>
 </svg>
