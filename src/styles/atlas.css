@@ -398,3 +398,54 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
   .aethrion-world-map .world-label .world-status { font-size: 9px; }
   .aethrion-world-map .world-luminar-entry text { font-size: 21px; }
 }
+
+/* Áreas transparentes: a própria arte mantém os nomes; a interação não duplica rótulos. */
+.aethrion-world-map .world-hotspots rect {
+  fill: rgba(0,0,0,0);
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+  pointer-events: all;
+}
+.aethrion-world-map .world-hotspots rect:hover,
+.aethrion-world-map .world-hotspots rect:focus-visible {
+  fill: rgba(237,207,145,.14);
+  stroke: rgba(244,218,164,.85);
+  outline: none;
+}
+.aethrion-world-map .world-hotspots .world-luminar-hotspot:hover,
+.aethrion-world-map .world-hotspots .world-luminar-hotspot:focus-visible {
+  fill: rgba(237,207,145,.2);
+}
+.eryndor-luminar-hotspot {
+  left: 68%;
+  top: 48%;
+  width: 19%;
+  height: 25%;
+  transform: translate(-50%,-50%);
+  border-radius: 45% 40% 48% 42%;
+}
+@media (max-width:640px) {
+  .eryndor-luminar-hotspot { left:68%; top:48%; width:21%; height:27%; }
+}
+/* A carta de Vardhena usa os nomes da própria imagem; os polígonos ficam como alvos invisíveis. */
+.vardhena-map .map-region-code,
+.vardhena-map .map-region-label,
+.vardhena-map .map-place-label,
+.vardhena-map .map-small-note { display:none; }
+.vardhena-map .map-region-select {
+  fill: rgba(0,0,0,0);
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+}
+.vardhena-map .map-region-select:hover,
+.vardhena-map .map-region-select:focus-visible,
+.vardhena-map .map-region-select[aria-pressed="true"] {
+  fill: rgba(230,194,124,.15);
+  fill-opacity: 1;
+  stroke: rgba(239,211,153,.85);
+  stroke-width: 3;
+  outline: none;
+}
