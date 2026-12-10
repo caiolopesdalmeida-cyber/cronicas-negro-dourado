@@ -277,7 +277,8 @@ if (list) {
       // Mesmo contrato de seleção usado por Mortis Aurea: zoom pertence ao palco do mapa.
       stage.dataset.zoom = 'in';
       stage.style.setProperty('--zoom-x', '68%');
-      stage.style.setProperty('--zoom-y', '20%');
+      stage.style.setProperty('--zoom-y', '31%');
+      mapReset.hidden = false;
       eryndorMapWrap?.classList.add('is-luminar-zoom');
       eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'true');
     }
@@ -328,12 +329,15 @@ if (list) {
   }));
   detailClose?.addEventListener('click', () => {
     detail.hidden = true;
+    mapReset.hidden = true;
+    stage.dataset.zoom = '';
     eryndorMapWrap?.classList.remove('is-luminar-zoom');
     eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'false');
     selectMapRecord('', '');
   });
   mapReset?.addEventListener('click', () => {
     detail.hidden = true;
+    mapReset.hidden = true;
     eryndorMapWrap?.classList.remove('is-luminar-zoom');
     eryndorMapWrap?.querySelector('.eryndor-luminar-hotspot')?.setAttribute('aria-pressed', 'false');
     selectMapRecord('', '');
