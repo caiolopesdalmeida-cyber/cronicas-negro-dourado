@@ -477,3 +477,20 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
   stroke-width: 3;
   outline: none;
 }
+
+
+/* Rótulos e marcadores informativos sobre os continentes do mapa-múndi. */
+.aethrion-world-map .world-map-labels { pointer-events:none; }
+.aethrion-world-map .world-map-label text:first-child { fill:#f4e3bd; font: 20px var(--display); paint-order:stroke; stroke:#24190f; stroke-width:4px; stroke-linejoin:round; text-shadow:0 2px 5px #000; }
+.aethrion-world-map .world-map-label circle { fill:#d6b36c; stroke:#2a1c10; stroke-width:2px; }
+.aethrion-world-map .world-map-label .label-info { fill:#2a1c10; stroke:none; font: bold 13px var(--sans); text-anchor:middle; }
+.aethrion-world-map .world-map-label.luminar-label text:first-child { font-size:16px; }
+.aethrion-world-map .world-sealed-clouds { pointer-events:none; }
+.aethrion-world-map .sealed-cloud path { fill:#e7e0d0; fill-opacity:.91; stroke:#fff4d9; stroke-width:2.2; stroke-linejoin:round; filter:drop-shadow(0 3px 5px rgba(0,0,0,.72)); }
+.aethrion-world-map .world-sealed-clouds { opacity:.96; }
+.atlas-option-mark { display:flex; align-items:center; justify-content:center; width:22px; height:22px; border:1px solid rgba(218,188,129,.5); border-radius:50%; color:var(--gold-bright); font:italic 13px var(--display); }
+.atlas-option-mark::before { content:"i"; }
+.atlas-option-mark { font-size:0; }
+.atlas-option-mark::before { font-size:13px; }
+.eryndor-luminar-hotspot { left:49%; top:72%; width:17%; height:17%; transform:translate(-50%,-50%); border-radius:50%; }
+@media (max-width:640px) { .eryndor-luminar-hotspot { left:49%; top:72%; width:20%; height:20%; } }
