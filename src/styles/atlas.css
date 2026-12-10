@@ -533,3 +533,99 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
 @media (prefers-reduced-motion:reduce) {
   #eryndor-map-wrap .eryndor-map-art { transition:none; }
 }
+
+
+/* Ajuste responsivo das cartas: mostrar a arte completa, sem recortes laterais. */
+.atlas-map-stage:has(.vardhena-map),
+.atlas-map-stage:has(.eryndor-map-art) {
+  aspect-ratio: auto !important;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+.atlas-map-canvas {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+#vardhena-map-wrap,
+#eryndor-map-wrap {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.vardhena-map {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 1400 / 920;
+}
+.vardhena-map .map-art-base {
+  width: 100%;
+  height: 100%;
+  preserveAspectRatio: xMidYMid meet;
+}
+.eryndor-map-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: transparent;
+  transform: none;
+}
+.eryndor-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain !important;
+  object-position: center;
+}
+
+/* Luminar: seleção persistente com contorno dourado e zoom centrado na cidade. */
+.eryndor-luminar-hotspot {
+  left: 68% !important;
+  top: 48% !important;
+  width: 22% !important;
+  height: 30% !important;
+  border: 2px solid transparent;
+  border-radius: 46% 42% 48% 44%;
+  background: transparent;
+  box-shadow: none;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+}
+.eryndor-luminar-hotspot:hover,
+.eryndor-luminar-hotspot:focus-visible,
+.eryndor-luminar-hotspot[aria-pressed="true"] {
+  outline: none;
+  border-color: rgba(247,215,151,.96);
+  background: rgba(242,211,145,.12);
+  box-shadow: 0 0 0 4px rgba(20,15,10,.28), 0 0 26px rgba(242,211,145,.48), inset 0 0 18px rgba(242,211,145,.16);
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+  transform: scale(1.42);
+  transform-origin: 68% 48%;
+  transition: transform .58s cubic-bezier(.2,.7,.2,1);
+}
+@media (max-width:640px) {
+  .eryndor-luminar-hotspot {
+    left: 68% !important;
+    top: 48% !important;
+    width: 24% !important;
+    height: 32% !important;
+  }
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+    transform: scale(1.24);
+    transform-origin: 68% 48%;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art { transition:none; }
+}
