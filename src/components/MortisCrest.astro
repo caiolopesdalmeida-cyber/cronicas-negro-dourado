@@ -1,57 +1,76 @@
 ---
 const { class: className = '', label = 'Estandarte de Mortis Aurea' } = Astro.props;
 ---
-<svg
-  class:list={['mortis-crest', className]}
-  viewBox="0 0 320 440"
-  role="img"
-  aria-label={label}
-  xmlns="http://www.w3.org/2000/svg"
->
+<svg class:list={['mortis-crest', className]} viewBox="0 0 420 600" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="crest-gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0d69a" />
-      <stop offset=".48" stop-color="#b88a3e" />
-      <stop offset="1" stop-color="#6d4a20" />
+      <stop offset="0" stop-color="#f4d99b"/><stop offset=".22" stop-color="#bd8d43"/><stop offset=".48" stop-color="#75501f"/><stop offset=".72" stop-color="#d1a65d"/><stop offset="1" stop-color="#493016"/>
     </linearGradient>
-    <linearGradient id="crest-silver" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#78818a" />
-      <stop offset=".5" stop-color="#e0e3e4" />
-      <stop offset="1" stop-color="#8d969d" />
+    <linearGradient id="crest-silver" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#626b72"/><stop offset=".46" stop-color="#e4e5df"/><stop offset=".72" stop-color="#aeb5b5"/><stop offset="1" stop-color="#59616a"/>
     </linearGradient>
+    <linearGradient id="cloth-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#030303"/><stop offset=".16" stop-color="#171512"/><stop offset=".31" stop-color="#070706"/><stop offset=".53" stop-color="#14120f"/><stop offset=".75" stop-color="#050505"/><stop offset=".9" stop-color="#191510"/><stop offset="1" stop-color="#030303"/>
+    </linearGradient>
+    <filter id="cloth-grain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72 .035" numOctaves="3" seed="8" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feComponentTransfer in="mono" result="faded"><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="faded" mode="soft-light"/>
+    </filter>
+    <filter id="metal-depth" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/><feOffset dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
-  <!-- Estandarte negro: silhueta heráldica firme, com bordas de metal envelhecido. -->
-  <path class="crest-cloth" d="M42 24 Q160 -1 278 24 L264 337 L160 414 L56 337Z" />
-  <path class="crest-cloth-edge" d="M55 34 Q160 12 265 34 L252 328 L160 395 L68 328Z" />
-  <path class="crest-stitch" d="M70 47 Q160 28 250 47 L239 318 L160 382 L81 318Z" />
-  <path class="crest-cloth-fold" d="M76 54 L85 302 M244 54 L235 302" />
-
-  <!-- Coroa pequena: sinal de autoridade, sem competir com a árvore. -->
-  <g class="crest-crown" aria-hidden="true">
-    <path d="M128 91 L135 61 L151 79 L160 45 L169 79 L185 61 L192 91Z" />
-    <path d="M130 94 L190 94 L184 104 Q160 110 136 104Z" />
-    <path d="M137 88 L183 88" fill="none" stroke="#f0d69a" stroke-width="1.2" />
-    <circle cx="135" cy="61" r="2.5" /><circle cx="160" cy="45" r="3" /><circle cx="185" cy="61" r="2.5" />
+  <!-- Haste e travessa de ferro escurecido, com ponteiras de latão antigo. -->
+  <g class="crest-pole" filter="url(#metal-depth)">
+    <path d="M18 38H402" stroke="#080807" stroke-width="22" stroke-linecap="round"/>
+    <path d="M18 32H402" stroke="url(#crest-gold)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M18 27H402" stroke="#17130d" stroke-width="3"/>
+    <path d="M24 19L9 32L24 45L38 32Z M396 19L411 32L396 45L382 32Z" fill="url(#crest-gold)" stroke="#4c3518" stroke-width="2"/>
+    <path d="M72 24V43 M348 24V43" stroke="#b58a49" stroke-width="7"/>
+    <path d="M66 24V43 M354 24V43" stroke="#332414" stroke-width="2"/>
+    <path d="M203 7H217V39H203Z" fill="#17130e" stroke="url(#crest-gold)" stroke-width="2"/>
   </g>
 
-  <!-- Ouroboros: ciclo contínuo, ouro antigo e cabeça definida. -->
-  <g class="crest-ouroboros" aria-hidden="true">
-    <path class="ouroboros-shadow" pathLength="1" d="M151 112 C108 112 78 143 78 187 C78 235 113 270 160 270 C207 270 242 235 242 187 C242 148 219 119 185 112" />
-    <path class="ouroboros-body" pathLength="1" d="M151 112 C108 112 78 143 78 187 C78 235 113 270 160 270 C207 270 242 235 242 187 C242 148 219 119 185 112" />
-    <path class="ouroboros-inner" pathLength="1" d="M151 124 C115 124 90 151 90 187 C90 228 120 258 160 258 C200 258 230 228 230 187 C230 155 211 132 185 124" />
-    <path class="ouroboros-tail" d="M150 112 L166 103 L165 119 L156 127Z" />
-    <path class="ouroboros-head" d="M184 102 C202 98 220 107 231 122 L214 137 L190 129 L176 116Z" />
-    <path class="ouroboros-jaw" d="M187 119 Q207 131 222 119" />
-    <circle class="ouroboros-eye" cx="215" cy="114" r="2.4" />
-    <path class="ouroboros-scale" d="M104 139l10 5m-23 28 11 1m-12 37 11-2m12 38 10-6m110-99-11 2m13 34-11-1m8 37-11-5m-22 39-9-7" />
+  <!-- Tecido negro pesado, irregular nas extremidades e com textura de trama. -->
+  <path class="crest-cloth" filter="url(#cloth-grain)" d="M58 49Q210 63 362 49L352 469L333 492L321 479L307 505L294 490L280 517L266 499L251 526L235 508L210 560L185 508L169 527L154 501L139 518L124 493L109 506L95 481L80 496L68 474Z"/>
+  <path class="crest-cloth-edge" d="M69 62Q210 75 351 62L341 457L326 476L311 464L296 489L281 474L266 500L251 484L235 509L210 540L185 509L169 484L154 500L139 474L124 489L109 464L94 476L79 456Z"/>
+  <path class="crest-stitch" d="M82 76Q210 87 338 76L329 449L210 520L91 449Z"/>
+  <path class="crest-cloth-fold" d="M93 77Q110 220 99 449 M127 73Q145 235 132 481 M172 78Q178 246 168 492 M244 78Q233 244 250 492 M292 75Q278 244 300 481 M326 76Q310 226 322 449"/>
+  <path class="crest-cloth-shadow" d="M58 49Q88 125 75 270L68 474L95 481Q113 315 105 82Z M362 49Q332 125 345 270L352 469L326 476Q307 315 315 82Z"/>
+
+  <!-- Coroa imperial, ouro gasto e sem excesso de brilho. -->
+  <g class="crest-crown" filter="url(#metal-depth)">
+    <path d="M151 166L163 111L185 142L210 91L235 142L257 111L269 166Z"/>
+    <path d="M151 166Q210 182 269 166L260 184Q210 198 160 184Z"/>
+    <path d="M160 170Q210 184 260 170" fill="none" stroke="#f0d69a" stroke-width="2" opacity=".65"/>
+    <circle cx="163" cy="111" r="4"/><circle cx="210" cy="91" r="5"/><circle cx="257" cy="111" r="4"/>
   </g>
 
-  <!-- Árvore prateada: tronco vertical, copa simétrica e raízes profundas. -->
-  <g class="crest-tree" aria-hidden="true">
-    <path class="tree-trunk" pathLength="1" d="M160 137 C157 163 163 188 159 211 C157 231 162 248 160 270" />
-    <path class="tree-branches" pathLength="1" d="M159 158 C143 147 133 133 129 119 M160 158 C177 147 187 133 191 119 M159 178 C140 174 126 163 116 149 M160 178 C180 174 194 163 204 149 M159 199 C139 198 123 188 110 174 M160 199 C181 198 197 188 210 174 M159 221 C141 219 128 212 116 200 M160 221 C179 219 192 212 204 200 M159 240 C145 238 134 233 124 224 M160 240 C175 238 186 233 196 224" />
-    <path class="tree-twigs" pathLength="1" d="M130 120l-8-10m9 13 1-15m59 12 8-10m-9 13-1-15m-72 41-10-7m12 10 1-13m91 10 10-7m-12 10-1-13m-92 39-10-5m13 8 1-12m91 9 10-5m-13 8-1-12m-82 40-10-4m13 7 1-11m71 8 10-4m-13 7-1-11" />
-    <path class="tree-roots" pathLength="1" d="M160 265 C153 280 143 290 128 301 M160 267 C167 282 177 292 192 302 M157 270 C145 276 132 279 116 278 M163 270 C175 276 188 279 204 278 M151 277 C145 291 143 304 145 316 M169 277 C175 291 177 304 175 316 M157 278 C158 292 157 304 153 319 M163 278 C162 292 163 304 167 319" />
+  <!-- Ouroboros em relevo, corpo escamado e cabeça voltada para a própria cauda. -->
+  <g class="crest-ouroboros" filter="url(#metal-depth)">
+    <path class="ouroboros-shadow" d="M191 204C124 197 91 252 91 325C91 411 145 457 210 457C275 457 329 411 329 325C329 252 296 207 229 204"/>
+    <path class="ouroboros-body" d="M191 204C124 197 91 252 91 325C91 411 145 457 210 457C275 457 329 411 329 325C329 252 296 207 229 204"/>
+    <path class="ouroboros-inner" d="M190 214C136 210 105 258 105 325C105 400 151 442 210 442C269 442 315 400 315 325C315 258 284 210 230 214"/>
+    <path class="ouroboros-scales" d="M116 251l15 10m-29 31 17 4m-16 34 17-1m-8 39 17-7m9 39 15-12m124-137-15 10m29 31-17 4m16 34-17-1m8 39-17-7m-9 39-15-12"/>
+    <path class="ouroboros-tail" d="M187 203L205 190L213 211L199 225Z"/>
+    <path class="ouroboros-head" d="M226 190C251 180 279 191 295 215L274 243L242 235L219 213Z"/>
+    <path class="ouroboros-jaw" d="M237 221Q264 240 286 219"/>
+    <path class="ouroboros-eye" d="M278 205l8 2-6 5Z"/>
+    <path class="ouroboros-nostril" d="M290 218l5 2"/>
+  </g>
+
+  <!-- Árvore prateada: copa nua, raízes abertas e assimetria orgânica. -->
+  <g class="crest-tree">
+    <path class="tree-trunk" d="M210 260C204 302 217 338 209 374C205 396 214 420 210 447"/>
+    <path class="tree-branches" d="M210 296C184 279 168 256 161 228M211 296C237 278 253 254 260 227M209 320C178 313 153 292 139 270M211 320C242 312 267 292 281 269M209 345C176 340 149 324 128 301M211 345C244 339 271 324 292 300M209 370C180 368 155 355 137 337M211 370C240 368 265 355 283 337M209 395C185 393 166 384 150 370M211 395C235 393 254 384 270 370"/>
+    <path class="tree-twigs" d="M161 228l-15-18m17 21 1-24m96 21 15-18m-17 21-1-24m-118 54-19-13m22 16 2-22m158 19 19-13m-22 16-2-22m-143 53-19-10m23 13 2-20m130 17 19-10m-23 13-2-20m-132 53-17-8m21 11 2-18m108 15 17-8m-21 11-2-18"/>
+    <path class="tree-roots" d="M210 438C194 460 175 475 149 488M210 441C226 463 245 478 271 490M205 444C184 451 161 454 136 450M215 444C236 451 259 454 284 450M197 452C187 473 184 491 187 511M223 452C233 473 236 491 233 511M207 455C208 477 205 495 197 516M213 455C212 477 215 495 223 516M183 475l-18 22m72-22 18 22"/>
+  </g>
+
+  <!-- Pequenos rebites e franjas de ouro nas laterais. -->
+  <g class="crest-rivets" fill="url(#crest-gold)">
+    <circle cx="72" cy="91" r="2.5"/><circle cx="348" cy="91" r="2.5"/><circle cx="76" cy="425" r="2.5"/><circle cx="344" cy="425" r="2.5"/>
+    <path d="M70 463l-5 28 10-8 4 18 7-23zM350 463l5 28-10-8-4 18-7-23z"/>
   </g>
 </svg>
