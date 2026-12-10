@@ -449,3 +449,26 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
   stroke-width: 3;
   outline: none;
 }
+
+/* Vardhena: apenas a arte final e zonas de clique transparentes, sem cartografia vetorial duplicada. */
+.vardhena-map .map-region-select,
+.vardhena-map .map-place-select {
+  fill: rgba(0,0,0,0);
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+  pointer-events: all;
+}
+.vardhena-map .map-region-select:hover,
+.vardhena-map .map-region-select:focus-visible,
+.vardhena-map .map-region-select[aria-pressed="true"],
+.vardhena-map .map-place-select:hover,
+.vardhena-map .map-place-select:focus-visible,
+.vardhena-map .map-place-select[aria-pressed="true"] {
+  fill: rgba(230,194,124,.16);
+  fill-opacity: 1;
+  stroke: rgba(239,211,153,.88);
+  stroke-width: 3;
+  outline: none;
+}
