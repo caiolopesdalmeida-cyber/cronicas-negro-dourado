@@ -629,3 +629,31 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
 @media (prefers-reduced-motion:reduce) {
   #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art { transition:none; }
 }
+
+/* Correção definitiva: a arte inteira aproxima Luminar no centro da área cartográfica. */
+#eryndor-map-wrap { overflow: hidden !important; }
+#eryndor-map-wrap .eryndor-map-art {
+  transform: scale(1) !important;
+  transform-origin: 66% 37% !important;
+  transition: transform .7s cubic-bezier(.18,.72,.22,1) !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+  transform: scale(1.72) !important;
+  transform-origin: 66% 37% !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+  filter: brightness(1.08) contrast(1.04);
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-luminar-hotspot[aria-pressed="true"] {
+  border-color: #f7d797;
+  box-shadow: 0 0 0 5px rgba(20,15,10,.55), 0 0 34px rgba(242,211,145,.8), inset 0 0 22px rgba(242,211,145,.22);
+}
+@media(max-width:640px) {
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+    transform: scale(1.55) !important;
+    transform-origin: 66% 37% !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #eryndor-map-wrap .eryndor-map-art { transition:none !important; }
+}
