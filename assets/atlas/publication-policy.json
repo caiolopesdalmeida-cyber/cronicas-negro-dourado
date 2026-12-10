@@ -1,0 +1,25 @@
+{
+  "id": "public-release-policy",
+  "version": "1.0.0",
+  "canon_status": [
+    "confirmed",
+    "incorporated"
+  ],
+  "visibility": [
+    "open",
+    "partial"
+  ],
+  "discovery_status": [
+    "explored",
+    "fragmentary"
+  ],
+  "narrative_release": [
+    "revealed",
+    "partial"
+  ],
+  "spoiler_level_without_opt_in": [
+    "none",
+    "minor"
+  ],
+  "notes": "A interface só renderiza registros que passam por todos os estados editoriais. Bloqueios e conteúdo não revelado permanecem fora da experiência pública."
+}
