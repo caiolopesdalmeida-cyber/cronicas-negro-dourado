@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="description" content="Explore o Atlas Interativo de Aethrion e descubra os registros geográficos já revelados em Crônicas do Negro e do Dourado.">
+  <title>Atlas Interativo de Aethrion | O Universo de Arkhavel</title>
+  <link rel="icon" href="../sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <script src="../script.js" defer></script>
+  <script src="atlas.js" defer></script>
+</head>
+<body class="atlas-page">
+  <a class="skip-link" href="#atlas-content">Pular para o atlas</a>
+  <header class="topbar">
+    <a class="brand" href="../index.html#inicio" aria-label="O Universo de Arkhavel, início"><span class="brand-mark">✴</span><span>O Universo<br>de Arkhavel</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu"><span></span><span></span></button>
+    <nav id="site-nav" class="nav" aria-label="Menu principal">
+      <a href="../index.html#portal">Portal</a><a href="#continentes">Continentes</a><a href="#camadas">Camadas</a>
+      <a class="nav-cta" href="../index.html#livro">Voltar ao livro <span>↗</span></a>
+    </nav>
+  </header>
+  <main id="atlas-content">
+    <section class="atlas-hero" aria-labelledby="atlas-title">
+      <p class="eyebrow"><span></span> Cartografia narrativa <span></span></p>
+      <h1 id="atlas-title">Atlas de <em>Aethrion</em></h1>
+      <p class="atlas-lede">Um registro cartográfico que acompanha o conhecimento revelado em <i>Crônicas do Negro e do Dourado</i>. O atlas só apresenta conteúdo liberado para esta etapa da narrativa.</p>
+      <div class="atlas-world-count"><span class="sun-symbol">✳</span><span><strong id="continent-count">—</strong> continentes catalogados</span><span class="atlas-world-note">Visibilidade e revelações controladas por registro</span></div>
+    </section>
+    <section class="atlas-workbench" id="continentes" aria-label="Exploração do atlas">
+      <aside class="atlas-sidebar" aria-labelledby="continent-list-title">
+        <div class="atlas-sidebar-head">
+          <p class="overline">Índice cartográfico</p>
+          <h2 id="continent-list-title">Aethrion</h2>
+          <label class="atlas-search-label" for="continent-search">Filtrar continentes</label>
+          <input id="continent-search" class="atlas-search" type="search" placeholder="Buscar pelo nome" autocomplete="off">
+          <p id="continent-count-status" class="atlas-count-status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="continent-list" class="continent-list" role="tablist" aria-label="Selecionar visão do atlas" aria-orientation="vertical"></div>
+        <p class="atlas-editorial-note">Nomes e estados refletem os registros autorizados. Um bloqueio editorial não afirma que o local inexiste.</p>
+      </aside>
+      <section class="atlas-panel" id="continent-panel" role="tabpanel" tabindex="0" aria-labelledby="selected-title">
+        <div id="atlas-loading" class="atlas-loading" role="status">Carregando os registros do atlas…</div>
+        <div id="selected-content" hidden>
+          <div class="atlas-panel-head">
+            <div><p id="selected-eyebrow" class="overline"></p><h2 id="selected-title"></h2></div>
+            <span id="selected-visibility" class="status-pill"></span>
+          </div>
+          <div id="selected-statuses" class="status-grid" aria-label="Estados editoriais do registro"></div>
+          <p id="selected-summary" class="atlas-summary"></p>
+          <div class="map-header">
+            <div><p class="overline">Área cartográfica</p><h3 id="map-title">Sem escala geográfica</h3></div>
+            <span class="map-provisional">ESQUEMA · SEM POSIÇÕES APROVADAS</span>
+          </div>
+          <div class="map-frame" id="map-frame">
+            <svg id="atlas-map" viewBox="0 0 1000 620" role="img" aria-label="Geometrias liberadas para o registro selecionado" hidden></svg>
+            <div id="map-empty" class="map-empty">
+              <span class="map-compass" aria-hidden="true">✳</span>
+              <p id="map-message">Aguardando registros liberados.</p>
+            </div>
+          </div>
+          <section id="camadas" class="layer-section" aria-labelledby="layers-title">
+            <div class="layer-heading"><div><p class="overline">Leituras do território</p><h3 id="layers-title">Camadas do atlas</h3></div>
+              <label class="spoiler-toggle"><input id="spoiler-toggle" type="checkbox"><span>Incluir registros com spoilers</span></label>
+            </div>
+            <p class="layer-explainer">As camadas podem ser ativadas conforme dados forem aprovados. A estrutura atual não contém coordenadas definitivas.</p>
+            <div id="layer-controls" class="layer-controls"></div>
+          </section>
+          <section class="record-section" aria-labelledby="records-title"><div class="record-heading"><p class="overline">Conhecimento liberado</p><h3 id="records-title">Registros deste lugar</h3></div><div id="record-list" class="record-list"></div></section>
+        </div>
+      </section>
+    </section>
+    <p id="atlas-status" class="atlas-global-status" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="footer"><a class="footer-brand" href="../index.html#inicio">✳ <span>O Universo de Arkhavel</span></a><span>Um atlas a serviço da narrativa</span><a href="#atlas-content">Voltar ao atlas ↑</a><small>© <span id="year">2026</span> Caio Almeida. Todos os direitos reservados.</small></footer>
+</body>
+</html>
