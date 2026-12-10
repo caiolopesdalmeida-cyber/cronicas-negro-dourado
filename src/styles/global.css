@@ -612,3 +612,77 @@ body[data-page="home"] .portal-card-library:is(:hover,:focus-visible,:focus-with
   .intro-empire { font-size: clamp(25px, 8vw, 36px); letter-spacing: .16em; }
   .intro-wordmark > span { font-size: 8px; letter-spacing: .2em; }
 }
+
+
+/* Estandarte fotográfico original — sem reconstruir ou redesenhar o brasão. */
+.intro-standard--photo {
+  width: min(390px, 56vw);
+  aspect-ratio: 2 / 3;
+  transform-origin: 50% 9%;
+  perspective: 900px;
+  isolation: isolate;
+  filter: drop-shadow(0 30px 42px rgba(0,0,0,.92)) drop-shadow(0 0 24px rgba(161,119,49,.17));
+}
+.intro-standard-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  transform-origin: 50% 8%;
+  will-change: transform, filter;
+  filter: saturate(.88) contrast(1.06) brightness(.9);
+  animation: mortis-cloth-sway 7.8s ease-in-out infinite, mortis-gold-glint 9s ease-in-out infinite;
+}
+.intro-standard--photo::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(104deg, transparent 24%, rgba(244,211,147,.05) 42%, rgba(255,235,186,.18) 49%, rgba(192,143,64,.07) 54%, transparent 70%);
+  mix-blend-mode: screen;
+  transform: translateX(-120%);
+  animation: mortis-light-sweep 8.5s 1s ease-in-out infinite;
+}
+.intro-standard--photo::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.24), transparent 16%, transparent 82%, rgba(0,0,0,.24)), linear-gradient(180deg, rgba(0,0,0,.10), transparent 18%, transparent 84%, rgba(0,0,0,.3));
+  box-shadow: inset 0 0 26px rgba(0,0,0,.32);
+}
+.intro-veil.is-active .intro-standard--photo { animation: banner-reveal 1.7s 2.1s cubic-bezier(.16,.72,.28,1) both; }
+.intro-veil.is-active .intro-standard-art { animation: mortis-cloth-sway 7.8s 3.8s ease-in-out infinite, mortis-gold-glint 9s 3s ease-in-out infinite; }
+.intro-veil.is-active .intro-standard--photo::before { animation: mortis-light-sweep 8.5s 3.2s ease-in-out infinite; }
+.intro-veil.is-static .intro-standard--photo { opacity: 1; transform: none; }
+.intro-veil.is-static .intro-standard-art { animation: none; }
+@keyframes mortis-cloth-sway {
+  0%,100% { transform: perspective(900px) rotateY(-1.2deg) rotateZ(-.15deg) skewY(.05deg) scaleX(1); }
+  25% { transform: perspective(900px) rotateY(1.1deg) rotateZ(.12deg) skewY(-.12deg) scaleX(.992); }
+  50% { transform: perspective(900px) rotateY(.4deg) rotateZ(.2deg) skewY(.08deg) scaleX(1.006); }
+  75% { transform: perspective(900px) rotateY(-1deg) rotateZ(-.1deg) skewY(.12deg) scaleX(.995); }
+}
+@keyframes mortis-gold-glint {
+  0%,100% { filter: saturate(.88) contrast(1.06) brightness(.9); }
+  48% { filter: saturate(.98) contrast(1.09) brightness(1.02); }
+  56% { filter: saturate(.92) contrast(1.07) brightness(.95); }
+}
+@keyframes mortis-light-sweep {
+  0%,18% { transform: translateX(-120%); opacity: 0; }
+  30% { opacity: .5; }
+  52% { transform: translateX(120%); opacity: .24; }
+  63%,100% { transform: translateX(120%); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .intro-stage { width: min(100% - 28px, 500px); padding-top: 22px; }
+  .intro-standard--photo { width: min(310px, 66vw); max-height: 48vh; }
+  .intro-standard-art { object-fit: contain; }
+  .intro-world-label { font-size: 7px; letter-spacing: .24em; }
+  .intro-wordmark { gap: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-standard-art, .intro-standard--photo::before { animation: none !important; }
+}
