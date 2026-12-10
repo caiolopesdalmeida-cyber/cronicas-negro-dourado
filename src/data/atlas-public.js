@@ -24,7 +24,7 @@ export const continents = [
     discovery_status: 'fragmentary',
     narrative_release: 'partial',
     spoiler_level: 'minor',
-    summary: 'Um reconhecimento inicial registra o arquipélago de Eryndor. Ainda não há informação pública sobre cidades, rotas, limites ou o interior continental; o desenho é esquemático e sem escala.',
+    summary: 'A leste de Vardhena, além-mar, Eryndor é um continente-arquipélago formado por centenas de ilhas e canais, sem uma massa continental contínua. Suas ilhas variam em tamanho; algumas sustentam cidades, enquanto outras podem desaparecer sob a maré. Muitos povos e línguas se conectam sobretudo pelo comércio. A maior parte do arquipélago e de suas rotas permanece fora dos registros conhecidos.',
     mapState: 'survey',
     geometry_file: 'assets/atlas/geometry/eryndor.geojson',
   },
@@ -228,7 +228,7 @@ export const publicEntities = [
     discovery_status: 'fragmentary',
     narrative_release: 'partial',
     spoiler_level: 'minor',
-    summary: 'Entidade política de Eryndor governada pelo Conselho das Casas Mercantes e dos Capitães. Não é uma cidade nem uma monarquia hereditária.',
+    summary: 'Centro mercante e naval de Eryndor, situado na maior ilha do arquipélago, junto a uma baía profunda protegida por promontórios de pedra. Seu porto reúne estaleiros, galpões e docas movimentadas por navios de muitas bandeiras. Tecidos, metais, madeira, especiarias e grãos passam por seus cais. O Conselho das Casas Mercantes e dos Capitães concentra a autoridade política; famílias e capitães exercem influência por meio de frotas, seguros de carga e concessões portuárias. Sua força está nas rotas e na passagem segura, não na conquista territorial.',
     related: ['Mirialis Selevim'],
   },
   {
