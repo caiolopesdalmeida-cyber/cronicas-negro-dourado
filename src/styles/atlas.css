@@ -517,3 +517,32 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
  .aethrion-world-map .world-map-label.luminar-label text:first-child { font-size:25px; }
  .aethrion-world-map.luminar-zoom { transform:scale(1.045); transform-origin:84% 34%; }
 }
+
+
+/* Zoom focal de Luminar: replica a aproximação de seleção usada na carta de Vardhena. */
+.eryndor-map-zoom-layer {
+  position: absolute;
+  inset: 0;
+  transform: scale(1);
+  transform-origin: 52% 34%;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.eryndor-map-art.is-luminar-zoom .eryndor-map-zoom-layer {
+  transform: scale(1.45);
+}
+.eryndor-map-zoom-layer .eryndor-map-image {
+  position: absolute;
+  inset: 0;
+}
+.eryndor-map-zoom-layer .eryndor-luminar-hotspot {
+  z-index: 2;
+}
+@media (max-width: 640px) {
+  .eryndor-map-art.is-luminar-zoom .eryndor-map-zoom-layer {
+    transform: scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eryndor-map-zoom-layer { transition: none; }
+}
