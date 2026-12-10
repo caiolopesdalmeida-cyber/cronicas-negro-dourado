@@ -273,7 +273,22 @@ if (list) {
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
   document.querySelectorAll('[data-open-entity]').forEach((button) => {
-    button.addEventListener('click', () => openEntity(button.dataset.openEntity));
+    const activateEntity = () => {
+      if (button.dataset.openEntity === 'luminar' && currentContinent !== 'eryndor') {
+        const eryndorOption = options.find((item) => item.dataset.continent === 'eryndor');
+        eryndorOption?.click();
+        requestAnimationFrame(() => openEntity(button.dataset.openEntity));
+      } else {
+        openEntity(button.dataset.openEntity);
+      }
+    };
+    button.addEventListener('click', activateEntity);
+    button.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        activateEntity();
+      }
+    });
   });
   entityList?.querySelectorAll('[data-entity]').forEach((button) => button.addEventListener('click', () => {
     const entity = publicEntities.find((item) => item.id === button.dataset.entity);
