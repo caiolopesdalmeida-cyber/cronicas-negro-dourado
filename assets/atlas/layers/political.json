@@ -1,0 +1,11 @@
+{
+  "id": "political",
+  "name": "Camada política",
+  "canon_status": "provisional",
+  "visibility": "open",
+  "discovery_status": "explored",
+  "narrative_release": "revealed",
+  "spoiler_level": "none",
+  "default_visible": true,
+  "features": []
+}
