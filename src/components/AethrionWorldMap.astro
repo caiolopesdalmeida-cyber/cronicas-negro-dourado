@@ -1,12 +1,13 @@
-<svg class="aethrion-world-map" viewBox="0 0 1200 800" role="group" aria-label="Mapa-múndi de Aethrion. Selecione uma região pelo nome impresso na carta.">
+<svg class="aethrion-world-map" viewBox="0 0 1200 800" role="group" aria-label="Mapa-múndi de Aethrion. Selecione um continente tocando sua área geográfica.">
   <image class="world-map-art" href={import.meta.env.BASE_URL + 'assets/site/aethrion-map.webp'} x="0" y="0" width="1200" height="800" preserveAspectRatio="xMidYMid meet" />
-  <!-- Áreas transparentes alinhadas aos nomes já impressos na arte. -->
+  <!-- Hotspots geográficos: polígonos transparentes alinhados às massas continentais da carta nomeada de referência. -->
   <g class="world-hotspots">
-    <rect data-world-label="vaeloria" x="80" y="165" width="230" height="105" rx="22" aria-label="Abrir Vaeloria" role="button" tabindex="0"/>
-    <rect data-world-label="kharveth" x="900" y="165" width="240" height="105" rx="22" aria-label="Abrir Kharveth" role="button" tabindex="0"/>
-    <rect data-world-label="vardhena" x="190" y="355" width="230" height="105" rx="22" aria-label="Abrir Vardhena" role="button" tabindex="0"/>
-    <rect data-world-label="eryndor" x="745" y="350" width="220" height="105" rx="22" aria-label="Abrir Eryndor" role="button" tabindex="0"/>
-    <rect data-world-label="namaroth" x="475" y="625" width="250" height="95" rx="22" aria-label="Abrir Namaroth" role="button" tabindex="0"/>
-    <rect data-world-label="eryndor" class="world-luminar-hotspot" x="825" y="465" width="185" height="95" rx="22" aria-label="Abrir Luminar, cidade portuária de Eryndor" role="button" tabindex="0"/>
+    <path data-world-label="vaeloria" d="M18 22 L92 18 155 37 207 24 260 39 317 29 352 60 339 112 318 145 293 177 280 211 246 232 212 216 185 239 147 220 112 235 82 207 48 197 22 155Z" aria-label="Abrir Vaeloria" role="button" tabindex="0"/>
+    <path data-world-label="vardhena" d="M238 152 L278 121 324 119 366 140 407 124 449 141 497 124 548 143 594 123 640 143 682 155 730 166 775 151 819 177 850 203 836 245 864 279 841 314 858 352 832 386 794 397 758 421 716 430 680 458 635 447 596 475 552 460 508 474 467 447 424 455 388 428 350 414 321 386 292 366 266 329 240 300 218 264Z" aria-label="Abrir Vardhena" role="button" tabindex="0"/>
+    <path data-world-label="eryndor" d="M846 55 L883 41 920 57 956 39 990 61 1026 50 1056 74 1091 62 1127 88 1160 106 1185 142 1167 177 1182 210 1158 242 1172 273 1140 306 1113 334 1076 350 1044 332 1010 350 976 329 945 342 918 311 886 294 863 263 841 235 853 200 831 169Z" aria-label="Abrir Eryndor" role="button" tabindex="0"/>
+    <path data-world-label="kharveth" d="M0 392 L38 385 79 400 115 389 152 413 191 405 229 429 268 416 302 445 335 437 366 468 351 506 372 542 349 577 361 612 330 650 309 685 278 710 246 744 205 735 176 758 137 733 103 745 73 716 43 704 21 671 0 640Z" aria-label="Abrir Kharveth" role="button" tabindex="0"/>
+    <path data-world-label="namaroth" d="M784 404 L823 390 859 409 894 394 928 416 967 403 1004 425 1044 414 1080 436 1117 424 1155 449 1185 479 1169 518 1184 554 1158 591 1172 625 1143 660 1110 689 1076 716 1038 707 1005 735 966 718 929 739 892 715 858 723 829 692 796 677 778 642 792 607 770 576 789 542 767 512 790 478Z" aria-label="Abrir Namaroth" role="button" tabindex="0"/>
+    <!-- Luminar é uma cidade portuária dentro de Eryndor, não um sexto continente. -->
+    <ellipse data-world-label="eryndor" class="world-luminar-hotspot" cx="1009" cy="257" rx="49" ry="29" aria-label="Abrir Luminar, cidade portuária de Eryndor" role="button" tabindex="0"/>
   </g>
 </svg>
