@@ -1,0 +1,38 @@
+{
+  "id": "eryndor",
+  "name": "Eryndor",
+  "canon_status": "confirmed",
+  "visibility": "partial",
+  "discovery_status": "fragmentary",
+  "narrative_release": "partial",
+  "spoiler_level": "minor",
+  "public_summary": "Eryndor é outro continente associado à potência política de Luminar. O conhecimento apresentado aqui é parcial; sua cartografia detalhada não foi liberada.",
+  "geometry_file": null,
+  "records": [
+    {
+      "id": "luminar",
+      "record_type": "political_entity",
+      "entity_file": "political-entities/luminar.json",
+      "canon_status": "confirmed",
+      "visibility": "partial",
+      "discovery_status": "fragmentary",
+      "narrative_release": "partial",
+      "spoiler_level": "minor"
+    },
+    {
+      "id": "mirialis_selevim",
+      "record_type": "character",
+      "entity_file": "characters/mirialis-selevim.json",
+      "canon_status": "confirmed",
+      "visibility": "partial",
+      "discovery_status": "fragmentary",
+      "narrative_release": "partial",
+      "spoiler_level": "minor"
+    }
+  ],
+  "hidden_geography": true,
+  "known_entities": [
+    "luminar",
+    "mirialis_selevim"
+  ]
+}
