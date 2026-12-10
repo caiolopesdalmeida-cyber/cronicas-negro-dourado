@@ -237,3 +237,71 @@
   .home-hero-art { animation-duration: 42s; }
   .home-hero::before { opacity: .42; background: radial-gradient(circle at 76% 40%,transparent 0 19%,rgba(229,190,111,.1) 19.1% 19.2%,transparent 19.3% 34%,rgba(229,190,111,.06) 34.1% 34.2%,transparent 34.3%); }
 }
+
+
+/* Atlas teaser: pergaminhos em coluna no mobile, sem sobreposição. */
+@media (max-width: 760px) {
+  .continent-wheel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: auto;
+    margin-inline: auto;
+    padding: 8px 0 30px;
+  }
+
+  .continent-wheel .wheel-orbit,
+  .continent-wheel .wheel-core {
+    display: none;
+  }
+
+  .continent-wheel .wheel-node,
+  .continent-wheel .node-vardhena,
+  .continent-wheel .node-eryndor,
+  .continent-wheel .node-kharveth,
+  .continent-wheel .node-namaroth,
+  .continent-wheel .node-vaeloria {
+    position: relative;
+    inset: auto;
+    display: grid;
+    gap: 4px;
+    width: min(100%, 340px);
+    min-width: 0;
+    min-height: 66px;
+    margin: 0;
+    padding: 11px 18px;
+    transform: none;
+    border: 1px solid rgba(217,185,120,.36);
+    background: linear-gradient(110deg, rgba(221,195,143,.98), rgba(239,219,171,.96) 52%, rgba(205,177,124,.98));
+    box-shadow: 0 5px 14px rgba(0,0,0,.28), inset 0 0 0 3px rgba(95,67,31,.08);
+  }
+
+  .continent-wheel .wheel-node:hover,
+  .continent-wheel .node-vardhena:hover {
+    transform: none;
+    border-color: var(--gold-bright);
+  }
+
+  .continent-wheel .wheel-node b {
+    color: #302416;
+    font-size: 19px;
+    line-height: 1.15;
+  }
+
+  .continent-wheel .wheel-node small {
+    color: #705a37;
+    font-size: 8px;
+    letter-spacing: .14em;
+  }
+
+  .continent-wheel .wheel-note {
+    position: static;
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+  }
+}
