@@ -53,6 +53,8 @@ if (list) {
   const sealedPortal = document.querySelector('#atlas-sealed-portal');
   const fragmentToggle = document.querySelector('#sealed-fragment-toggle');
   const sealedFragment = document.querySelector('#sealed-portal-fragment');
+  const sealedTouch = document.querySelector('#sealed-portal-touch');
+  const sealedPortalResponse = document.querySelector('#sealed-portal-response');
   const mapLegend = document.querySelector('#atlas-map-legend');
   const mapReset = document.querySelector('#atlas-map-reset');
   const detail = document.querySelector('#atlas-detail-card');
@@ -140,7 +142,8 @@ if (list) {
         sealedPortal.querySelector('#atlas-sealed-epithet').textContent = archive.epithet;
         sealedPortal.querySelector('#sealed-portal-motto').textContent = archive.motto;
         sealedPortal.querySelector('#sealed-portal-overview').textContent = archive.overview;
-        sealedPortal.querySelector('#sealed-portal-culture').textContent = archive.culture;
+        sealedPortal.querySelector('#sealed-portal-lore-title').textContent = archive.loreTitle;
+        sealedPortal.querySelector('#sealed-portal-rumor').textContent = archive.culture;
         sealedPortal.querySelector('#sealed-portal-mystery').textContent = archive.mystery;
         sealedPortal.querySelector('#sealed-portal-fragment-label').textContent = archive.fragmentLabel;
         sealedPortal.querySelector('#sealed-portal-fragment-text').textContent = archive.fragment;
@@ -426,6 +429,23 @@ if (list) {
     return map;
   };
 
+
+
+  sealedTouch?.addEventListener('click', () => {
+    if (!sealedPortal) return;
+    if (sealedPortal.classList.contains('is-awakening')) {
+      sealedPortal.classList.remove('is-awakening');
+      return;
+    }
+    sealedPortal.classList.add('is-awakening');
+    if (sealedPortalResponse) sealedPortalResponse.textContent = 'O selo despertou — mas não cedeu.';
+  });
+  sealedPortal?.addEventListener('animationend', (event) => {
+    if (event.target.matches('.gate-light')) {
+      sealedPortal.classList.remove('is-awakening');
+      if (sealedPortalResponse) sealedPortalResponse.textContent = 'O portal permanece selado. Talvez outro tempo revele o caminho.';
+    }
+  });
 
   fragmentToggle?.addEventListener('click', () => {
     if (!sealedFragment) return;
