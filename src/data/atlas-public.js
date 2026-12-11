@@ -37,7 +37,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Este continente existe em Aethrion. Seu conhecimento permanece reservado.',
+    summary: 'Kharveth: uma terra de pedra ancestral, mares frios e fortalezas que parecem nascer da própria montanha. Seus registros continuam lacrados.',
     mapState: 'withheld',
   },
   {
@@ -49,7 +49,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Este continente existe em Aethrion. Seu conhecimento permanece reservado.',
+    summary: 'Namaroth: dunas de cobre, espelhos de sal e caminhos que só existem durante certas estações. Nenhuma carta confiável foi liberada.',
     mapState: 'withheld',
   },
   {
@@ -61,7 +61,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Este continente existe em Aethrion. Seu conhecimento permanece reservado.',
+    summary: 'Vaeloria: florestas rubras, planaltos de pedra vítrea e tempestades luminosas. Seus limites permanecem fora dos registros públicos.',
     mapState: 'withheld',
   },
 ];
