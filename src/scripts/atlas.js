@@ -1,4 +1,4 @@
-import { continents, vardhenaRegions, publicPlaces, publicEntities, publicHistory } from '../data/atlas-public.js';
+import { continents, vardhenaRegions, publicPlaces, publicEntities, publicHistory, sealedArchives } from '../data/atlas-public.js';
 import 'leaflet/dist/leaflet.css';
 
 const list = document.querySelector('#atlas-continent-list');
@@ -50,6 +50,9 @@ if (list) {
   const vardhenaMapWrap = document.querySelector('#vardhena-map-wrap');
   const eryndorMapWrap = document.querySelector('#eryndor-map-wrap');
   const placeholder = document.querySelector('#atlas-map-placeholder');
+  const sealedPortal = document.querySelector('#atlas-sealed-portal');
+  const fragmentToggle = document.querySelector('#sealed-fragment-toggle');
+  const sealedFragment = document.querySelector('#sealed-portal-fragment');
   const mapLegend = document.querySelector('#atlas-map-legend');
   const mapReset = document.querySelector('#atlas-map-reset');
   const detail = document.querySelector('#atlas-detail-card');
@@ -125,6 +128,36 @@ if (list) {
     selectedKicker.textContent = 'Continente · ' + continent.name;
     selectedStatus.textContent = continent.statusLabel;
     selectedSummary.textContent = continent.summary;
+    const archive = sealedArchives[id];
+    const isLocked = continent.visibility === 'locked' && Boolean(archive);
+    if (sealedPortal) {
+      sealedPortal.hidden = !isLocked;
+      if (isLocked) {
+        sealedPortal.dataset.theme = archive.palette;
+        sealedPortal.querySelector('#sealed-portal-seal').textContent = archive.seal;
+        sealedPortal.querySelector('#sealed-portal-classification').textContent = archive.classification;
+        sealedPortal.querySelector('#sealed-portal-status').textContent = archive.status;
+        sealedPortal.querySelector('#atlas-sealed-epithet').textContent = archive.epithet;
+        sealedPortal.querySelector('#sealed-portal-motto').textContent = archive.motto;
+        sealedPortal.querySelector('#sealed-portal-overview').textContent = archive.overview;
+        sealedPortal.querySelector('#sealed-portal-culture').textContent = archive.culture;
+        sealedPortal.querySelector('#sealed-portal-mystery').textContent = archive.mystery;
+        sealedPortal.querySelector('#sealed-portal-fragment-label').textContent = archive.fragmentLabel;
+        sealedPortal.querySelector('#sealed-portal-fragment-text').textContent = archive.fragment;
+        sealedPortal.querySelector('#sealed-portal-code').textContent = id.slice(0,2).toUpperCase() + '-0' + archive.seal;
+        sealedPortal.querySelector('#sealed-portal-signals').replaceChildren(...archive.signals.map((signal) => {
+          const item = document.createElement('span');
+          item.textContent = signal;
+          return item;
+        }));
+        if (fragmentToggle && sealedFragment) {
+          fragmentToggle.setAttribute('aria-expanded', 'false');
+          fragmentToggle.querySelector('i').textContent = '＋';
+          sealedFragment.hidden = true;
+        }
+      }
+    }
+    stage.hidden = isLocked;
     stage.dataset.state = continent.mapState;
     stage.dataset.continent = id;
     stage.dataset.sealed = String(continent.visibility === 'locked');
@@ -174,6 +207,7 @@ if (list) {
 
     regionList.hidden = !isVardhena;
     entityList.hidden = !isEryndor;
+    document.querySelector('.atlas-record-block').hidden = isLocked;
     document.querySelector('.atlas-layer-block').hidden = !isVardhena;
     document.querySelector('.atlas-timeline-block').hidden = !isVardhena;
     recordTitle.textContent = isVardhena ? 'Regiões e localidades' : isEryndor ? 'Entidades conhecidas' : 'Estado de conhecimento';
@@ -391,6 +425,15 @@ if (list) {
     reset.addEventListener('click', () => map.fitBounds(layer.getBounds(), { padding: [28, 28] }));
     return map;
   };
+
+
+  fragmentToggle?.addEventListener('click', () => {
+    if (!sealedFragment) return;
+    const expanded = fragmentToggle.getAttribute('aria-expanded') === 'true';
+    fragmentToggle.setAttribute('aria-expanded', String(!expanded));
+    fragmentToggle.querySelector('i').textContent = expanded ? '＋' : '−';
+    sealedFragment.hidden = expanded;
+  });
 
   const queryParam = new URLSearchParams(window.location.search).get('continente');
   const initialContinent = continents.some((item) => item.id === queryParam) ? queryParam : null;
