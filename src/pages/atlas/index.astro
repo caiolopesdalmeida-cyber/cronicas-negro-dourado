@@ -41,6 +41,9 @@ const layers = [
           <div class="world-map-intro"><p class="section-label">O mundo conhecido</p><h2>Aethrion</h2><p>Escolha uma terra no mapa para abrir sua carta. Os pergaminhos selados indicam continentes ainda desconhecidos.</p></div>
           <div class="world-map-table"><AethrionWorldMap /></div>
         </div>
+        <div id="atlas-continent-list" hidden aria-hidden="true">
+          {continents.map((continent) => <button type="button" data-continent={continent.id} data-search={(continent.name + ' ' + continent.statusLabel).toLocaleLowerCase('pt-BR')}>{continent.name}</button>)}
+        </div>
         <div class="atlas-workbench">
 <section id="continent-map-view" class="atlas-detail-panel" aria-live="polite" aria-labelledby="atlas-selected-title" hidden>
             <button id="atlas-back-world" class="atlas-map-reset atlas-back-world" type="button">← Voltar ao mapa-múndi</button>
