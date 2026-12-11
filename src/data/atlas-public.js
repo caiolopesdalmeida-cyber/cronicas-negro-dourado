@@ -37,7 +37,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Kharveth: uma terra de pedra ancestral, mares frios e fortalezas que parecem nascer da própria montanha. Seus registros continuam lacrados.',
+    summary: 'Há relatos contraditórios sobre montanhas escuras e luzes que surgiriam entre picos distantes. Nenhuma carta confiável confirma essas descrições.',
     mapState: 'withheld',
   },
   {
@@ -49,7 +49,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Namaroth: dunas de cobre, espelhos de sal e caminhos que só existem durante certas estações. Nenhuma carta confiável foi liberada.',
+    summary: 'Cantigas antigas mencionam planícies que refletem estrelas e caminhos que desaparecem. Não há testemunhos que permitam confirmar a lenda.',
     mapState: 'withheld',
   },
   {
@@ -61,7 +61,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Vaeloria: florestas rubras, planaltos de pedra vítrea e tempestades luminosas. Seus limites permanecem fora dos registros públicos.',
+    summary: 'Fragmentos de viagem falam de chuvas luminosas e vozes ouvidas durante tempestades. A origem desses relatos permanece desconhecida.',
     mapState: 'withheld',
   },
 ];
