@@ -686,3 +686,11 @@ body[data-page="home"] .portal-card-library:is(:hover,:focus-visible,:focus-with
 @media (prefers-reduced-motion: reduce) {
   .intro-standard-art, .intro-standard--photo::before { animation: none !important; }
 }
+
+
+/* Cabeçalho: o globo de Aethrion substitui o brasão na identidade do portal. */
+.aethrion-globe-brand{display:block;width:42px;height:42px;flex:0 0 auto;object-fit:contain;filter:drop-shadow(0 0 9px rgba(211,166,72,.38));}
+.brand-words strong{font-size:clamp(20px,2.2vw,27px);letter-spacing:.11em;text-transform:uppercase;}
+@media(max-width:760px){.aethrion-globe-brand{width:34px;height:34px}.brand-words strong{font-size:18px;}}
+/* Atlas: exploração somente pelos alvos sobre a arte cartográfica. */
+.atlas-workbench{grid-template-columns:minmax(0,1fr)!important;}
