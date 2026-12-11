@@ -564,7 +564,7 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
   display: block;
   width: 100%;
   height: auto !important;
-  aspect-ratio: 1400 / 920;
+  aspect-ratio: auto !important;
 }
 .vardhena-map .map-art-base {
   width: 100%;
