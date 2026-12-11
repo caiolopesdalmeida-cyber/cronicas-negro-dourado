@@ -69,7 +69,10 @@ const layers = [
             <section id="atlas-sealed-portal" class="atlas-sealed-portal" data-theme="obsidian" hidden aria-labelledby="atlas-sealed-epithet">
               <div class="sealed-portal-art" aria-hidden="true">
                 <div class="sealed-portal-orbit orbit-one"></div><div class="sealed-portal-orbit orbit-two"></div>
+                <div class="sealed-portal-gate" aria-hidden="true"><span class="gate-leaf gate-left"></span><span class="gate-leaf gate-right"></span><span class="gate-light"></span></div>
                 <div class="sealed-portal-sigil"><span id="sealed-portal-seal">I</span></div>
+                <button type="button" id="sealed-portal-touch" class="sealed-portal-touch" aria-describedby="sealed-portal-response">Tocar o selo <span aria-hidden="true">✧</span></button>
+                <p id="sealed-portal-response" class="sealed-portal-response" aria-live="polite">O portal permanece selado.</p>
                 <div class="sealed-portal-horizon"></div>
                 <span class="sealed-portal-coordinate coordinate-one">AE · 00 / 00</span>
                 <span class="sealed-portal-coordinate coordinate-two">ARCHIVUM · SIGILLUM</span>
@@ -82,8 +85,8 @@ const layers = [
                 <p class="sealed-portal-overview" id="sealed-portal-overview"></p>
                 <div class="sealed-portal-signals" id="sealed-portal-signals" aria-label="Características do continente"></div>
                 <div class="sealed-portal-lore">
-                  <div><p class="section-label">Vestígios preservados</p><h3 id="sealed-portal-lore-title">Uma história ainda incompleta</h3></div>
-                  <p id="sealed-portal-culture"></p>
+                  <div><p class="section-label">Lendas e rumores</p><h3 id="sealed-portal-lore-title">Ecos além da névoa</h3></div>
+                  <p id="sealed-portal-rumor"></p>
                   <p class="sealed-portal-mystery" id="sealed-portal-mystery"></p>
                 </div>
                 <button type="button" id="sealed-fragment-toggle" class="sealed-fragment-toggle" aria-expanded="false" aria-controls="sealed-portal-fragment">
