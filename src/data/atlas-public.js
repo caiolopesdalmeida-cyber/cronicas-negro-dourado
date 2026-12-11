@@ -273,18 +273,6 @@ export const publicEntities = [
     summary: 'Centro mercante e naval de Eryndor, situado na maior ilha do arquipélago, junto a uma baía profunda protegida por promontórios de pedra. Seu porto reúne estaleiros, galpões e docas movimentadas por navios de muitas bandeiras. Tecidos, metais, madeira, especiarias e grãos passam por seus cais. O Conselho das Casas Mercantes e dos Capitães concentra a autoridade política; famílias e capitães exercem influência por meio de frotas, seguros de carga e concessões portuárias. Sua força está nas rotas e na passagem segura, não na conquista territorial.',
     related: ['Mirialis Selevim'],
   },
-  {
-    id: 'mirialis-selevim',
-    name: 'Mirialis Selevim',
-    kind: 'Integrante do Conselho de Luminar',
-    canon_status: 'confirmed',
-    visibility: 'partial',
-    discovery_status: 'fragmentary',
-    narrative_release: 'partial',
-    spoiler_level: 'minor',
-    summary: 'Figura de grande influência política em Luminar. Detalhes de suas redes marítimas não são exibidos neste registro público.',
-    related: ['Luminar'],
-  },
 ];
 
 export const publicHistory = [
