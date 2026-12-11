@@ -42,24 +42,7 @@ const layers = [
           <div class="world-map-table"><AethrionWorldMap /></div>
         </div>
         <div class="atlas-workbench">
-          <aside class="atlas-index-panel" aria-labelledby="atlas-index-title">
-            <div class="atlas-index-top"><span class="section-label">Aethrion · 05</span><h3 id="atlas-index-title">Continentes</h3>
-                <label class="atlas-search"><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Buscar regiões ou entidades" autocomplete="off" aria-label="Buscar regiões ou entidades do continente selecionado" /></label>
-            </div>
-            <div id="atlas-continent-list" class="atlas-continent-list" role="listbox" aria-label="Selecionar continente">
-              {continents.map((continent, index) => (
-                <button type="button" class="atlas-continent-option" data-continent={continent.id} role="option" aria-selected={index === 0 ? 'true' : 'false'} data-search={(continent.name + ' ' + continent.statusLabel).toLocaleLowerCase('pt-BR')}>
-                  {continent.visibility === 'locked'
-                    ? <span class="atlas-option-seal" aria-hidden="true"><SealedScroll /></span>
-                    : <span class="atlas-option-index">{String(index + 1).padStart(2, '0')}</span>}
-                  <span class="atlas-option-copy"><b>{continent.name}</b><small>{continent.statusLabel}</small></span>
-                  <span class="atlas-option-mark" aria-hidden="true">{continent.visibility === 'locked' ? ' ' : '↗'}</span>
-                </button>
-              ))}
-            </div>
-            <p class="atlas-editorial-note">“Desconhecido” registra o limite de conhecimento público; não significa que o continente inexista.</p>
-          </aside>
-          <section id="continent-map-view" class="atlas-detail-panel" aria-live="polite" aria-labelledby="atlas-selected-title" hidden>
+<section id="continent-map-view" class="atlas-detail-panel" aria-live="polite" aria-labelledby="atlas-selected-title" hidden>
             <button id="atlas-back-world" class="atlas-map-reset atlas-back-world" type="button">← Voltar ao mapa-múndi</button>
             <div class="atlas-selected-head">
               <div><p class="section-label" id="atlas-selected-kicker">Continente · Vardhena</p><h3 id="atlas-selected-title">Vardhena</h3></div>
