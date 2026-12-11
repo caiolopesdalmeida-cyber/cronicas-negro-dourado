@@ -24,7 +24,7 @@ export const continents = [
     discovery_status: 'fragmentary',
     narrative_release: 'partial',
     spoiler_level: 'minor',
-    summary: 'Um reconhecimento inicial registra o arquipélago de Eryndor. Ainda não há informação pública sobre cidades, rotas, limites ou o interior continental; o desenho é esquemático e sem escala.',
+    summary: 'A leste de Vardhena, além-mar, Eryndor é um continente-arquipélago formado por centenas de ilhas e canais, sem uma massa continental contínua. Suas ilhas variam em tamanho; algumas sustentam cidades, enquanto outras podem desaparecer sob a maré. Muitos povos e línguas se conectam sobretudo pelo comércio. A maior parte do arquipélago e de suas rotas permanece fora dos registros conhecidos.',
     mapState: 'survey',
     geometry_file: 'assets/atlas/geometry/eryndor.geojson',
   },
@@ -37,7 +37,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Este continente existe em Aethrion. Seu conhecimento permanece reservado.',
+    summary: 'Há relatos contraditórios sobre montanhas escuras e luzes que surgiriam entre picos distantes. Nenhuma carta confiável confirma essas descrições.',
     mapState: 'withheld',
   },
   {
@@ -49,7 +49,7 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Este continente existe em Aethrion. Seu conhecimento permanece reservado.',
+    summary: 'Cantigas antigas mencionam planícies que refletem estrelas e caminhos que desaparecem. Não há testemunhos que permitam confirmar a lenda.',
     mapState: 'withheld',
   },
   {
@@ -61,10 +61,52 @@ export const continents = [
     discovery_status: 'unknown',
     narrative_release: 'withheld',
     spoiler_level: 'major',
-    summary: 'Este continente existe em Aethrion. Seu conhecimento permanece reservado.',
+    summary: 'Fragmentos de viagem falam de chuvas luminosas e vozes ouvidas durante tempestades. A origem desses relatos permanece desconhecida.',
     mapState: 'withheld',
   },
 ];
+
+export const sealedArchives = {
+  kharveth: {
+    epithet: 'A Coroa de Basalto',
+    classification: 'Rumores além das fronteiras conhecidas',
+    motto: 'Há pedras que se lembram do que o mundo esqueceu.',
+    overview: 'Kharveth é um nome que aparece em cartas incompletas e relatos de navegadores. Algumas descrições falam de montanhas escuras que parecem cortar as nuvens; outras juram ter visto luzes imóveis entre picos distantes. Nenhum testemunho permite distinguir com segurança paisagem, exagero ou lenda.',
+    loreTitle: 'O rumor das montanhas que respiram',
+    culture: 'Em versões diferentes da mesma história, viajantes escutam um som profundo vindo do interior da rocha. Uns o descrevem como vento; outros, como um sino ouvido debaixo da terra. Não há duas narrativas que concordem sobre a origem do som.',
+    mystery: 'Dizem que, em noites sem lua, certas encostas brilham por poucos instantes — como se uma cidade inteira acendesse suas janelas sob a montanha.',
+    fragmentLabel: 'Relato sem autoria · Cópia de um diário perdido',
+    fragment: '“A montanha não se moveu. Ainda assim, quando o som terminou, o vale já não era o mesmo.”',
+    signals: ['Montanhas envoltas em névoa', 'Luzes sob a pedra', 'Sons sem origem conhecida'],
+    palette: 'obsidian', seal: 'I', status: 'TESTEMUNHOS NÃO VERIFICADOS'
+  },
+  namaroth: {
+    epithet: 'O Mar de Areia e Sal',
+    classification: 'Rumores além das fronteiras conhecidas',
+    motto: 'Nem toda estrela pertence ao céu.',
+    overview: 'O nome Namaroth surge em mapas antigos como uma anotação à margem, sem escala ou contorno confiável. Relatos contraditórios mencionam extensões claras que cegam ao sol, dunas avermelhadas e horizontes que parecem refletir um céu diferente. A própria existência de algumas dessas paisagens permanece discutida.',
+    loreTitle: 'A lenda do segundo firmamento',
+    culture: 'Uma antiga cantiga de marinheiros fala de viajantes que, ao cruzar uma planície branca, viram constelações sob os próprios pés. A canção muda de região para região e ninguém sabe dizer onde foi composta.',
+    mystery: 'Há quem afirme que, em determinadas noites, uma linha de luz atravessa o deserto sem deixar pegadas — e que segui-la faz qualquer bússola perder o norte.',
+    fragmentLabel: 'Cantiga recolhida · Autoria desconhecida',
+    fragment: '“Quando o céu se apagar, não olhes para cima. A estrada estará brilhando sob teus passos.”',
+    signals: ['Horizontes de cobre', 'Espelhos de sal', 'Rotas que desaparecem'],
+    palette: 'copper', seal: 'II', status: 'TRADIÇÃO ORAL FRAGMENTÁRIA'
+  },
+  vaeloria: {
+    epithet: 'Os Jardins da Tempestade',
+    classification: 'Rumores além das fronteiras conhecidas',
+    motto: 'O silêncio também anuncia a tempestade.',
+    overview: 'Vaeloria é citada em fragmentos que descrevem uma terra de verdes profundos e céus inquietos. Há relatos de chuvas luminosas, árvores de folhas rubras e planaltos que devolvem o brilho dos relâmpagos mesmo depois que as nuvens se afastam. Nenhuma carta preservada confirma a forma ou a extensão dessas paisagens.',
+    loreTitle: 'O rumor das torres que cantam',
+    culture: 'Alguns viajantes juram ter ouvido uma melodia antes de uma tempestade, embora estivessem longe de qualquer povoado. Outros dizem que o som vinha de estruturas altas, invisíveis através da chuva. Os relatos não concordam nem mesmo sobre quantas torres existiriam.',
+    mystery: 'Conta-se que, quando o céu fica imóvel e os pássaros silenciam, uma luz verde percorre o horizonte como uma aurora presa à terra.',
+    fragmentLabel: 'Nota de viagem · Fragmento sem data',
+    fragment: '“Não havia vento. As folhas não se moveram. Mesmo assim, alguma coisa chamou pelo meu nome do outro lado da chuva.”',
+    signals: ['Florestas de tons rubros', 'Tempestades luminosas', 'Vozes além da chuva'],
+    palette: 'verdigris', seal: 'III', status: 'REGISTROS INCONCLUSIVOS'
+  }
+};
 
 export const vardhenaRegions = [
   {
@@ -228,7 +270,7 @@ export const publicEntities = [
     discovery_status: 'fragmentary',
     narrative_release: 'partial',
     spoiler_level: 'minor',
-    summary: 'Entidade política de Eryndor governada pelo Conselho das Casas Mercantes e dos Capitães. Não é uma cidade nem uma monarquia hereditária.',
+    summary: 'Centro mercante e naval de Eryndor, situado na maior ilha do arquipélago, junto a uma baía profunda protegida por promontórios de pedra. Seu porto reúne estaleiros, galpões e docas movimentadas por navios de muitas bandeiras. Tecidos, metais, madeira, especiarias e grãos passam por seus cais. O Conselho das Casas Mercantes e dos Capitães concentra a autoridade política; famílias e capitães exercem influência por meio de frotas, seguros de carga e concessões portuárias. Sua força está nas rotas e na passagem segura, não na conquista territorial.',
     related: ['Mirialis Selevim'],
   },
   {

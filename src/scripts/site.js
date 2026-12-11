@@ -134,6 +134,7 @@ if (intro && (forceIntro || !introSeen)) {
   document.body.style.overflow = 'hidden';
   requestAnimationFrame(() => intro.classList.add('is-active'));
   const skip = intro.querySelector('[data-intro-skip]');
+  const enter = intro.querySelector('[data-intro-enter]');
   skip?.focus({ preventScroll: true });
   const closeIntro = () => {
     if (closed) return;
@@ -152,6 +153,7 @@ if (intro && (forceIntro || !introSeen)) {
     if (event.key === 'Escape') closeIntro();
   };
   skip?.addEventListener('click', closeIntro, { once: true });
+  enter?.addEventListener('click', closeIntro, { once: true });
   window.addEventListener('keydown', onIntroKey);
-  window.setTimeout(closeIntro, reduceMotion ? 4500 : 6900);
+  window.setTimeout(closeIntro, reduceMotion ? 5000 : 9800);
 }

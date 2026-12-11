@@ -1,22 +1,9 @@
-<svg class="eryndor-map" viewBox="0 0 1000 700" role="img" aria-labelledby="eryndor-map-title eryndor-map-desc" xmlns="http://www.w3.org/2000/svg">
-  <title id="eryndor-map-title">Carta de reconhecimento do arquipélago de Eryndor</title>
-  <desc id="eryndor-map-desc">Carta esquemática de Eryndor. A maior ilha do arquipélago está identificada como sede territorial de Luminar; não há cidades ou rotas adicionais. Geometria proposta sem escala.</desc>
-  <defs>
-    <filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values=".24 0 0 0 .55 .2 0 0 0 .44 .12 0 0 0 .28 0 0 0 .12 0"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
-    <pattern id="sea-lines" width="42" height="28" patternUnits="userSpaceOnUse"><path d="M2 12c7-4 12 4 19 0s12 3 19 0M10 24c6-3 10 2 16 0" fill="none" stroke="#72817a" stroke-width=".8" opacity=".18"/></pattern>
-    <linearGradient id="vellum" x2=".2" y2="1"><stop stop-color="#e1d0a5"/><stop offset=".52" stop-color="#cdb98a"/><stop offset="1" stop-color="#b39a69"/></linearGradient>
-    <filter id="island-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="2" dy="6" stdDeviation="5" flood-color="#31251a" flood-opacity=".38"/></filter>
-    <g id="island"><path d="M-45 1c9-12 22-15 34-12 8-10 24-9 31-2 14-3 25 7 23 17 12 7 9 20-1 25-6 11-21 13-31 7-11 9-28 5-31-3-15 3-29-5-28-16-11-3-9-13 3-16Z" fill="url(#vellum)" stroke="#51422d" stroke-width="2.4"/><path d="M-33 2c10-6 16-13 25-8 9-9 21-7 24-1 12-1 17 6 11 12 8 5 3 12-7 12-7 8-17 7-23 1-10 7-22 2-22-5-11 0-15-6-8-11Z" fill="none" stroke="#6e5938" stroke-width="1.2" opacity=".8"/><path d="M-14-3c5-5 10-6 15-4m-3 18c6-3 13-4 19-2" fill="none" stroke="#89734c" stroke-width="1" opacity=".75"/></g>
-  </defs>
-  <rect width="1000" height="700" fill="url(#vellum)"/>
-  <rect width="1000" height="700" fill="url(#sea-lines)"/>
-  <path d="M20 20h960v660H20z" fill="none" stroke="#644e31" stroke-width="3"/><path d="M31 31h938v638H31z" fill="none" stroke="#8a7144" stroke-width="1" stroke-dasharray="2 5"/>
-  <g opacity=".28" fill="none" stroke="#816b48"><path d="M80 80c170 24 277-34 425-5s278 4 408 34M64 621c169-32 302 32 436 9s275-2 428-30M89 180c141 24 286-22 420-1s274 25 390 1"/></g>
-  <g filter="url(#island-shadow)" fill="none" stroke="#51422d" stroke-width="2.1">
-    <use href="#island" transform="translate(180 510) rotate(-16) scale(1.28)"/><use href="#island" transform="translate(315 455) rotate(20) scale(.73)"/><use href="#island" transform="translate(420 386) rotate(-8) scale(.82)"/><use href="#island" transform="translate(494 302) rotate(17) scale(.62)"/><use href="#island" transform="translate(588 257) rotate(-12) scale(.88)"/><use href="#island" transform="translate(680 345) rotate(22) scale(.86)"/><use href="#island" transform="translate(788 403) rotate(-10) scale(.71)"/><use href="#island" transform="translate(844 505) rotate(14) scale(.77)"/><use href="#island" transform="translate(555 500) rotate(-22) scale(.51)"/><use href="#island" transform="translate(370 560) rotate(9) scale(.56)"/>
-  </g>
-  <g class="eryndor-luminar-label" data-open-continent="eryndor" tabindex="0" role="button" aria-label="Abrir a carta de Eryndor; Luminar está associada à maior ilha do arquipélago"><path d="M114 493q63-25 127 0" fill="none" stroke="#815b2e" stroke-width="2"/><text x="180" y="482" text-anchor="middle">LUMINAR</text><text x="180" y="503" text-anchor="middle">REINO-FEDERAÇÃO · MAIOR ILHA</text></g>
-  <g fill="#5d4930" font-family="serif" font-style="italic"><text x="500" y="100" text-anchor="middle" font-size="27" letter-spacing="3">REGISTRO DE NAVEGAÇÃO</text><text x="500" y="132" text-anchor="middle" font-size="18" letter-spacing="1.5">Arquipélago avistado · Eryndor</text><text x="500" y="642" text-anchor="middle" font-size="15" letter-spacing="2">TRAÇOS ESQUEMÁTICOS · SEM ESCALA · SEM CIDADES OU ROTAS REGISTRADAS</text></g>
-  <g transform="translate(908 104)" fill="none" stroke="#51422d"><circle r="35"/><circle r="27"/><path d="M0-31 5 0 0 31-5 0ZM-31 0 0-5 31 0 0 5Z"/><path d="M0-43v86M-43 0h86" stroke-width=".7"/></g><text x="908" y="55" text-anchor="middle" fill="#51422d" font-family="serif" font-size="12">N</text>
-  <rect width="1000" height="700" filter="url(#paper-grain)" opacity=".12" pointer-events="none"/>
-</svg>
+---
+const base = import.meta.env.BASE_URL;
+---
+<div class="eryndor-map-art" role="group" aria-label="Carta ilustrada do arquipélago de Eryndor">
+  <img class="eryndor-map-image" src={base + 'assets/atlas/continents/eryndor-map-final.webp'} alt="Carta cartográfica ilustrada de Eryndor, com as ilhas do arquipélago e a localização de Luminar." loading="eager" />
+  <button class="eryndor-luminar-hotspot" type="button" data-open-entity="luminar" aria-label="Abrir registro de Luminar" title="Luminar">
+    <span class="eryndor-hotspot-pulse" aria-hidden="true"></span>
+  </button>
+</div>

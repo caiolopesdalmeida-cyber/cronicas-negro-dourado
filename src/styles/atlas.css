@@ -284,3 +284,662 @@ body[data-page="atlas"] .display-title,body[data-page="atlas"] .section-title,bo
 .eryndor-map { display:block; width:100%; height:auto; aspect-ratio:10/7; background:#cdb98a; box-shadow:inset 0 0 45px rgba(57,43,25,.2); }
 #eryndor-map-wrap { width:100%; }
 #eryndor-map-wrap[hidden],#vardhena-map-wrap[hidden] { display:none; }
+
+/* Carta ilustrada de Eryndor: arte limpa com região portuária interativa. */
+.eryndor-map-art { position: relative; width: 100%; height: 100%; overflow: hidden; background: #263b3c; }
+.eryndor-map-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.eryndor-luminar-hotspot { position: absolute; left: 52%; top: 34%; width: 23%; height: 38%; transform: translate(-50%,-50%); border: 1px solid transparent; border-radius: 48% 42% 50% 44%; background: rgba(225,190,112,0); cursor: pointer; transition: background .2s,border-color .2s,box-shadow .2s; }
+.eryndor-luminar-hotspot:hover,.eryndor-luminar-hotspot:focus-visible { outline: none; border-color: rgba(242,211,145,.9); background: rgba(242,211,145,.14); box-shadow: 0 0 0 4px rgba(20,15,10,.18),0 0 24px rgba(242,211,145,.3); }
+.eryndor-hotspot-pulse { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; transform: translate(-50%,-50%); border: 2px solid #f1d59a; border-radius: 50%; background: #8b5c32; box-shadow: 0 0 0 5px rgba(241,213,154,.22),0 0 16px rgba(241,213,154,.65); opacity: .85; }
+.eryndor-luminar-hotspot:hover .eryndor-hotspot-pulse,.eryndor-luminar-hotspot:focus-visible .eryndor-hotspot-pulse { opacity: 1; transform: translate(-50%,-50%) scale(1.25); }
+@media (max-width: 640px) { .eryndor-luminar-hotspot { width: 25%; height: 40%; } }
+
+/* Eryndor: respeita a proporção horizontal da arte e elimina a faixa vazia do fólio. */
+.atlas-map-stage:has(.eryndor-map-art) { aspect-ratio: 16 / 9; }
+.eryndor-map-art { min-height: 0; }
+.eryndor-map-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+/* Cartas continentais finais: a arte ocupa a moldura sem painel/pergaminho bege externo. */
+.atlas-map-stage:has(.vardhena-map),
+.atlas-map-stage:has(.eryndor-map-art) {
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(218,188,129,.38);
+  background: #101a1b;
+  box-shadow: 0 18px 42px rgba(0,0,0,.32);
+}
+.atlas-map-canvas {
+  inset: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.vardhena-map {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.vardhena-map .map-art-base {
+  width: 100%;
+  height: 100%;
+}
+.eryndor-map-art {
+  width: 100%;
+  height: 100%;
+  background: #142b2d;
+}
+.eryndor-map-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 640px) {
+  .atlas-map-stage:has(.vardhena-map),
+  .atlas-map-stage:has(.eryndor-map-art) { aspect-ratio: 3 / 2; }
+}
+
+/* Mapa-múndi Aethrion: imagem final sem moldura de pergaminho bege; nomes são camadas interativas. */
+.world-map-table {
+  max-width: 1180px;
+  padding: 0;
+  overflow: hidden;
+  background: #101a1b;
+  border: 1px solid rgba(218,188,129,.42);
+  border-radius: 8px;
+  box-shadow: 0 22px 54px rgba(0,0,0,.42);
+}
+.aethrion-world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 0;
+  box-shadow: none;
+  background: #142b2d;
+}
+.world-map-art { pointer-events: none; }
+.aethrion-world-map .world-label { cursor: pointer; outline: none; }
+.aethrion-world-map .world-label-hit {
+  fill: rgba(12,17,16,0);
+  stroke: transparent;
+  stroke-width: 2;
+  transition: fill .18s,stroke .18s;
+}
+.aethrion-world-map .world-label text {
+  fill: #f0dfb5;
+  font-family: "Uncial Antiqua", Georgia, serif;
+  font-size: 34px;
+  paint-order: stroke;
+  stroke: rgba(25,19,12,.8);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.85));
+  pointer-events: none;
+}
+.aethrion-world-map .world-label .world-status {
+  fill: #ead8ad;
+  font: 11px Georgia,serif;
+  letter-spacing: 2px;
+}
+.aethrion-world-map .world-label:hover .world-label-hit,
+.aethrion-world-map .world-label:focus-visible .world-label-hit {
+  fill: rgba(229,197,132,.17);
+  stroke: rgba(240,215,163,.85);
+}
+.aethrion-world-map .world-luminar-entry text { font-size: 24px; }
+@media(max-width:640px) {
+  .world-map-table { margin: 0 auto 32px; border-radius: 5px; }
+  .aethrion-world-map { width: 100%; }
+  .aethrion-world-map .world-label text { font-size: 29px; }
+  .aethrion-world-map .world-label .world-status { font-size: 9px; }
+  .aethrion-world-map .world-luminar-entry text { font-size: 21px; }
+}
+
+/* Hotspots geográficos transparentes do mapa-múndi. */
+.aethrion-world-map .world-hotspots path,
+.aethrion-world-map .world-hotspots ellipse {
+  fill: rgba(0,0,0,0);
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+  pointer-events: all;
+}
+.aethrion-world-map .world-hotspots path:hover,
+.aethrion-world-map .world-hotspots path:focus-visible,
+.aethrion-world-map .world-hotspots ellipse:hover,
+.aethrion-world-map .world-hotspots ellipse:focus-visible {
+  fill: rgba(237,207,145,.14);
+  fill-opacity: 1;
+  stroke: rgba(244,218,164,.85);
+  outline: none;
+}
+.aethrion-world-map .world-hotspots .world-luminar-hotspot:hover,
+.aethrion-world-map .world-hotspots .world-luminar-hotspot:focus-visible {
+  fill: rgba(237,207,145,.2);
+}
+.eryndor-luminar-hotspot {
+  left: 68%;
+  top: 48%;
+  width: 19%;
+  height: 25%;
+  transform: translate(-50%,-50%);
+  border-radius: 45% 40% 48% 42%;
+}
+@media (max-width:640px) {
+  .eryndor-luminar-hotspot { left:68%; top:48%; width:21%; height:27%; }
+}
+/* A carta de Vardhena usa os nomes da própria imagem; os polígonos ficam como alvos invisíveis. */
+.vardhena-map .map-region-code,
+.vardhena-map .map-region-label,
+.vardhena-map .map-place-label,
+.vardhena-map .map-small-note { display:none; }
+.vardhena-map .map-region-select {
+  fill: rgba(0,0,0,0);
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+}
+.vardhena-map .map-region-select:hover,
+.vardhena-map .map-region-select:focus-visible,
+.vardhena-map .map-region-select[aria-pressed="true"] {
+  fill: rgba(230,194,124,.15);
+  fill-opacity: 1;
+  stroke: rgba(239,211,153,.85);
+  stroke-width: 3;
+  outline: none;
+}
+
+/* Vardhena: apenas a arte final e zonas de clique transparentes, sem cartografia vetorial duplicada. */
+.vardhena-map .map-region-select,
+.vardhena-map .map-place-select {
+  fill: rgba(0,0,0,0);
+  fill-opacity: 0;
+  stroke: transparent;
+  stroke-width: 2;
+  cursor: pointer;
+  pointer-events: all;
+}
+.vardhena-map .map-region-select:hover,
+.vardhena-map .map-region-select:focus-visible,
+.vardhena-map .map-region-select[aria-pressed="true"],
+.vardhena-map .map-place-select:hover,
+.vardhena-map .map-place-select:focus-visible,
+.vardhena-map .map-place-select[aria-pressed="true"] {
+  fill: rgba(230,194,124,.16);
+  fill-opacity: 1;
+  stroke: rgba(239,211,153,.88);
+  stroke-width: 3;
+  outline: none;
+}
+
+
+/* Rótulos e marcadores informativos sobre os continentes do mapa-múndi. */
+.aethrion-world-map .world-map-labels { pointer-events:none; }
+.aethrion-world-map .world-map-label text:first-child { fill:#f4e3bd; font: 20px var(--display); paint-order:stroke; stroke:#24190f; stroke-width:4px; stroke-linejoin:round; text-shadow:0 2px 5px #000; }
+.aethrion-world-map .world-map-label circle { fill:#d6b36c; stroke:#2a1c10; stroke-width:2px; }
+.aethrion-world-map .world-map-label .label-info { fill:#2a1c10; stroke:none; font: bold 13px var(--sans); text-anchor:middle; }
+.aethrion-world-map .world-map-label.luminar-label text:first-child { font-size:16px; }
+.aethrion-world-map .world-sealed-clouds { pointer-events:none; }
+.aethrion-world-map .sealed-cloud path { fill:#e7e0d0; fill-opacity:.91; stroke:#fff4d9; stroke-width:2.2; stroke-linejoin:round; filter:drop-shadow(0 3px 5px rgba(0,0,0,.72)); }
+.aethrion-world-map .world-sealed-clouds { opacity:.96; }
+.atlas-option-mark { display:flex; align-items:center; justify-content:center; width:22px; height:22px; border:1px solid rgba(218,188,129,.5); border-radius:50%; color:var(--gold-bright); font:italic 13px var(--display); }
+.atlas-option-mark::before { content:"i"; }
+.atlas-option-mark { font-size:0; }
+.atlas-option-mark::before { font-size:13px; }
+.eryndor-luminar-hotspot { left:49%; top:72%; width:17%; height:17%; transform:translate(-50%,-50%); border-radius:50%; }
+@media (max-width:640px) { .eryndor-luminar-hotspot { left:49%; top:72%; width:20%; height:20%; } }
+
+
+/* World map: larger legible continent names and a responsive city target for Luminar. */
+.aethrion-world-map .world-map-label text:first-child { font-size:29px; font-weight:600; stroke-width:5px; }
+.aethrion-world-map .world-map-label .label-info { font-size:15px; }
+.aethrion-world-map .world-map-label.luminar-label text:first-child { font-size:23px; }
+.aethrion-world-map .world-hotspots { pointer-events:none; }
+.aethrion-world-map .world-hotspots path,
+.aethrion-world-map .world-hotspots ellipse { pointer-events:all; cursor:pointer; fill:transparent; fill-opacity:0; stroke:transparent; }
+.aethrion-world-map .world-hotspots path:hover,
+.aethrion-world-map .world-hotspots path:focus-visible,
+.aethrion-world-map .world-hotspots ellipse:hover,
+.aethrion-world-map .world-hotspots ellipse:focus-visible { fill:rgba(242,211,151,.16); fill-opacity:1; stroke:rgba(242,211,151,.8); stroke-width:3; outline:none; }
+.aethrion-world-map .world-luminar-hotspot { pointer-events:all; cursor:pointer; }
+.aethrion-world-map.luminar-zoom { transform:scale(1.075); transform-origin:84% 34%; transition:transform .42s cubic-bezier(.2,.75,.25,1); }
+.aethrion-world-map { transition:transform .42s ease; }
+.aethrion-world-map .sealed-cloud path { fill:#e9e4d9; fill-opacity:.82; stroke:#fff4dc; stroke-width:2.5; filter:drop-shadow(0 4px 6px rgba(0,0,0,.65)); }
+.aethrion-world-map .sealed-cloud { opacity:.92; }
+@media(max-width:640px) {
+ .aethrion-world-map .world-map-label text:first-child { font-size:31px; }
+ .aethrion-world-map .world-map-label.luminar-label text:first-child { font-size:25px; }
+ .aethrion-world-map.luminar-zoom { transform:scale(1.045); transform-origin:84% 34%; }
+}
+
+
+/* Zoom focal aplicado sobre a carta ilustrada original de Eryndor. */
+#eryndor-map-wrap .eryndor-map-art {
+  transform: scale(1);
+  transform-origin: 19% 70%;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-art { transform: scale(1.3); }
+@media (max-width:640px) {
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art { transform: scale(1.16); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #eryndor-map-wrap .eryndor-map-art { transition:none; }
+}
+
+
+/* Ajuste responsivo das cartas: mostrar a arte completa, sem recortes laterais. */
+.atlas-map-stage:has(.vardhena-map),
+.atlas-map-stage:has(.eryndor-map-art) {
+  aspect-ratio: auto !important;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+.atlas-map-canvas {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+}
+#vardhena-map-wrap,
+#eryndor-map-wrap {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.vardhena-map {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: auto !important;
+}
+.vardhena-map .map-art-base {
+  width: 100%;
+  height: 100%;
+  preserveAspectRatio: xMidYMid meet;
+}
+.eryndor-map-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: transparent;
+  transform: none;
+}
+.eryndor-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain !important;
+  object-position: center;
+}
+
+/* Luminar: seleção persistente com contorno dourado e zoom centrado na cidade. */
+.eryndor-luminar-hotspot {
+  left: 68% !important;
+  top: 48% !important;
+  width: 22% !important;
+  height: 30% !important;
+  border: 2px solid transparent;
+  border-radius: 46% 42% 48% 44%;
+  background: transparent;
+  box-shadow: none;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+}
+.eryndor-luminar-hotspot:hover,
+.eryndor-luminar-hotspot:focus-visible,
+.eryndor-luminar-hotspot[aria-pressed="true"] {
+  outline: none;
+  border-color: rgba(247,215,151,.96);
+  background: rgba(242,211,145,.12);
+  box-shadow: 0 0 0 4px rgba(20,15,10,.28), 0 0 26px rgba(242,211,145,.48), inset 0 0 18px rgba(242,211,145,.16);
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+  transform: scale(1.42);
+  transform-origin: 68% 48%;
+  transition: transform .58s cubic-bezier(.2,.7,.2,1);
+}
+@media (max-width:640px) {
+  .eryndor-luminar-hotspot {
+    left: 68% !important;
+    top: 48% !important;
+    width: 24% !important;
+    height: 32% !important;
+  }
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+    transform: scale(1.24);
+    transform-origin: 68% 48%;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art { transition:none; }
+}
+
+/* Correção definitiva: a arte inteira aproxima Luminar no centro da área cartográfica. */
+#eryndor-map-wrap { overflow: hidden !important; }
+#eryndor-map-wrap .eryndor-map-art {
+  transform: scale(1) !important;
+  transform-origin: 66% 37% !important;
+  transition: transform .7s cubic-bezier(.18,.72,.22,1) !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+  transform: scale(1.72) !important;
+  transform-origin: 66% 37% !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+  filter: brightness(1.08) contrast(1.04);
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-luminar-hotspot[aria-pressed="true"] {
+  border-color: #f7d797;
+  box-shadow: 0 0 0 5px rgba(20,15,10,.55), 0 0 34px rgba(242,211,145,.8), inset 0 0 22px rgba(242,211,145,.22);
+}
+@media(max-width:640px) {
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+    transform: scale(1.55) !important;
+    transform-origin: 66% 37% !important;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #eryndor-map-wrap .eryndor-map-art { transition:none !important; }
+}
+
+
+/* Alvo real de Luminar na carta vertical: cidade no quadrante superior direito. */
+#eryndor-map-wrap .eryndor-luminar-hotspot {
+  left: 67% !important;
+  top: 22% !important;
+  width: 30% !important;
+  height: 19% !important;
+  border-radius: 48% 42% 50% 44%;
+  z-index: 4;
+}
+#eryndor-map-wrap .eryndor-map-art {
+  transform: none !important;
+  transform-origin: 67% 22% !important;
+  transition: transform .68s cubic-bezier(.18,.72,.22,1) !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+  transform: scale(1.55) !important;
+  transform-origin: 67% 22% !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-luminar-hotspot[aria-pressed="true"] {
+  border-color: #f7d797 !important;
+  background: rgba(242,211,145,.15) !important;
+  box-shadow: 0 0 0 4px rgba(20,15,10,.5), 0 0 30px rgba(242,211,145,.82), inset 0 0 18px rgba(242,211,145,.2) !important;
+}
+@media(max-width:640px) {
+  #eryndor-map-wrap .eryndor-luminar-hotspot {
+    left: 67% !important;
+    top: 22% !important;
+    width: 31% !important;
+    height: 20% !important;
+  }
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-art {
+    transform: scale(1.48) !important;
+    transform-origin: 67% 22% !important;
+  }
+}
+
+
+/* Eryndor segue o mesmo estado de zoom do mapa vetorial de Vardhena/Mortis Aurea.
+   A transformação incide apenas na arte cartográfica, nunca no painel de texto da carta. */
+#eryndor-map-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+}
+#eryndor-map-wrap .eryndor-map-art {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+#eryndor-map-wrap .eryndor-map-image {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  transform: scale(1);
+  transform-origin: 68% 20%;
+  transition: transform .55s ease, filter .35s ease;
+  will-change: transform;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+  transform: scale(1.45);
+  transform-origin: 68% 20%;
+  filter: brightness(1.04) contrast(1.04);
+}
+#eryndor-map-wrap .eryndor-luminar-hotspot {
+  left: 67% !important;
+  top: 15% !important;
+  width: 24% !important;
+  height: 9% !important;
+  border: 2px solid transparent !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 5;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-luminar-hotspot[aria-pressed="true"] {
+  border-color: rgba(247,215,151,.98) !important;
+  background: rgba(242,211,145,.12) !important;
+  box-shadow: 0 0 0 3px rgba(20,15,10,.38), 0 0 22px rgba(242,211,145,.72), inset 0 0 12px rgba(242,211,145,.18) !important;
+}
+@media(max-width:640px) {
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+    transform: scale(1.28);
+    transform-origin: 68% 20%;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #eryndor-map-wrap .eryndor-map-image { transition:none !important; }
+}
+
+
+/* Ajuste final: alvo sobre o núcleo urbano e botão de limpar seleção na carta de Eryndor. */
+#eryndor-map-wrap .eryndor-luminar-hotspot {
+  left: 67% !important;
+  top: 31% !important;
+  width: 30% !important;
+  height: 15% !important;
+}
+#eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+  transform: scale(1.42) !important;
+  transform-origin: 67% 31% !important;
+}
+@media(max-width:640px) {
+  #eryndor-map-wrap .eryndor-luminar-hotspot {
+    left: 67% !important;
+    top: 31% !important;
+    width: 31% !important;
+    height: 15% !important;
+  }
+  #eryndor-map-wrap.is-luminar-zoom .eryndor-map-image {
+    transform: scale(1.28) !important;
+    transform-origin: 67% 31% !important;
+  }
+}
+#atlas-map-stage:has(#eryndor-map-wrap:not([hidden])) #atlas-map-reset:not([hidden]) {
+  top: 12px;
+  right: 12px;
+  border-color: rgba(95,73,43,.72);
+  color: #473a2a;
+  background: rgba(237,223,194,.96);
+  box-shadow: 0 3px 12px rgba(0,0,0,.28);
+}
+
+
+/* Portais narrativos dos continentes ainda não revelados. */
+#atlas-map-stage[hidden], #atlas-sealed-portal[hidden], #sealed-portal-fragment[hidden] { display: none !important; }
+.atlas-sealed-portal {
+  --sealed-accent: #c6a36a;
+  --sealed-glow: rgba(143,105,55,.28);
+  --sealed-deep: #17130f;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px,.82fr) minmax(0,1.18fr);
+  min-height: 560px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb,var(--sealed-accent) 48%,transparent);
+  background: #0d0d0c;
+  box-shadow: 0 28px 70px #0008, inset 0 0 80px #0008;
+  isolation: isolate;
+}
+.atlas-sealed-portal::before {
+  position: absolute; inset: 12px; z-index: -1; border: 1px solid color-mix(in srgb,var(--sealed-accent) 20%,transparent);
+  content: ""; pointer-events: none;
+}
+.atlas-sealed-portal[data-theme="obsidian"] { --sealed-accent:#b6a18b; --sealed-glow:rgba(96,118,137,.24); --sealed-deep:#11171b; }
+.atlas-sealed-portal[data-theme="copper"] { --sealed-accent:#d5a16b; --sealed-glow:rgba(177,91,42,.28); --sealed-deep:#1b120d; }
+.atlas-sealed-portal[data-theme="verdigris"] { --sealed-accent:#a9b98c; --sealed-glow:rgba(76,132,103,.27); --sealed-deep:#101713; }
+.sealed-portal-art {
+  position: relative; min-height: 100%; overflow: hidden; display: grid; place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 58%,var(--sealed-glow),transparent 55%),
+    linear-gradient(180deg,#090a0a 0%,var(--sealed-deep) 52%,#080909 100%);
+  border-right: 1px solid color-mix(in srgb,var(--sealed-accent) 25%,transparent);
+}
+.sealed-portal-art::before {
+  content:""; position:absolute; inset:0; opacity:.25;
+  background-image:linear-gradient(30deg,transparent 49.7%,color-mix(in srgb,var(--sealed-accent) 20%,transparent) 50%,transparent 50.3%),linear-gradient(150deg,transparent 49.7%,color-mix(in srgb,var(--sealed-accent) 16%,transparent) 50%,transparent 50.3%);
+  background-size:68px 68px; mask-image:radial-gradient(ellipse,black,transparent 74%);
+}
+.sealed-portal-art::after {
+  content:""; position:absolute; left:-15%; right:-15%; bottom:-7%; height:47%;
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,.2)),radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--sealed-accent) 18%,transparent),transparent 70%);
+  clip-path:polygon(0 80%,12% 57%,23% 70%,35% 28%,44% 53%,56% 12%,65% 44%,76% 24%,88% 62%,100% 40%,100% 100%,0 100%);
+  border-top:1px solid color-mix(in srgb,var(--sealed-accent) 40%,transparent);
+}
+.sealed-portal-orbit { position:absolute; width:min(75%,340px); aspect-ratio:1; border:1px solid color-mix(in srgb,var(--sealed-accent) 35%,transparent); border-radius:50%; transform:rotate(-28deg) scaleY(.48); }
+.orbit-two { width:min(58%,260px); transform:rotate(48deg) scaleY(.48); border-style:dashed; opacity:.65; }
+.sealed-portal-sigil {
+  position:relative; z-index:2; display:grid; place-items:center; width:112px; aspect-ratio:1; border:1px solid var(--sealed-accent); border-radius:50%;
+  color:var(--sealed-accent); font:44px var(--display); text-shadow:0 0 25px var(--sealed-glow);
+  background:radial-gradient(circle,rgba(0,0,0,.08),rgba(0,0,0,.68)); box-shadow:0 0 0 9px rgba(0,0,0,.18),0 0 50px var(--sealed-glow),inset 0 0 30px var(--sealed-glow);
+}
+.sealed-portal-sigil::before,.sealed-portal-sigil::after { content:""; position:absolute; inset:-13px; border:1px solid color-mix(in srgb,var(--sealed-accent) 48%,transparent); transform:rotate(45deg); }
+.sealed-portal-sigil::after { inset:-24px; transform:rotate(0deg); border-style:dashed; opacity:.55; }
+.sealed-portal-horizon { position:absolute; left:8%; right:8%; bottom:25%; height:1px; background:linear-gradient(90deg,transparent,var(--sealed-accent),transparent); opacity:.55; }
+.sealed-portal-coordinate { position:absolute; z-index:3; color:var(--sealed-accent); font:7px var(--sans); letter-spacing:.2em; opacity:.7; }
+.coordinate-one { top:27px; left:25px; }.coordinate-two { right:25px; bottom:25px; }
+.sealed-portal-copy { position:relative; z-index:1; align-self:center; padding:clamp(26px,4vw,54px); }
+.sealed-portal-overline { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; color:var(--sealed-accent); font-size:7px; letter-spacing:.18em; }
+.sealed-portal-overline span:last-child { opacity:.7; }
+.sealed-portal-copy h2 { margin:9px 0 8px; color:#eee4d2; font:clamp(34px,4vw,55px)/.98 var(--display); font-weight:400; }
+.sealed-portal-motto { margin:0 0 19px; color:var(--sealed-accent); font:italic 15px/1.5 var(--display); }
+.sealed-portal-overview,.sealed-portal-lore>p { color:#b0aa9d; font-size:10px; line-height:1.9; }
+.sealed-portal-signals { display:flex; flex-wrap:wrap; gap:7px; margin:19px 0 24px; }
+.sealed-portal-signals span { padding:7px 9px; border:1px solid color-mix(in srgb,var(--sealed-accent) 28%,transparent); color:#d5c9b5; background:rgba(255,255,255,.025); font-size:8px; letter-spacing:.04em; }
+.sealed-portal-lore { padding:17px 0 13px; border-top:1px solid color-mix(in srgb,var(--sealed-accent) 30%,transparent); }
+.sealed-portal-lore .section-label { margin:0; color:var(--sealed-accent); }
+.sealed-portal-lore h3 { margin:5px 0 9px; color:#e2d8c8; font:23px/1.05 var(--display); font-weight:400; }
+.sealed-portal-lore>p { margin:7px 0; }
+.sealed-portal-mystery { padding-left:13px; border-left:1px solid var(--sealed-accent); color:#d2c3aa !important; }
+.sealed-fragment-toggle { display:flex; align-items:center; gap:9px; width:100%; padding:13px 0; border:0; border-top:1px solid rgba(255,255,255,.09); border-bottom:1px solid rgba(255,255,255,.09); color:var(--sealed-accent); background:transparent; text-align:left; font-size:9px; letter-spacing:.07em; cursor:pointer; }
+.sealed-fragment-toggle>span { font-size:17px; }.sealed-fragment-toggle i { margin-left:auto; font-style:normal; font-size:16px; }
+.sealed-fragment-toggle:hover,.sealed-fragment-toggle:focus-visible { color:#fff0d1; outline-color:var(--sealed-accent); }
+.sealed-portal-fragment { margin:13px 0 0; padding:15px 17px; border-left:2px solid var(--sealed-accent); background:rgba(255,255,255,.035); }
+.sealed-portal-fragment .section-label { margin:0 0 8px; color:var(--sealed-accent); font-size:7px; }
+.sealed-portal-fragment p:last-child { margin:0; color:#e5d9c6; font:italic 16px/1.55 var(--display); }
+.sealed-portal-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-top:22px; color:#8e887d; font-size:7px; letter-spacing:.12em; }
+.sealed-portal-foot>span:first-child { display:flex; align-items:center; gap:7px; }
+.sealed-portal-foot i { width:5px; height:5px; border-radius:50%; background:var(--sealed-accent); box-shadow:0 0 9px var(--sealed-accent); }
+.sealed-portal-foot b { color:var(--sealed-accent); font-weight:500; }
+@media(max-width:760px) {
+  .atlas-sealed-portal { grid-template-columns:1fr; }
+  .sealed-portal-art { min-height:260px; border-right:0; border-bottom:1px solid color-mix(in srgb,var(--sealed-accent) 25%,transparent); }
+  .sealed-portal-sigil { width:82px; font-size:34px; }
+  .sealed-portal-orbit { width:220px; }
+  .sealed-portal-copy { padding:25px 22px 30px; }
+  .sealed-portal-copy h2 { font-size:38px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sealed-fragment-toggle { transition:none; }
+}
+
+
+/* Portal selado: movimento atmosférico e tentativa de abertura. */
+.sealed-portal-art { min-height:100%; }
+.sealed-portal-art::before { animation: sealed-mist-drift 22s ease-in-out infinite alternate; }
+.sealed-portal-orbit { animation: sealed-orbit-turn 48s linear infinite; }
+.orbit-two { animation-direction:reverse; animation-duration:62s; }
+.sealed-portal-gate { position:absolute; z-index:1; inset:13% 12% 21%; display:flex; perspective:900px; pointer-events:none; }
+.gate-leaf {
+  position:relative; display:block; width:50%; height:100%; overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--sealed-accent) 48%,#17130f);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.025) 19px,transparent 20px 37px),
+    linear-gradient(135deg,rgba(255,255,255,.06),transparent 25% 75%,rgba(0,0,0,.65)),
+    linear-gradient(90deg,#080a0b,#25221d 48%,#090a0a);
+  box-shadow:inset 0 0 30px #000,0 0 20px #0009;
+  transition:transform 1.5s cubic-bezier(.2,.72,.18,1);
+}
+.gate-left { transform-origin:left center; border-right:1px solid var(--sealed-accent); }
+.gate-right { transform-origin:right center; border-left:1px solid var(--sealed-accent); }
+.gate-leaf::before { content:""; position:absolute; inset:9%; border:1px solid color-mix(in srgb,var(--sealed-accent) 36%,transparent); }
+.gate-leaf::after { content:""; position:absolute; inset:18% 22%; border:1px solid color-mix(in srgb,var(--sealed-accent) 26%,transparent); transform:rotate(45deg); }
+.gate-light { position:absolute; z-index:2; left:50%; top:8%; bottom:8%; width:2px; opacity:.12; background:#fff0c2; box-shadow:0 0 12px 3px var(--sealed-accent); transform:translateX(-50%) scaleY(.04); transition:opacity .5s; }
+.sealed-portal-sigil { z-index:3; }
+.sealed-portal-touch {
+  position:absolute; z-index:4; left:50%; bottom:11%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:9px; padding:10px 16px;
+  border:1px solid color-mix(in srgb,var(--sealed-accent) 60%,transparent); border-radius:2px;
+  color:var(--sealed-accent); background:rgba(5,6,6,.82); backdrop-filter:blur(8px);
+  font:8px var(--sans); letter-spacing:.16em; text-transform:uppercase; white-space:nowrap; cursor:pointer;
+  box-shadow:0 5px 25px #0009; transition:background .25s,color .25s,border-color .25s;
+}
+.sealed-portal-touch span { font-size:14px; }
+.sealed-portal-touch:hover,.sealed-portal-touch:focus-visible { color:#fff2d2; background:#1c1914; border-color:var(--sealed-accent); outline:2px solid var(--sealed-accent); outline-offset:3px; }
+.sealed-portal-response {
+  position:absolute; z-index:4; left:12px; right:12px; bottom:3%;
+  margin:0; color:var(--sealed-accent); text-align:center; font-size:7px; letter-spacing:.1em;
+  text-shadow:0 2px 5px #000; opacity:.8;
+}
+.atlas-sealed-portal.is-awakening .gate-left { transform:rotateY(-24deg) translateX(-5%); }
+.atlas-sealed-portal.is-awakening .gate-right { transform:rotateY(24deg) translateX(5%); }
+.atlas-sealed-portal.is-awakening .gate-light { animation: sealed-light-burst 1.8s ease-out both; }
+.atlas-sealed-portal.is-awakening .sealed-portal-sigil { animation: sealed-sigil-pulse 1.8s ease-in-out both; }
+@keyframes sealed-mist-drift {
+  from { transform:translate3d(-1.5%,1%,0) scale(1); opacity:.18; }
+  to { transform:translate3d(1.5%,-1%,0) scale(1.08); opacity:.34; }
+}
+@keyframes sealed-orbit-turn { to { rotate:360deg; } }
+@keyframes sealed-light-burst {
+  0% { opacity:.12; transform:translateX(-50%) scaleY(.04); }
+  35% { opacity:1; transform:translateX(-50%) scaleY(1); }
+  75% { opacity:.85; transform:translateX(-50%) scaleY(.8); }
+  100% { opacity:.18; transform:translateX(-50%) scaleY(.04); }
+}
+@keyframes sealed-sigil-pulse {
+  0%,100% { filter:brightness(1); }
+  35%,70% { filter:brightness(1.8) drop-shadow(0 0 22px var(--sealed-accent)); }
+}
+@media(max-width:760px) {
+  .sealed-portal-art { min-height:300px; }
+  .sealed-portal-gate { inset:12% 13% 22%; }
+  .sealed-portal-touch { bottom:10%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sealed-portal-art::before,.sealed-portal-orbit,.atlas-sealed-portal.is-awakening .gate-light,.atlas-sealed-portal.is-awakening .sealed-portal-sigil { animation:none !important; }
+  .gate-leaf,.sealed-portal-touch { transition:none; }
+  .atlas-sealed-portal.is-awakening .gate-left { transform:none; }
+  .atlas-sealed-portal.is-awakening .gate-right { transform:none; }
+}

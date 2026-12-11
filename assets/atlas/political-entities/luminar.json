@@ -12,5 +12,27 @@
   "discovery_status": "fragmentary",
   "narrative_release": "partial",
   "spoiler_level": "minor",
-  "public_summary": "Reino-federativo mercante e naval, governado pelo Conselho das Casas Mercantes e dos Capitães."
+  "public_summary": "Centro mercante e naval de Eryndor, na maior ilha do arquipélago, junto a uma baía profunda protegida por promontórios de pedra. Estaleiros, galpões e docas recebem navios de muitas bandeiras e movimentam tecidos, metais, madeira, especiarias e grãos. A autoridade política é exercida pelo Conselho das Casas Mercantes e dos Capitães; frotas, seguros de carga e concessões portuárias sustentam sua influência. Seu poder está nas rotas e na passagem segura, não na conquista territorial.",
+  "location": {
+    "island": "Maior ilha de Eryndor",
+    "coastal_feature": "Baía profunda protegida por promontórios de pedra"
+  },
+  "port": {
+    "character": "Estaleiros, galpões e docas de grande movimento",
+    "cargoes": [
+      "Tecidos",
+      "Metais",
+      "Madeira",
+      "Especiarias",
+      "Grãos"
+    ],
+    "role": "Entreposto e centro de influência sobre a circulação marítima"
+  },
+  "power_basis": [
+    "Frotas mercantes e navais",
+    "Seguros de carga",
+    "Concessões portuárias",
+    "Condições de passagem segura"
+  ],
+  "governance_note": "O Guia de Aethrion apresenta relatos e rumores sobre a composição do poder; a ficha do Atlas preserva como cânone já estabelecido o Conselho das Casas Mercantes e dos Capitães."
 }
