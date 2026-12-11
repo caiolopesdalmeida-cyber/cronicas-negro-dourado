@@ -66,6 +66,54 @@ export const continents = [
   },
 ];
 
+export const sealedArchives = {
+  kharveth: {
+    epithet: 'A Coroa de Basalto',
+    classification: 'Terras austrais · arquivo lacrado',
+    motto: 'Onde a pedra guarda o nome dos antigos.',
+    atmosphere: 'Um horizonte de montanhas negras, pinhais antigos e mares frios que avançam por enseadas estreitas.',
+    overview: 'Kharveth é imaginado como um continente de extremos minerais: uma espinha de montanhas de basalto corta o interior, enquanto vales profundos abrigam florestas escuras e rios de degelo. Nas costas, fortalezas de pedra vigiam fiordes e passagens marítimas.',
+    culture: 'Seus povos são conhecidos, nesta proposta, pela arquitetura talhada na rocha, pela memória genealógica e por pactos de hospitalidade que sobrevivem a guerras e invernos.',
+    mystery: 'Dizem os fragmentos de navegadores que certos salões subterrâneos continuam iluminados muito depois de suas entradas desaparecerem sob a neve.',
+    fragmentLabel: 'Fragmento de crônica · As portas sob a montanha',
+    fragment: '“Ao terceiro toque do sino de pedra, as portas não se abriram para os vivos. Ainda assim, do outro lado, alguém respondeu.”',
+    signals: ['Cordilheiras de basalto', 'Fiordes e mares frios', 'Cidades escavadas na rocha'],
+    palette: 'obsidian',
+    seal: 'I',
+    status: 'ARQUIVO SOB SIGILO'
+  },
+  namaroth: {
+    epithet: 'O Mar de Areia e Sal',
+    classification: 'Terras meridionais · arquivo lacrado',
+    motto: 'Nem toda água corre sobre a terra.',
+    atmosphere: 'Dunas cor de cobre, planícies salinas e rios sazonais que desaparecem sob a areia.',
+    overview: 'Namaroth é imaginado como uma terra de grandes contrastes: desertos de areia avermelhada encontram lagos salgados e planícies claras, enquanto rios sazonais redesenham o caminho entre oásis e cidades muradas. O céu aberto e as distâncias moldam a vida tanto quanto a própria geografia.',
+    culture: 'Suas comunidades se organizam em torno de poços, rotas de caravanas e mercados de travessia. A água é tratada como pacto coletivo; mapas e histórias de viagem valem tanto quanto moedas.',
+    mystery: 'Há relatos de uma rota que só pode ser percorrida quando a superfície branca dos salares reflete as estrelas como um segundo céu.',
+    fragmentLabel: 'Fragmento de diário · A estrada refletida',
+    fragment: '“Não havia estrelas acima de nós. Havia estrelas sob os cavalos, e a caravana seguia entre as duas noites.”',
+    signals: ['Desertos de cobre', 'Salar e lagos interiores', 'Rotas de caravanas'],
+    palette: 'copper',
+    seal: 'II',
+    status: 'REGISTRO INTERROMPIDO'
+  },
+  vaeloria: {
+    epithet: 'Os Jardins da Tempestade',
+    classification: 'Terras ocidentais · arquivo lacrado',
+    motto: 'A vida floresce onde o céu se parte.',
+    atmosphere: 'Florestas de copas rubras, planaltos elevados e tempestades que percorrem o horizonte em silêncio.',
+    overview: 'Vaeloria é imaginada como um continente de terras altas e vegetação exuberante. Florestas de folhas avermelhadas cobrem vales úmidos, enquanto planaltos de pedra vítrea recebem chuvas intensas e descargas luminosas. A paisagem alterna santuários naturais, gargantas profundas e campos abertos.',
+    culture: 'Seus povos são associados a cidades-jardim, observatórios e caminhos suspensos entre paredões. A construção procura acompanhar o relevo, preservando bosques antigos e nascentes consideradas invioláveis.',
+    mystery: 'Alguns relatos mencionam torres sem sinos que vibram antes das tempestades, embora nenhum registro confiável explique quem as ergueu.',
+    fragmentLabel: 'Fragmento de observação · As torres sem sinos',
+    fragment: '“O vento não soprava. Mesmo assim, as torres cantaram — primeiro uma, depois todas as que não podíamos ver.”',
+    signals: ['Florestas de copas rubras', 'Planaltos de pedra vítrea', 'Cidades-jardim e observatórios'],
+    palette: 'verdigris',
+    seal: 'III',
+    status: 'CARTA NÃO CONCEDIDA'
+  }
+};
+
 export const vardhenaRegions = [
   {
     id: 'v-01',
