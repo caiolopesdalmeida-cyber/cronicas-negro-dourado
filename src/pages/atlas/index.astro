@@ -66,6 +66,39 @@ const layers = [
               <span id="atlas-selected-status" class="pill">Aberto</span>
             </div>
             <p id="atlas-selected-summary" class="atlas-selected-summary">{continents[0].summary}</p>
+            <section id="atlas-sealed-portal" class="atlas-sealed-portal" data-theme="obsidian" hidden aria-labelledby="atlas-sealed-epithet">
+              <div class="sealed-portal-art" aria-hidden="true">
+                <div class="sealed-portal-orbit orbit-one"></div><div class="sealed-portal-orbit orbit-two"></div>
+                <div class="sealed-portal-sigil"><span id="sealed-portal-seal">I</span></div>
+                <div class="sealed-portal-horizon"></div>
+                <span class="sealed-portal-coordinate coordinate-one">AE · 00 / 00</span>
+                <span class="sealed-portal-coordinate coordinate-two">ARCHIVUM · SIGILLUM</span>
+              </div>
+              <div class="sealed-portal-copy">
+                <p class="section-label" id="sealed-portal-classification">Terras austrais · arquivo lacrado</p>
+                <p class="sealed-portal-overline">DOSSIÊ DE AETHRION <span>·</span> <span id="sealed-portal-status">ARQUIVO SOB SIGILO</span></p>
+                <h2 id="atlas-sealed-epithet">A Coroa de Basalto</h2>
+                <p class="sealed-portal-motto" id="sealed-portal-motto">Onde a pedra guarda o nome dos antigos.</p>
+                <p class="sealed-portal-overview" id="sealed-portal-overview"></p>
+                <div class="sealed-portal-signals" id="sealed-portal-signals" aria-label="Características do continente"></div>
+                <div class="sealed-portal-lore">
+                  <div><p class="section-label">Vestígios preservados</p><h3 id="sealed-portal-lore-title">Uma história ainda incompleta</h3></div>
+                  <p id="sealed-portal-culture"></p>
+                  <p class="sealed-portal-mystery" id="sealed-portal-mystery"></p>
+                </div>
+                <button type="button" id="sealed-fragment-toggle" class="sealed-fragment-toggle" aria-expanded="false" aria-controls="sealed-portal-fragment">
+                  <span>✧</span> Consultar fragmento preservado <i aria-hidden="true">＋</i>
+                </button>
+                <blockquote id="sealed-portal-fragment" class="sealed-portal-fragment" hidden>
+                  <p class="section-label" id="sealed-portal-fragment-label"></p>
+                  <p id="sealed-portal-fragment-text"></p>
+                </blockquote>
+                <div class="sealed-portal-foot">
+                  <span><i></i> CONHECIMENTO PARCIALMENTE INACESSÍVEL</span>
+                  <span>AE · <b id="sealed-portal-code">KH-01</b></span>
+                </div>
+              </div>
+            </section>
             <div id="atlas-map-stage" class="atlas-map-stage" data-state="illustrated">
               <div class="atlas-map-grid" aria-hidden="true"></div>
               <div id="atlas-map-canvas" class="atlas-map-canvas"><div id="vardhena-map-wrap"><VardhenaMap /></div><div id="eryndor-map-wrap" hidden><EryndorMap /></div></div>
