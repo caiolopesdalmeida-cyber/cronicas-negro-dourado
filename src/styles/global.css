@@ -686,3 +686,28 @@ body[data-page="home"] .portal-card-library:is(:hover,:focus-visible,:focus-with
 @media (prefers-reduced-motion: reduce) {
   .intro-standard-art, .intro-standard--photo::before { animation: none !important; }
 }
+
+
+/* Emblema cartográfico de Aethrion no cabeçalho principal. */
+.aethrion-emblem {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 9px rgba(211,166,72,.38));
+}
+.brand-words strong {
+  font-size: 24px;
+  letter-spacing: .1em;
+}
+@media (max-width: 640px) {
+  .aethrion-emblem {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+  .brand-lockup { gap: 9px; }
+  .brand-words small { font-size: 7px; letter-spacing: .2em; }
+  .brand-words strong { font-size: 19px; letter-spacing: .08em; }
+}
