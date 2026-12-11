@@ -271,7 +271,7 @@ export const publicEntities = [
     narrative_release: 'partial',
     spoiler_level: 'minor',
     summary: 'Centro mercante e naval de Eryndor, situado na maior ilha do arquipélago, junto a uma baía profunda protegida por promontórios de pedra. Seu porto reúne estaleiros, galpões e docas movimentadas por navios de muitas bandeiras. Tecidos, metais, madeira, especiarias e grãos passam por seus cais. O Conselho das Casas Mercantes e dos Capitães concentra a autoridade política; famílias e capitães exercem influência por meio de frotas, seguros de carga e concessões portuárias. Sua força está nas rotas e na passagem segura, não na conquista territorial.',
-    related: ['Mirialis Selevim'],
+    related: [],
   },
 ];
 
